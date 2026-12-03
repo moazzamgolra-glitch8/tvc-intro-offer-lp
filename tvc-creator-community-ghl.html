@@ -516,6 +516,20 @@
   }
   #tvc-root .tvc-final__sticker:hover { transform: rotate(0deg) scale(1.01); }
   #tvc-root .tvc-final__sub { font-size: 19px; line-height: 31px; max-width: 600px; }
+  #tvc-root .tvc-q1 { width: 100%; max-width: 640px; background: #FFFFFF; color: var(--tvc-ink); border-radius: 22px; padding: 26px 24px 20px; box-shadow: 0 30px 60px -20px rgba(18,10,31,.45); display: flex; flex-direction: column; gap: 14px; text-align: left; }
+  #tvc-root .tvc-q1__eye { font-family: var(--tvc-display); font-weight: 800; font-size: 11px; letter-spacing: .16em; color: var(--tvc-rose); }
+  #tvc-root .tvc-q1__q { font-family: var(--tvc-display); font-weight: 800; font-size: 22px; line-height: 1.25; }
+  #tvc-root .tvc-q1__opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  #tvc-root a.tvc-q1__opt {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 12px; position: relative; padding: 16px; border-radius: 16px;
+    border: 1.5px solid var(--tvc-line); background: #FFFFFF; color: var(--tvc-ink); text-decoration: none; font-weight: 600; font-size: 16px; line-height: 22px;
+    transition: border-color .2s, transform .25s var(--tvc-ease), box-shadow .25s, background-color .2s;
+  }
+  #tvc-root a.tvc-q1__opt:hover { border-color: var(--tvc-plum); background: #FCF4F8; transform: translateY(-3px); box-shadow: 0 12px 26px rgba(76,52,129,.16); }
+  #tvc-root .tvc-q1__ico { width: 44px; height: 44px; border-radius: 12px; background: var(--tvc-blush); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  #tvc-root .tvc-q1__arr { position: absolute; top: 16px; right: 16px; color: var(--tvc-plum); font-weight: 800; transition: transform .25s var(--tvc-ease); }
+  #tvc-root a.tvc-q1__opt:hover .tvc-q1__arr { transform: translateX(4px); }
+  #tvc-root .tvc-q1__micro { font-size: 13px; color: var(--tvc-muted); text-align: center; }
   #tvc-root .tvc-final__notes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: center; font-size: 14px; font-weight: 600; }
   #tvc-root .tvc-final__orb { position: absolute; border-radius: 50%; pointer-events: none; border: 2px solid rgba(255,255,255,.14); animation: tvc-spin 40s linear infinite; }
   #tvc-root .tvc-final__orb--a { width: 520px; height: 520px; left: -220px; top: -260px; border-style: dashed; }
@@ -601,6 +615,11 @@
     #tvc-root .tvc-final__sticker { font-size: 28px; padding: 16px 18px; margin: 0 4px; }
     #tvc-root .tvc-final__sub { font-size: 17px; line-height: 28px; }
     #tvc-root .tvc-final__notes { flex-direction: column; gap: 6px; }
+    #tvc-root .tvc-q1 { padding: 22px 16px 18px; }
+    #tvc-root .tvc-q1__q { font-size: 19px; }
+    #tvc-root .tvc-q1__opts { grid-template-columns: 1fr; }
+    #tvc-root a.tvc-q1__opt { flex-direction: row; align-items: center; padding-right: 40px; }
+    #tvc-root .tvc-q1__arr { top: 50%; margin-top: -11px; }
     #tvc-root .tvc-final__notes [aria-hidden] { display: none; }
     #tvc-root .tvc-btn--white { font-size: 16px; padding: 20px 30px; }
     #tvc-root .tvc-footer__inner { justify-content: center; text-align: center; flex-direction: column; gap: 8px; }
@@ -681,7 +700,7 @@
         <a href="#tvc-system" class="tvc-btn tvc-btn--line tvc-btn--down" data-tvc-goto="tvc-system">See The System <span class="tvc-btn__arr">↓</span></a>
       </div>
 
-      <span class="tvc-limited" data-rv><i></i>Limited brands at a time</span>
+      <span class="tvc-limited" data-rv><i></i>A 90-second assessment. Calls are for qualified brands only.</span>
 
       <div class="tvc-trust" data-rv-stagger="80">
         <span class="tvc-trust__chip" data-rv><span class="tvc-tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.3 5 8.7l4.5-5.2"/></svg></span>100% money-back guarantee</span>
@@ -956,7 +975,17 @@
       <span class="tvc-final__orb tvc-final__orb--b" aria-hidden="true"></span>
       <div class="tvc-final__sticker" data-rv="stamp">A year from now, this is either your advantage or your gap.</div>
       <p class="tvc-final__sub" data-rv>Your samples are already out there. Let's make them count.</p>
-      <div data-rv><a class="tvc-btn tvc-btn--white" id="tvcBookLink" href="https://theviralcircle.io/booking-page" data-tvc-magnet>See If You Qualify <span class="tvc-btn__arr">→</span></a></div>
+      <!-- QUESTION 1 OF THE ASSESSMENT, answered right here: "Yes" opens the
+           assessment at question 2, "Not yet" goes to the not-a-fit page -->
+      <div class="tvc-q1" data-rv role="group" aria-labelledby="tvcQ1">
+        <p class="tvc-q1__eye">SEE IF YOU QUALIFY · QUESTION 1</p>
+        <p class="tvc-q1__q" id="tvcQ1">Are you actively selling and sampling on TikTok Shop?</p>
+        <div class="tvc-q1__opts">
+          <a class="tvc-q1__opt" id="tvcQ1Yes" href="https://theviralcircle.io/booking-page?a1=yes&amp;s=2"><span class="tvc-q1__ico" aria-hidden="true">🛍️</span><span class="tvc-q1__lbl">Yes, selling and sampling</span><span class="tvc-q1__arr" aria-hidden="true">→</span></a>
+          <a class="tvc-q1__opt" id="tvcQ1No" href="https://theviralcircle.io/next-steps?r=not_on_tts"><span class="tvc-q1__ico" aria-hidden="true">🌱</span><span class="tvc-q1__lbl">Not on TikTok Shop yet</span><span class="tvc-q1__arr" aria-hidden="true">→</span></a>
+        </div>
+        <p class="tvc-q1__micro">A 90-second assessment. Calls are for qualified brands only.</p>
+      </div>
       <div class="tvc-final__notes" data-rv><span>Free shop review</span><span aria-hidden="true">·</span><span>Limited brands at a time</span><span aria-hidden="true">·</span><span>No obligation</span></div>
     </div>
   </section>
@@ -984,8 +1013,9 @@
   'use strict';
 
   /* ====== EDIT THESE ======
-     BOOK_URL — where the closing "See If You Qualify" button goes. The
-                qualification form is step 1 on that page, the calendar step 2.
+     BOOK_URL    — the assessment page. Every "See If You Qualify" button and
+                   the "Yes" answer at the bottom of the page open it.
+     NOT_FIT_URL — where "Not on TikTok Shop yet" at the bottom of the page goes.
      MEDIA    — the hero video (direct .mp4 URLs).
                   video        the wide cut, used on tablets and desktop
                   videoMobile  a separate cut for phones; leave empty to serve
@@ -994,6 +1024,7 @@
                 video is the VSL hosted in the GHL media library. Leave it
                 empty and the labelled placeholder shows instead. */
   var BOOK_URL = 'https://theviralcircle.io/booking-page';
+  var NOT_FIT_URL = 'https://theviralcircle.io/next-steps';
   var MEDIA = {
     video: 'https://files.leadconnectorhq.com/file/6af5eeeee2f577d4a30517c0/tvc-vsl-edit-v3.mp4',
     videoMobile: '',
@@ -1087,9 +1118,8 @@
 
     /* =====================================================================
        CALLS TO ACTION
-       "See If You Qualify" in the nav and hero scrolls down to the closing
-       block, so the visitor sees the offer before committing. The closing
-       button then goes to the booking page.
+       Every "See If You Qualify" opens the assessment directly. The
+       question at the bottom of the page is its first screen, answered here.
     ===================================================================== */
     function scrollToEl(target, block) {
       if (!target || !target.scrollIntoView) return;
@@ -1113,29 +1143,41 @@
       return u;
     }
 
-    var bookLink = document.getElementById('tvcBookLink');
+    function withParams(base, extra) {
+      try {
+        var dest = new URL(base, window.location.href);
+        for (var k in (extra || {})) dest.searchParams.set(k, extra[k]);
+        new URLSearchParams(window.location.search).forEach(function (v, k) { if (!dest.searchParams.has(k)) dest.searchParams.set(k, v); });
+        return dest.toString();
+      } catch (e) { return base; }
+    }
+    function leaveTo(href) {
+      /* give the pixel beacon a moment to leave before navigating away */
+      setTimeout(function () {
+        try { window.top.location.href = href; } catch (err) { window.location.href = href; }
+      }, 150);
+    }
 
     $('[data-tvc-scroll-book]').forEach(function (b) {
       b.addEventListener('click', function () {
         track('CTAClick', { cta: b.getAttribute('data-tvc-scroll-book') || 'hero' });
-        scrollToEl(bookLink || document.getElementById('tvc-book'), 'center');
+        leaveTo(bookingUrl());
       });
     });
 
-    if (bookLink) {
-      bookLink.setAttribute('href', bookingUrl());
-      bookLink.addEventListener('click', function (e) {
-        track('CTAClick', { cta: 'final' });
-        /* new-tab / modified clicks keep the browser's own behaviour */
+    /* question 1, answered on this page */
+    var q1Yes = document.getElementById('tvcQ1Yes'), q1No = document.getElementById('tvcQ1No');
+    if (q1Yes) q1Yes.setAttribute('href', withParams(BOOK_URL, { a1: 'yes', s: '2' }));
+    if (q1No) q1No.setAttribute('href', withParams(NOT_FIT_URL, { r: 'not_on_tts' }));
+    [[q1Yes, 'inline_yes'], [q1No, 'inline_not_yet']].forEach(function (pair) {
+      var a = pair[0]; if (!a) return;
+      a.addEventListener('click', function (e) {
+        track('CTAClick', { cta: pair[1] });
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         e.preventDefault();
-        var href = bookLink.getAttribute('href');
-        /* give the pixel beacon a moment to leave before navigating away */
-        setTimeout(function () {
-          try { window.top.location.href = href; } catch (err) { window.location.href = href; }
-        }, 150);
+        leaveTo(a.getAttribute('href'));
       });
-    }
+    });
 
     /* in-page links: scroll there ourselves so GHL's router never sees a hash change */
     $('[data-tvc-goto]').forEach(function (a) {

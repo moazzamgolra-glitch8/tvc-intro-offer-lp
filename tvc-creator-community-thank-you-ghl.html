@@ -545,6 +545,27 @@
       try { return (sessionStorage.getItem(key) || '').trim(); } catch (e) { return ''; }
     }
     var leadName = readParam(['name', 'first_name', 'full_name', 'firstName']) || readStore('tvc_lead_name');
+
+    /* ---------- Schedule event ----------
+       Sent once, when someone arrives here from the booking page in this tab.
+       Its event id was set on the booking page so a server copy (Conversions
+       API) can be matched to it. Team and test runs send nothing. */
+    (function scheduleEvent() {
+      if (readStore('tvc_booking_pending') !== '1') return;
+      var a = {}; try { a = JSON.parse(sessionStorage.getItem('tvc_assessment') || '{}') || {}; } catch (e) {}
+      var email = ((a.a || {}).email || readStore('tvc_lead_email')).toLowerCase();
+      var isTest = (a.ctx && a.ctx.test) || /@(theviralcircle\.io|theviralcircle\.com)$/.test(email);
+      try { sessionStorage.removeItem('tvc_booking_pending'); } catch (e) {}
+      try { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'TVC_Schedule', path: a.a ? a.a.assessment_path || '' : '' }); } catch (e) {}
+      if (isTest) return;
+      var id = readStore('tvc_schedule_id') || ('tvc-' + Date.now().toString(36));
+      var tries = 0;
+      var send = function () {
+        if (typeof window.fbq === 'function') { try { window.fbq('track', 'Schedule', {}, { eventID: id }); } catch (e) {} return; }
+        if (++tries < 40) setTimeout(send, 250);
+      };
+      send();
+    })();
     var nameSlot = document.getElementById('tvctName');
     if (nameSlot && leadName) nameSlot.textContent = ', ' + leadName.split(' ')[0];
 

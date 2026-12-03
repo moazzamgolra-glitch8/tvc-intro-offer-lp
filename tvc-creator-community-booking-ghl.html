@@ -1,11 +1,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Poppins:ital,wght@0,400;0,600;0,700;1,600&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap" />
 <style>
-
-  #tvcb-root {
+  /* TVC creator community assessment: 14 screens, one question each, then the result.
+     Full-screen white shell, one narrow column, pill button pinned to the bottom. */
+  #tvca-root {
     --tvc-rose: #CE4272;
+    --tvc-rose-ink: #A3284F;
     --tvc-plum: #8E397A;
+    --tvc-plum-dark: #6E2A5E;
     --tvc-indigo: #4C3481;
     --tvc-cream: #F5F0E8;
     --tvc-ink: #1A1A1A;
@@ -13,1134 +16,1179 @@
     --tvc-muted: #5C4F63;
     --tvc-blush: #F6DCE6;
     --tvc-pink: #F0A3C0;
-    --tvc-deep: #2A1B47;
     --tvc-line: #E8D7E1;
-    --tvc-lav: #C2B6CC;
+    --tvc-track: #EEE7EC;
+    --tvc-err: #C0263F;
     --tvc-gradient: linear-gradient(90deg, #CE4272, #4C3481);
     --tvc-display: Montserrat, "Arial Black", system-ui, sans-serif;
     --tvc-ease: cubic-bezier(.22, 1, .36, 1);
-    background: var(--tvc-cream);
-    color: var(--tvc-ink);
+    position: relative; width: 100%; min-height: 100vh; min-height: 100dvh;
+    background: #FFFFFF; color: var(--tvc-ink);
     font-family: Poppins, system-ui, sans-serif;
-    /* pinned so GHL's page/body typography can't shift the layout */
     font-size: 16px; font-weight: 400; line-height: 1.5; letter-spacing: normal; text-align: left;
-    width: 100%; min-height: 100vh; position: relative;
-    display: flex; flex-direction: column;
-    -webkit-text-size-adjust: 100%;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-    overflow-x: clip;
+    -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased;
+    overflow-x: hidden; overflow-x: clip;
   }
-  #tvcb-root * { box-sizing: border-box; font-family: inherit; }
-  /* GHL ships global element styles; these keep text inheriting from our own classes */
-  #tvcb-root h1, #tvcb-root h2, #tvcb-root h3, #tvcb-root p, #tvcb-root li {
-    font-size: inherit; line-height: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; margin: 0;
-  }
-  #tvcb-root ul { list-style: none; margin: 0; padding: 0; }
-  #tvcb-root a { color: inherit; text-decoration: none; }
-  #tvcb-root img { max-width: 100%; display: block; }
-  #tvcb-root button { font: inherit; }
-  #tvcb-root [hidden] { display: none !important; }
-  #tvcb-root :focus-visible { outline: 2px solid var(--tvc-plum); outline-offset: 3px; }
+  #tvca-root * { box-sizing: border-box; font-family: inherit; }
+  #tvca-root h1, #tvca-root h2, #tvca-root p, #tvca-root label { font-size: inherit; line-height: inherit; color: inherit; letter-spacing: inherit; margin: 0; font-weight: inherit; }
+  #tvca-root button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
+  #tvca-root input, #tvca-root select, #tvca-root textarea { font: inherit; margin: 0; }
+  #tvca-root a { color: inherit; }
+  #tvca-root [hidden] { display: none !important; }
+  #tvca-root :focus-visible { outline: 2px solid var(--tvc-plum); outline-offset: 3px; }
 
-  @keyframes tvcb-rise { from { opacity: 0; transform: translate3d(0, 26px, 0); } to { opacity: 1; transform: none; } }
-  @keyframes tvcb-fade { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes tvcb-spin { to { transform: rotate(360deg); } }
-  @keyframes tvcb-pulse-dot {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(142,57,122,.55); }
-    60% { box-shadow: 0 0 0 7px rgba(142,57,122,0); }
+  /* ---------- shell: full-screen white layer ---------- */
+  #tvca-root .tvca-shell { position: relative; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+  #tvca-root .tvca-top {
+    position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(8px);
+    padding: 14px 16px 10px;
   }
-  #tvcb-root .tvcb-fadein { animation: tvcb-fade .9s ease both; animation-delay: var(--tvc-dl, 0ms); }
-  #tvcb-root .tvcb-rise { animation: tvcb-rise .8s var(--tvc-ease) both; animation-delay: var(--tvc-dl, 0ms); }
+  #tvca-root .tvca-top__row { max-width: 560px; margin: 0 auto; display: flex; align-items: center; gap: 14px; }
+  #tvca-root .tvca-icon-btn {
+    width: 40px; height: 40px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center;
+    color: var(--tvc-muted); transition: background-color .2s, color .2s;
+  }
+  #tvca-root .tvca-icon-btn:hover { background: var(--tvc-track); color: var(--tvc-ink); }
+  #tvca-root .tvca-icon-btn svg { width: 22px; height: 22px; }
+  #tvca-root .tvca-icon-btn.is-off { visibility: hidden; }
+  #tvca-root .tvca-progress { flex: 1; height: 8px; border-radius: 8px; background: var(--tvc-track); overflow: hidden; }
+  #tvca-root .tvca-progress i { display: block; height: 100%; width: 0; border-radius: 8px; background: var(--tvc-gradient); transition: width .5s var(--tvc-ease); }
+  #tvca-root .tvca-milestone {
+    max-width: 560px; margin: 6px auto 0; text-align: center; min-height: 16px;
+    font-family: var(--tvc-display); font-weight: 800; font-size: 11px; line-height: 16px; letter-spacing: .16em; color: var(--tvc-plum);
+  }
+  #tvca-root .tvca-milestone span { display: inline-block; animation: tvca-pop .5s var(--tvc-ease) both; }
 
-  #tvcb-root .tvcb-dots {
-    background-color: var(--tvc-cream);
-    background-image: radial-gradient(#DCCBD6 1.2px, transparent 1.2px);
-    background-size: 22px 22px;
+  /* toast: slides down over the progress bar */
+  #tvca-root .tvca-toast {
+    position: fixed; top: 12px; left: 50%; z-index: 40; width: max-content; max-width: calc(100% - 32px);
+    display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 30px;
+    background: #2B2530; color: #FFFFFF; font-size: 14px; line-height: 20px; font-weight: 500;
+    box-shadow: 0 14px 36px rgba(18,10,31,.3);
+    transform: translate(-50%, -140%); opacity: 0; transition: transform .45s var(--tvc-ease), opacity .3s;
+    pointer-events: none;
   }
-  #tvcb-root .tvcb-wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; width: 100%; }
-  #tvcb-root .tvcb-plum { color: var(--tvc-plum); }
-  #tvcb-root .tvcb-rose { color: var(--tvc-rose); }
-  #tvcb-root .tvcb-pink { color: var(--tvc-pink); }
+  #tvca-root .tvca-toast.is-on { transform: translate(-50%, 0); opacity: 1; }
+  #tvca-root .tvca-toast b { font-weight: 700; color: var(--tvc-pink); }
 
-  /* NAV: the same black pill as the landing page, carrying the funnel step */
-  #tvcb-root .tvcb-navbar { position: sticky; top: 0; height: 0; z-index: 60; }
-  #tvcb-root .tvcb-nav__inner {
-    position: absolute; top: 24px; left: 0; right: 0; margin: 0 auto;
-    width: -moz-max-content; width: max-content; max-width: calc(100% - 32px);
-    display: flex; align-items: center; gap: 18px;
-    background: #000000; color: #FFFFFF; padding: 10px 24px 10px 12px; border-radius: 30px;
-    box-shadow: 0 4px 20px rgba(76,52,129,.25);
-  }
-  #tvcb-root .tvcb-nav__logo { width: 44px; height: 44px; border-radius: 50%; flex: none; }
-  #tvcb-root .tvcb-nav__step { font-family: var(--tvc-display); font-size: 13px; line-height: 18px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+  /* ---------- the column ---------- */
+  #tvca-root .tvca-stage { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 532px; margin: 0 auto; padding: 22px 16px 0; }
+  #tvca-root .tvca-screen { flex: 1; display: flex; flex-direction: column; animation: tvca-in .45s var(--tvc-ease) both; }
+  #tvca-root .tvca-screen.is-back { animation-name: tvca-in-back; }
+  @keyframes tvca-in { from { opacity: 0; transform: translate3d(28px, 0, 0); } to { opacity: 1; transform: none; } }
+  @keyframes tvca-in-back { from { opacity: 0; transform: translate3d(-28px, 0, 0); } to { opacity: 1; transform: none; } }
+  @keyframes tvca-pop { 0% { opacity: 0; transform: scale(.6); } 70% { transform: scale(1.08); } 100% { opacity: 1; transform: none; } }
+  @keyframes tvca-rise { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: none; } }
+  @keyframes tvca-spin { to { transform: rotate(360deg); } }
+  @keyframes tvca-shake { 0%, 100% { transform: none; } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
 
-  #tvcb-root .tvcb-hero { padding: 136px 0 80px; flex: 1; }
-  #tvcb-root .tvcb-eyebrow {
-    font-family: var(--tvc-display); font-weight: 800; font-size: 13px; line-height: 16px;
-    letter-spacing: .14em; color: var(--tvc-plum); text-transform: uppercase;
-  }
-  #tvcb-root .tvcb-display {
-    font-family: var(--tvc-display); font-size: 52px; line-height: 1.02; font-weight: 900;
-    text-transform: uppercase; letter-spacing: -.025em; text-wrap: balance;
-  }
-  #tvcb-root .tvcb-hero__sub { font-size: 18px; line-height: 30px; color: var(--tvc-ink-soft); }
+  #tvca-root .tvca-step-label { font-family: var(--tvc-display); font-weight: 800; font-size: 12px; letter-spacing: .14em; color: var(--tvc-rose); margin-bottom: 10px; }
+  #tvca-root .tvca-q { font-family: var(--tvc-display); font-weight: 700; font-size: 28px; line-height: 1.22; letter-spacing: -.015em; color: var(--tvc-ink); text-wrap: balance; }
+  #tvca-root .tvca-q em { font-style: normal; color: var(--tvc-plum); }
+  #tvca-root .tvca-q:focus, #tvca-root h1:focus { outline: none; }
+  #tvca-root .tvca-help { margin-top: 10px; font-size: 15px; line-height: 23px; color: var(--tvc-muted); }
+  #tvca-root .tvca-body { margin-top: 26px; display: flex; flex-direction: column; gap: 12px; }
 
-  /* STEPPER */
-  #tvcb-root .tvcb-stepper {
-    display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 auto 40px;
-    font-family: var(--tvc-display);
+  /* primary button: full-width pill pinned to the bottom of the column */
+  #tvca-root .tvca-foot { position: sticky; bottom: 0; margin-top: auto; padding: 18px 0 max(18px, env(safe-area-inset-bottom)); background: linear-gradient(rgba(255,255,255,0), #FFFFFF 30%); z-index: 5; }
+  #tvca-root button.tvca-cta {
+    width: 100%; min-height: 56px; border-radius: 30px; padding: 0 24px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--tvc-gradient); color: #FFFFFF;
+    font-family: var(--tvc-display); font-weight: 800; font-size: 17px; line-height: 22px;
+    box-shadow: inset 0 -4px 0 rgba(0,0,0,.2), 0 10px 24px rgba(206,66,114,.3);
+    transition: transform .15s, box-shadow .2s, opacity .2s, filter .2s;
   }
-  #tvcb-root .tvcb-stepper__item {
-    display: flex; align-items: center; gap: 8px; padding: 7px 14px 7px 7px; border-radius: 30px;
-    font-size: 12px; line-height: 16px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
-    color: var(--tvc-muted); background: #FFFFFF; border: 1px solid var(--tvc-line); white-space: nowrap;
-    transition: background-color .4s, color .4s, border-color .4s;
+  #tvca-root button.tvca-cta:hover { filter: brightness(1.06); }
+  #tvca-root button.tvca-cta:active { transform: translateY(2px); box-shadow: inset 0 -2px 0 rgba(0,0,0,.2), 0 6px 14px rgba(206,66,114,.3); }
+  #tvca-root button.tvca-cta[aria-disabled="true"] { opacity: .35; box-shadow: inset 0 -4px 0 rgba(0,0,0,.12); filter: saturate(.6); cursor: not-allowed; }
+  #tvca-root button.tvca-cta.is-busy { pointer-events: none; }
+  #tvca-root .tvca-cta__spin { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.4); border-top-color: #FFFFFF; animation: tvca-spin .7s linear infinite; }
+  #tvca-root .tvca-enter { margin-top: 8px; text-align: center; font-size: 12px; color: var(--tvc-muted); }
+
+  /* ---------- choice cards (2-column grid) ---------- */
+  #tvca-root .tvca-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  #tvca-root button.tvca-card {
+    position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; text-align: left;
+    min-height: 150px; padding: 18px 16px; border-radius: 18px; border: 1.5px solid var(--tvc-line); background: #FFFFFF;
+    font-weight: 600; font-size: 16px; line-height: 22px; color: var(--tvc-ink);
+    transition: border-color .2s, background-color .2s, transform .2s var(--tvc-ease), box-shadow .2s;
   }
-  #tvcb-root .tvcb-stepper__dot {
-    width: 24px; height: 24px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center;
-    font-size: 12px; background: var(--tvc-cream); color: var(--tvc-muted); transition: background-color .4s, color .4s;
+  #tvca-root button.tvca-card:hover { border-color: #D9B7CC; transform: translateY(-2px); box-shadow: 0 10px 22px rgba(76,52,129,.1); }
+  #tvca-root .tvca-card__ico { width: 48px; height: 48px; border-radius: 14px; background: var(--tvc-blush); display: flex; align-items: center; justify-content: center; font-size: 24px; }
+  #tvca-root .tvca-radio { position: absolute; top: 16px; right: 16px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #CFC3CB; transition: border-color .2s, background .2s; }
+  #tvca-root .is-sel .tvca-radio { border-color: var(--tvc-plum); background: radial-gradient(circle, var(--tvc-plum) 45%, transparent 50%); }
+  #tvca-root button.tvca-card.is-sel { border-color: var(--tvc-plum); background: #FCF4F8; }
+
+  /* ---------- list rows ---------- */
+  #tvca-root button.tvca-row {
+    position: relative; display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
+    min-height: 60px; padding: 14px 52px 14px 16px; border-radius: 16px; border: 1.5px solid var(--tvc-line); background: #FFFFFF;
+    font-weight: 600; font-size: 16px; line-height: 22px; color: var(--tvc-ink);
+    transition: border-color .2s, background-color .2s, transform .2s var(--tvc-ease);
   }
-  #tvcb-root .tvcb-stepper__item.is-active { background: #000000; color: #FFFFFF; border-color: #000000; }
-  #tvcb-root .tvcb-stepper__item.is-active .tvcb-stepper__dot { background: var(--tvc-gradient); color: #FFFFFF; }
-  #tvcb-root .tvcb-stepper__item.is-done { color: var(--tvc-plum); border-color: var(--tvc-plum); }
-  #tvcb-root .tvcb-stepper__item.is-done .tvcb-stepper__dot { background: var(--tvc-plum); color: #FFFFFF; }
-  #tvcb-root .tvcb-stepper__line { width: 36px; height: 2px; border-radius: 2px; background: var(--tvc-line); flex: none; }
+  #tvca-root button.tvca-row:hover { border-color: #D9B7CC; background: #FDFAFC; transform: translateX(2px); }
+  #tvca-root button.tvca-row.is-sel { border-color: var(--tvc-plum); background: #FCF4F8; }
+  #tvca-root .tvca-row__emo { width: 36px; height: 36px; flex: none; border-radius: 10px; background: var(--tvc-cream); display: flex; align-items: center; justify-content: center; font-size: 19px; }
+  #tvca-root .tvca-row .tvca-radio { top: 50%; margin-top: -10px; }
 
-  #tvcb-root .tvcb-chips { display: flex; flex-wrap: wrap; gap: 10px; }
-  #tvcb-root .tvcb-chip {
-    display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid var(--tvc-line);
-    border-radius: 30px; padding: 9px 16px; font-size: 14px; line-height: 20px; font-weight: 600;
+  /* ---------- text fields ---------- */
+  #tvca-root .tvca-field { display: flex; flex-direction: column; gap: 8px; }
+  #tvca-root .tvca-field label { font-size: 13px; font-weight: 600; color: var(--tvc-muted); }
+  #tvca-root .tvca-field label.tvca-visually { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  #tvca-root .tvca-input, #tvca-root .tvca-textarea, #tvca-root .tvca-select {
+    width: 100%; height: 58px; border-radius: 14px; border: 1.5px solid var(--tvc-line); background: #FFFFFF;
+    padding: 0 18px; font-size: 18px; line-height: 24px; color: var(--tvc-ink); box-shadow: none; outline: none;
+    transition: border-color .2s, box-shadow .2s;
   }
-  #tvcb-root .tvcb-tick { width: 20px; height: 20px; border-radius: 50%; background: var(--tvc-gradient); color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none; }
-  #tvcb-root .tvcb-tick svg { width: 11px; height: 11px; }
+  #tvca-root .tvca-input::placeholder, #tvca-root .tvca-textarea::placeholder { color: #A99DAD; opacity: 1; }
+  #tvca-root .tvca-input:focus, #tvca-root .tvca-textarea:focus, #tvca-root .tvca-select:focus { border-color: var(--tvc-plum); box-shadow: 0 0 0 4px rgba(142,57,122,.14); }
+  #tvca-root .tvca-textarea { height: 160px; padding: 16px 18px; resize: vertical; font-size: 17px; }
+  #tvca-root .tvca-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  #tvca-root .is-error .tvca-input, #tvca-root .is-error .tvca-textarea { border-color: var(--tvc-err); }
+  #tvca-root .tvca-err { color: var(--tvc-err); font-size: 14px; line-height: 20px; font-weight: 500; display: flex; gap: 6px; align-items: flex-start; }
+  #tvca-root .tvca-err::before { content: "!"; flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--tvc-err); color: #FFFFFF; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  #tvca-root .is-shake { animation: tvca-shake .4s; }
+  #tvca-root .tvca-hint { font-size: 13px; color: var(--tvc-muted); display: flex; justify-content: space-between; gap: 10px; }
+  #tvca-root .tvca-hint b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  #tvca-root .tvca-hint b.is-ok { color: var(--tvc-plum); }
 
-  #tvcb-root .tvcb-footer { background: #000000; color: var(--tvc-lav); padding: 28px 0; }
-  #tvcb-root .tvcb-footer__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; }
-  #tvcb-root .tvcb-footer__brand { font-family: var(--tvc-display); font-weight: 900; color: #FFFFFF; }
+  /* phone: country picker + number */
+  #tvca-root .tvca-phone { display: grid; grid-template-columns: 118px 1fr; gap: 10px; }
+  #tvca-root .tvca-select { appearance: none; -webkit-appearance: none; padding: 0 30px 0 14px; font-size: 17px; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%235C4F63' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 10px center; background-size: 18px; }
+  #tvca-root .tvca-cc { position: relative; display: block; }
+  #tvca-root .tvca-cc__face { display: flex; align-items: center; white-space: nowrap; overflow: hidden; }
+  #tvca-root .tvca-cc select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+  #tvca-root .tvca-cc:focus-within .tvca-cc__face { border-color: var(--tvc-plum); box-shadow: 0 0 0 4px rgba(142,57,122,.14); }
+  #tvca-root .tvca-code { display: grid; grid-template-columns: repeat(4, 56px); gap: 10px; }
+  #tvca-root .tvca-code input { height: 62px; text-align: center; font-size: 26px; font-weight: 700; padding: 0; }
+  #tvca-root .tvca-linkbtn { color: var(--tvc-plum); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }
 
-  /* STEP 1: copy on the left, the form on the right */
-  #tvcb-root .tvcb-step1 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "head form" "extra form"; grid-template-rows: auto 1fr; column-gap: 56px; row-gap: 28px; align-items: start; }
-  #tvcb-root .tvcb-head { grid-area: head; display: flex; flex-direction: column; gap: 18px; }
-  #tvcb-root .tvcb-extra { grid-area: extra; display: flex; flex-direction: column; gap: 18px; position: sticky; top: 108px; }
-  #tvcb-root .tvcb-formcol { grid-area: form; min-width: 0; }
-  #tvcb-root .tvcb-guar {
-    background: #000000; color: #FFFFFF; border-radius: 16px; padding: 26px 28px 32px; position: relative; overflow: hidden;
-    display: flex; flex-direction: column; gap: 10px;
+  /* ---------- sliders ---------- */
+  #tvca-root .tvca-bignum {
+    border-radius: 20px; background: #F6F2F5; padding: 26px 16px; text-align: center; min-height: 118px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
   }
-  #tvcb-root .tvcb-guar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--tvc-rose); transform-origin: left; animation: tvcb-draw 1.2s var(--tvc-ease) .7s both; }
-  @keyframes tvcb-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  #tvcb-root .tvcb-guar .tvcb-eyebrow { color: var(--tvc-pink); }
-  #tvcb-root .tvcb-guar__h { font-family: var(--tvc-display); font-weight: 900; font-size: 28px; line-height: 1.05; text-transform: uppercase; letter-spacing: -.02em; }
-  #tvcb-root .tvcb-guar p:last-child { font-size: 15px; line-height: 24px; color: #E9E1EE; }
+  #tvca-root .tvca-bignum__val { font-family: var(--tvc-display); font-weight: 900; font-size: 52px; line-height: 1; letter-spacing: -.03em; color: var(--tvc-ink); display: inline-flex; align-items: baseline; }
+  #tvca-root .tvca-bignum__val.is-accent { color: var(--tvc-plum); }
+  #tvca-root .tvca-bignum__idle { font-size: 18px; font-weight: 600; color: #A99DAD; }
+  #tvca-root .tvca-bignum__unit { font-size: 14px; color: var(--tvc-muted); font-weight: 500; }
+  /* odometer: each digit is a column of 0-9 that rolls to its value */
+  #tvca-root .tvca-odo { display: inline-flex; align-items: baseline; }
+  #tvca-root .tvca-odo__d { display: inline-block; height: 1em; overflow: hidden; line-height: 1; }
+  #tvca-root .tvca-odo__col { display: flex; flex-direction: column; transition: transform .45s var(--tvc-ease); }
+  #tvca-root .tvca-odo__col span { display: block; height: 1em; text-align: center; }
+  #tvca-root .tvca-odo__s { display: inline-block; }
 
-  /* FORM + CALENDAR SLOTS: GHL's own iframes sit inside the gradient frame */
-  #tvcb-root .tvcb-form-card, #tvcb-root .tvcb-cal-card {
-    position: relative; overflow: hidden; border-radius: 20px; padding: 6px; background: var(--tvc-gradient);
-    box-shadow: 0 20px 50px rgba(76,52,129,.25);
+  #tvca-root .tvca-range { position: relative; padding: 18px 0 6px; }
+  #tvca-root input.tvca-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 34px; background: transparent; cursor: pointer; }
+  #tvca-root input.tvca-slider:focus { outline: none; }
+  #tvca-root input.tvca-slider::-webkit-slider-runnable-track { height: 10px; border-radius: 10px; background: linear-gradient(90deg, var(--tvc-rose), var(--tvc-indigo)) 0 0 / var(--fill, 0%) 100% no-repeat, var(--tvc-track); }
+  #tvca-root input.tvca-slider::-moz-range-track { height: 10px; border-radius: 10px; background: var(--tvc-track); }
+  #tvca-root input.tvca-slider::-moz-range-progress { height: 10px; border-radius: 10px; background: var(--tvc-gradient); }
+  #tvca-root input.tvca-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -10px; border-radius: 50%; background: #FFFFFF; border: 3px solid var(--tvc-plum); box-shadow: 0 4px 12px rgba(76,52,129,.3); transition: transform .15s; }
+  #tvca-root input.tvca-slider::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; border: 3px solid var(--tvc-plum); box-shadow: 0 4px 12px rgba(76,52,129,.3); }
+  #tvca-root input.tvca-slider:active::-webkit-slider-thumb { transform: scale(1.15); }
+  #tvca-root input.tvca-slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgba(142,57,122,.25); }
+  #tvca-root .tvca-range.is-idle input.tvca-slider::-webkit-slider-thumb { border-color: #BFB2BB; }
+  #tvca-root .tvca-range__ends { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--tvc-muted); }
+
+  /* live estimate card under the samples slider */
+  #tvca-root .tvca-live { border: 1.5px solid var(--tvc-line); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 14px; transition: border-color .3s, background-color .3s; }
+  #tvca-root .tvca-live.is-on { border-color: #E3C3D6; background: #FDF8FB; }
+  #tvca-root .tvca-live__lead { font-size: 14px; line-height: 21px; color: var(--tvc-muted); }
+  #tvca-root .tvca-live__nums { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  #tvca-root .tvca-live__num { border-radius: 14px; background: #FFFFFF; border: 1px solid var(--tvc-line); padding: 14px; }
+  #tvca-root .tvca-live__num b { display: block; font-family: var(--tvc-display); font-weight: 900; font-size: 30px; line-height: 1.1; color: var(--tvc-plum); font-variant-numeric: tabular-nums; }
+  #tvca-root .tvca-live__num span { font-size: 13px; line-height: 18px; color: var(--tvc-muted); }
+
+  /* ---------- interstitial: "Almost there" ---------- */
+  #tvca-root .tvca-inter { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 16px; padding: 40px 8px; cursor: pointer; }
+  #tvca-root .tvca-inter__emo { font-size: 64px; line-height: 1; animation: tvca-pop .6s var(--tvc-ease) both; }
+  #tvca-root .tvca-inter h2 { font-family: var(--tvc-display); font-weight: 900; font-size: 42px; line-height: 1.05; letter-spacing: -.02em; text-transform: uppercase; animation: tvca-rise .6s var(--tvc-ease) .1s both; }
+  #tvca-root .tvca-inter p { font-size: 17px; color: var(--tvc-muted); animation: tvca-rise .6s var(--tvc-ease) .2s both; }
+  #tvca-root .tvca-inter small { margin-top: 18px; font-size: 13px; color: #A99DAD; }
+  #tvca-root .tvca-inter__bar { width: 160px; height: 4px; border-radius: 4px; background: var(--tvc-track); overflow: hidden; }
+  #tvca-root .tvca-inter__bar i { display: block; height: 100%; width: 100%; background: var(--tvc-gradient); transform-origin: left; animation: tvca-shrink 3s linear both; }
+  @keyframes tvca-shrink { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* ---------- press and hold to promise ---------- */
+  #tvca-root .tvca-hold-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 18px 0 4px; animation: tvca-rise .5s var(--tvc-ease) both; }
+  #tvca-root button.tvca-hold {
+    position: relative; width: 168px; height: 168px; border-radius: 50%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #FFFFFF;
+    background: var(--tvc-gradient); box-shadow: inset 0 -6px 0 rgba(0,0,0,.18), 0 18px 40px rgba(206,66,114,.35);
+    transition: transform .2s var(--tvc-ease);
   }
-  #tvcb-root .tvcb-form-card iframe, #tvcb-root .tvcb-cal-card iframe { width: 100%; border: none; display: block; border-radius: 15px; background: #FFFFFF; }
-  /* while GHL fetches the form, cap the box so the loader sits in view
-     instead of in the middle of a 1780px empty frame */
-  #tvcb-root .tvcb-form-card.is-loading { min-height: 420px; max-height: 420px; }
-  #tvcb-root .tvcb-cal-card { min-height: 640px; }
-  #tvcb-root .tvcb-cal-card iframe { min-height: 628px; }
-  #tvcb-root .tvcb-cal-loader {
-    position: absolute; inset: 6px; z-index: 2; border-radius: 15px; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; gap: 16px; padding: 24px; text-align: center; background: #FFFFFF;
+  #tvca-root button.tvca-hold.is-holding { transform: scale(.95); }
+  #tvca-root button.tvca-hold.is-done { transform: scale(1.04); }
+  #tvca-root .tvca-hold__emo { font-size: 44px; line-height: 1; }
+  #tvca-root .tvca-hold__t { font-family: var(--tvc-display); font-weight: 800; font-size: 15px; }
+  #tvca-root .tvca-hold__s { font-size: 12px; opacity: .85; }
+  #tvca-root .tvca-hold svg { position: absolute; inset: -12px; width: calc(100% + 24px); height: calc(100% + 24px); transform: rotate(-90deg); pointer-events: none; }
+  #tvca-root .tvca-hold circle { fill: none; stroke-width: 6; }
+  #tvca-root .tvca-hold .tvca-hold__track { stroke: var(--tvc-track); }
+  #tvca-root .tvca-hold .tvca-hold__fill { stroke: var(--tvc-plum); stroke-linecap: round; }
+  #tvca-root .tvca-hold-note { font-size: 13px; color: var(--tvc-muted); min-height: 20px; text-align: center; }
+
+  /* ---------- calculating + result ---------- */
+  #tvca-root .tvca-calc { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 40px 0; }
+  #tvca-root .tvca-calc__ring { width: 56px; height: 56px; border-radius: 50%; border: 5px solid var(--tvc-track); border-top-color: var(--tvc-rose); border-right-color: var(--tvc-indigo); animation: tvca-spin .8s linear infinite; }
+  #tvca-root .tvca-calc p { font-family: var(--tvc-display); font-weight: 800; font-size: 20px; }
+  #tvca-root .tvca-dots i { animation: tvca-blink 1.2s infinite; font-style: normal; }
+  #tvca-root .tvca-dots i:nth-child(2) { animation-delay: .2s; }
+  #tvca-root .tvca-dots i:nth-child(3) { animation-delay: .4s; }
+  @keyframes tvca-blink { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+
+  #tvca-root .tvca-result { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; padding: 6px 0 0; }
+  #tvca-root .tvca-result__badge { font-family: var(--tvc-display); font-weight: 800; font-size: 12px; letter-spacing: .16em; color: var(--tvc-plum); background: var(--tvc-blush); border-radius: 30px; padding: 7px 14px; animation: tvca-pop .5s var(--tvc-ease) both; }
+  #tvca-root .tvca-result h1 { font-family: var(--tvc-display); font-weight: 900; font-size: 36px; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; animation: tvca-rise .6s var(--tvc-ease) .05s both; }
+  #tvca-root .tvca-score { position: relative; width: 200px; height: 200px; animation: tvca-pop .6s var(--tvc-ease) .1s both; }
+  #tvca-root .tvca-score svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  #tvca-root .tvca-score circle { fill: none; stroke-width: 14; }
+  #tvca-root .tvca-score__track { stroke: var(--tvc-track); }
+  #tvca-root .tvca-score__fill { stroke: url(#tvcaScoreGrad); stroke-linecap: round; }
+  #tvca-root .tvca-score__mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #tvca-root .tvca-score__n { font-family: var(--tvc-display); font-weight: 900; font-size: 60px; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  #tvca-root .tvca-score__of { font-size: 14px; font-weight: 600; color: var(--tvc-muted); }
+  #tvca-root .tvca-score__lbl { font-size: 13px; font-weight: 600; color: var(--tvc-muted); margin-top: -6px; }
+  #tvca-root .tvca-result__nums { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; animation: tvca-rise .6s var(--tvc-ease) .2s both; }
+  #tvca-root .tvca-result__num { border-radius: 18px; background: #F6F2F5; padding: 16px 12px; }
+  #tvca-root .tvca-result__num b { display: block; font-family: var(--tvc-display); font-weight: 900; font-size: 34px; line-height: 1.05; color: var(--tvc-plum); font-variant-numeric: tabular-nums; }
+  #tvca-root .tvca-result__num span { font-size: 13px; line-height: 18px; color: var(--tvc-muted); }
+  #tvca-root .tvca-result__line { font-size: 16px; line-height: 25px; color: var(--tvc-ink-soft); max-width: 440px; animation: tvca-rise .6s var(--tvc-ease) .25s both; }
+  #tvca-root .tvca-result__line b { color: var(--tvc-ink); }
+  #tvca-root .tvca-confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+
+  @media (max-width: 520px) {
+    #tvca-root .tvca-q { font-size: 24px; }
+    #tvca-root .tvca-body { margin-top: 22px; }
+    #tvca-root button.tvca-card { min-height: 136px; padding: 16px 14px; font-size: 15px; }
+    #tvca-root .tvca-bignum__val { font-size: 44px; }
+    #tvca-root .tvca-two { grid-template-columns: 1fr; }
+    #tvca-root .tvca-phone { grid-template-columns: 104px 1fr; }
+    #tvca-root .tvca-inter h2 { font-size: 34px; }
+    #tvca-root .tvca-result h1 { font-size: 29px; }
+    #tvca-root .tvca-score { width: 172px; height: 172px; }
+    #tvca-root .tvca-score__n { font-size: 52px; }
+    #tvca-root .tvca-result__num b { font-size: 28px; }
   }
-  #tvcb-root .tvcb-cal-loader__icon { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFFFFF; background: var(--tvc-gradient); box-shadow: 0 6px 18px rgba(206,66,114,.35); }
-  #tvcb-root .tvcb-cal-loader__icon svg { width: 26px; height: 26px; }
-  #tvcb-root .tvcb-cal-loader__text { font-family: var(--tvc-display); font-weight: 900; font-size: 18px; text-transform: uppercase; letter-spacing: -.01em; }
-  #tvcb-root .tvcb-cal-loader__spinner { width: 24px; height: 24px; border-radius: 50%; border: 3px solid var(--tvc-blush); border-top-color: var(--tvc-rose); animation: tvcb-spin .8s linear infinite; }
-  #tvcb-root .tvcb-fineprint { margin-top: 16px; font-family: var(--tvc-display); font-weight: 700; font-size: 12px; line-height: 18px; color: var(--tvc-plum); display: flex; align-items: center; gap: 8px; }
-  #tvcb-root .tvcb-fineprint i { width: 8px; height: 8px; border-radius: 50%; background: var(--tvc-plum); flex: none; animation: tvcb-pulse-dot 1.8s ease-out infinite; }
-
-  /* STEP 2: the calendar needs the full width */
-  #tvcb-root .tvcb-step2 { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; }
-  #tvcb-root .tvcb-step2 .tvcb-hero__sub { max-width: 680px; }
-  #tvcb-root .tvcb-step2 .tvcb-cal-card { width: 100%; max-width: 980px; margin-top: 14px; text-align: left; }
-  #tvcb-root .tvcb-step2 .tvcb-chips { justify-content: center; margin-top: 6px; }
-  @media (min-width: 640px) { #tvcb-root .tvcb-cal-card { min-height: 720px; } #tvcb-root .tvcb-cal-card iframe { min-height: 708px; } }
-
-
-  /* ---------- STEP-BY-STEP QUALIFY FORM ----------
-     One question at a time inside a browser-window card. Tapping an answer
-     moves on by itself; the last step collects contact details. */
-  #tvcb-root .tvcb-step1.is-quiz { display: flex; flex-direction: column; align-items: center; gap: 28px; }
-  #tvcb-root .tvcb-step1.is-quiz .tvcb-head { text-align: center; align-items: center; }
-  #tvcb-root .tvcb-step1.is-quiz .tvcb-head .tvcb-hero__sub { max-width: 640px; }
-  #tvcb-root .tvcb-step1.is-quiz .tvcb-formcol,
-  #tvcb-root .tvcb-step1.is-quiz .tvcb-extra { display: none; }
-  #tvcb-root .tvcb-quizwrap { width: 100%; max-width: 1020px; }
-  #tvcb-root .tvcb-quizwrap .tvcb-fineprint { justify-content: center; }
-
-  #tvcb-root .tvcb-quiz {
-    width: 100%; background: #FFFFFF; border: 2px solid var(--tvc-plum); border-radius: 22px; overflow: hidden; text-align: left;
-    box-shadow: 0 40px 80px -30px rgba(76,52,129,.45);
-  }
-  #tvcb-root .tvcb-quiz__bar { display: flex; align-items: center; gap: 8px; padding: 14px 22px; border-bottom: 1px solid var(--tvc-line); background: #FBF8F3; }
-  #tvcb-root .tvcb-quiz__bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--tvc-rose); flex: none; }
-  #tvcb-root .tvcb-quiz__bar i:nth-child(2) { background: var(--tvc-plum); }
-  #tvcb-root .tvcb-quiz__bar i:nth-child(3) { background: var(--tvc-indigo); }
-  #tvcb-root .tvcb-quiz__bar span { font-family: var(--tvc-display); font-size: 11px; line-height: 14px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--tvc-muted); margin-left: 8px; }
-  #tvcb-root .tvcb-quiz__bar .tvcb-quiz__count { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--tvc-plum); }
-  #tvcb-root .tvcb-quiz__progress { height: 3px; background: var(--tvc-line); }
-  #tvcb-root .tvcb-quiz__progress i { display: block; height: 100%; width: 0; background: var(--tvc-gradient); transition: width .5s var(--tvc-ease); }
-
-  #tvcb-root .tvcb-quiz__grid { display: grid; grid-template-columns: 290px minmax(0, 1fr); min-height: 500px; }
-  #tvcb-root .tvcb-quiz__side { background: var(--tvc-cream); border-right: 1px solid var(--tvc-line); padding: 32px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
-  #tvcb-root .tvcb-quiz__side-h { font-family: var(--tvc-display); font-weight: 900; font-size: 21px; line-height: 1.1; text-transform: uppercase; letter-spacing: -.02em; }
-  #tvcb-root .tvcb-quiz__side-sub { margin-top: 8px; font-size: 13px; line-height: 20px; color: var(--tvc-muted); }
-  #tvcb-root .tvcb-quiz__steps { margin: 24px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px; }
-  #tvcb-root .tvcb-quiz__steps li { display: flex; align-items: flex-start; gap: 12px; }
-  #tvcb-root .tvcb-quiz__steps li > span {
-    width: 26px; height: 26px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center;
-    font-family: var(--tvc-display); font-size: 12px; font-weight: 800; background: #ECE2E8; color: var(--tvc-muted);
-    transition: background-color .35s, color .35s, transform .35s var(--tvc-ease);
-  }
-  #tvcb-root .tvcb-quiz__steps li p { font-size: 14px; line-height: 1.3; font-weight: 600; color: var(--tvc-muted); padding-top: 3px; }
-  #tvcb-root .tvcb-quiz__steps li small { display: block; font-size: 12px; font-weight: 400; color: var(--tvc-muted); margin-top: 2px; }
-  #tvcb-root .tvcb-quiz__steps li.is-active > span { background: var(--tvc-gradient); color: #FFFFFF; transform: scale(1.08); }
-  #tvcb-root .tvcb-quiz__steps li.is-active p { color: var(--tvc-ink); }
-  #tvcb-root .tvcb-quiz__steps li.is-done > span { background: var(--tvc-plum); color: #FFFFFF; }
-  #tvcb-root .tvcb-quiz__stat { background: #000000; color: #FFFFFF; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
-  #tvcb-root .tvcb-quiz__stat .tvcb-eyebrow { color: var(--tvc-pink); font-size: 11px; }
-  #tvcb-root .tvcb-quiz__stat b { font-family: var(--tvc-display); font-weight: 900; font-size: 17px; line-height: 1.2; text-transform: uppercase; }
-  #tvcb-root .tvcb-quiz__stat small { font-size: 12px; line-height: 18px; color: var(--tvc-lav); }
-
-  #tvcb-root .tvcb-quiz__main { padding: 36px 40px 28px; display: flex; flex-direction: column; min-width: 0; margin: 0; }
-  @keyframes tvcb-qin { from { opacity: 0; transform: translate3d(22px, 0, 0); } to { opacity: 1; transform: none; } }
-  @keyframes tvcb-qback { from { opacity: 0; transform: translate3d(-22px, 0, 0); } to { opacity: 1; transform: none; } }
-  #tvcb-root .tvcb-q { border: 0; margin: 0; padding: 0; min-width: 0; }
-  #tvcb-root .tvcb-q.is-active { animation: tvcb-qin .45s var(--tvc-ease) both; }
-  #tvcb-root .tvcb-q.is-active.is-back { animation-name: tvcb-qback; }
-  #tvcb-root .tvcb-q__title { padding: 0; font-family: var(--tvc-display); font-weight: 800; font-size: 22px; line-height: 1.3; color: var(--tvc-ink); letter-spacing: -.01em; }
-  #tvcb-root .tvcb-q__title em { font-style: normal; color: var(--tvc-rose); }
-  #tvcb-root .tvcb-q__note { margin-top: 6px; font-size: 14px; line-height: 22px; color: var(--tvc-muted); }
-  #tvcb-root .tvcb-q__opts { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
-  #tvcb-root .tvcb-q__opts.is-two { display: grid; grid-template-columns: 1fr 1fr; }
-  #tvcb-root button.tvcb-opt {
-    display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; cursor: pointer;
-    border: 1.5px solid var(--tvc-line); border-radius: 14px; padding: 15px 18px; background: #FFFFFF;
-    font-family: Poppins, system-ui, sans-serif; font-size: 16px; line-height: 22px; font-weight: 600; color: var(--tvc-ink-soft);
-    transition: border-color .2s, background-color .2s, transform .25s var(--tvc-ease), box-shadow .25s;
-  }
-  #tvcb-root button.tvcb-opt:hover { border-color: #D9B7CC; background: #FCF8FA; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(76,52,129,.08); }
-  #tvcb-root button.tvcb-opt.is-sel { border-color: var(--tvc-plum); background: var(--tvc-blush); color: var(--tvc-ink); }
-  #tvcb-root .tvcb-opt__radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #CFC3CB; flex: none; transition: border-color .2s, background .2s; }
-  #tvcb-root .tvcb-opt.is-sel .tvcb-opt__radio { border-color: var(--tvc-plum); background: radial-gradient(circle, var(--tvc-plum) 45%, transparent 50%); }
-
-  #tvcb-root .tvcb-q__fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
-  #tvcb-root .tvcb-q__fields .is-full { grid-column: 1 / -1; }
-  #tvcb-root .tvcb-field { min-width: 0; }
-  #tvcb-root .tvcb-field label { display: block; font-family: var(--tvc-display); font-size: 11px; line-height: 14px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--tvc-muted); margin-bottom: 7px; }
-  #tvcb-root .tvcb-field label em { font-style: normal; color: var(--tvc-rose); }
-  #tvcb-root .tvcb-field input, #tvcb-root .tvcb-field textarea {
-    display: block; width: 100%; height: 50px; margin: 0; border: 1.5px solid var(--tvc-line); border-radius: 12px; background: #FBF8F3;
-    padding: 0 14px; font-family: Poppins, system-ui, sans-serif; font-size: 16px; line-height: 22px; color: var(--tvc-ink); box-shadow: none;
-    transition: border-color .2s, box-shadow .2s, background-color .2s;
-  }
-  #tvcb-root .tvcb-field textarea { height: 104px; padding: 12px 14px; resize: vertical; }
-  #tvcb-root .tvcb-field input::placeholder, #tvcb-root .tvcb-field textarea::placeholder { color: #9A8EA0; opacity: 1; }
-  #tvcb-root .tvcb-field input:focus, #tvcb-root .tvcb-field textarea:focus { outline: none; border-color: var(--tvc-plum); background: #FFFFFF; box-shadow: 0 0 0 3px rgba(142,57,122,.15); }
-  #tvcb-root .tvcb-field.has-error input, #tvcb-root .tvcb-field.has-error textarea { border-color: var(--tvc-rose); }
-  #tvcb-root .tvcb-field__err { margin-top: 6px; font-size: 13px; line-height: 18px; color: #B3365F; }
-  #tvcb-root .tvcb-q__fields.is-one { grid-template-columns: 1fr; max-width: 520px; }
-
-  #tvcb-root .tvcb-quiz__nav { margin-top: auto; padding-top: 22px; border-top: 1px solid var(--tvc-line); display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 76px; }
-  #tvcb-root .tvcb-quiz__nav > div { margin-top: 26px; }
-  #tvcb-root button.tvcb-quiz__back {
-    display: inline-flex; align-items: center; gap: 6px; padding: 10px 4px; background: none; border: 0; cursor: pointer;
-    font-family: var(--tvc-display); font-size: 14px; font-weight: 800; color: var(--tvc-muted); transition: color .2s;
-  }
-  #tvcb-root button.tvcb-quiz__back:hover { color: var(--tvc-ink); }
-  #tvcb-root button.tvcb-quiz__next {
-    margin-left: auto; display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer; border-radius: 30px; padding: 15px 28px;
-    background: var(--tvc-gradient); color: #FFFFFF; font-family: var(--tvc-display); font-size: 15px; line-height: 20px; font-weight: 800;
-    box-shadow: 0 6px 18px rgba(206,66,114,.35); transition: transform .25s var(--tvc-ease), box-shadow .25s, opacity .2s;
-  }
-  #tvcb-root button.tvcb-quiz__next:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(206,66,114,.42); }
-  #tvcb-root button.tvcb-quiz__next:disabled { opacity: .4; cursor: not-allowed; transform: none; box-shadow: none; }
-  #tvcb-root button.tvcb-quiz__next.is-skip { background: #FFFFFF; color: var(--tvc-ink); border: 2px solid var(--tvc-ink); box-shadow: none; padding: 13px 26px; }
-  #tvcb-root .tvcb-quiz__hint { font-size: 12px; color: var(--tvc-muted); }
-
-  @media (max-width: 860px) {
-    #tvcb-root .tvcb-quiz { border-radius: 18px; }
-    #tvcb-root .tvcb-quiz__grid { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-    #tvcb-root .tvcb-quiz__side { display: none; }
-    #tvcb-root .tvcb-quiz__main { padding: 24px 20px 20px; min-height: 460px; }
-    #tvcb-root .tvcb-quiz__bar { padding: 12px 16px; }
-    #tvcb-root .tvcb-quiz__bar span:not(.tvcb-quiz__count) { display: none; }
-    #tvcb-root .tvcb-q__title { font-size: 19px; }
-    #tvcb-root .tvcb-q__opts.is-two { grid-template-columns: 1fr; }
-    #tvcb-root .tvcb-q__fields { grid-template-columns: 1fr; }
-    #tvcb-root button.tvcb-opt { padding: 14px 16px; }
-    #tvcb-root .tvcb-quiz__hint { display: none; }
-    #tvcb-root button.tvcb-quiz__next { white-space: nowrap; font-size: 14px; padding: 14px 20px; }
-    #tvcb-root button.tvcb-quiz__next.is-skip { padding: 12px 20px; }
-  }
-
-  @media (max-width: 900px) {
-    #tvcb-root .tvcb-step1 { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "form" "extra"; grid-template-rows: auto; row-gap: 24px; }
-    #tvcb-root .tvcb-head { text-align: center; align-items: center; }
-    #tvcb-root .tvcb-formcol { max-width: 640px; width: 100%; margin: 0 auto; }
-    #tvcb-root .tvcb-extra { max-width: 640px; width: 100%; margin: 8px auto 0; position: static; }
-    #tvcb-root .tvcb-fineprint { justify-content: center; }
-    #tvcb-root .tvcb-chips { justify-content: center; }
-  }
-
-  @media (max-width: 820px) {
-    #tvcb-root .tvcb-wrap { padding: 0 16px; }
-    #tvcb-root .tvcb-nav__inner { top: 12px; gap: 12px; padding: 8px 18px 8px 8px; }
-    #tvcb-root .tvcb-nav__logo { width: 38px; height: 38px; }
-    #tvcb-root .tvcb-nav__step { font-size: 11px; line-height: 15px; }
-    #tvcb-root .tvcb-hero { padding: 96px 0 56px; }
-    #tvcb-root .tvcb-display { font-size: 34px; }
-    #tvcb-root .tvcb-hero__sub { font-size: 16px; line-height: 27px; }
-    #tvcb-root .tvcb-stepper { gap: 6px; margin-bottom: 28px; }
-    #tvcb-root .tvcb-stepper__item { font-size: 10.5px; padding: 5px 10px 5px 5px; gap: 6px; letter-spacing: .04em; }
-    #tvcb-root .tvcb-stepper__dot { width: 20px; height: 20px; font-size: 11px; }
-    #tvcb-root .tvcb-stepper__line { width: 10px; }
-    #tvcb-root .tvcb-stepper__item:not(.is-active) { padding: 5px; }
-    #tvcb-root .tvcb-stepper__item:not(.is-active) .tvcb-stepper__label { display: none; }
-    #tvcb-root .tvcb-stepper__line { width: 22px; }
-    #tvcb-root .tvcb-chip { font-size: 13px; padding: 8px 13px; }
-    #tvcb-root .tvcb-footer__inner { justify-content: center; text-align: center; flex-direction: column; gap: 8px; }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    #tvcb-root *, #tvcb-root *::before, #tvcb-root *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    #tvca-root *, #tvca-root *::before, #tvca-root *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; }
   }
 </style>
 
-<div id="tvcb-root">
-
-  <!-- SECTION: NAV -->
-  <div class="tvcb-navbar">
-    <header class="tvcb-nav__inner">
-      <!-- Deliberately not a link: this page is the qualify + booking step,
-           and a clickable logo here is an exit route off the form and the
-           calendar. The thank-you page links back to the landing page instead. -->
-      <img class="tvcb-nav__logo" src="data:image/webp;base64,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" alt="The Viral Circle" width="44" height="44" />
-      <span class="tvcb-nav__step" id="tvcbNavStep">Step 1 of 3 &mdash; See If You Qualify</span>
+<div id="tvca-root">
+  <div class="tvca-shell">
+    <header class="tvca-top">
+      <div class="tvca-top__row">
+        <button type="button" class="tvca-icon-btn" id="tvcaBack" aria-label="Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg>
+        </button>
+        <div class="tvca-progress" role="progressbar" aria-label="Assessment progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="tvcaProg"><i id="tvcaProgFill"></i></div>
+        <button type="button" class="tvca-icon-btn" id="tvcaClose" aria-label="Close the assessment">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <p class="tvca-milestone" id="tvcaMilestone" aria-live="polite"></p>
     </header>
+    <div class="tvca-toast" id="tvcaToast" role="status" aria-live="polite"></div>
+    <main class="tvca-stage" id="tvcaStage">
+      <noscript><p style="padding:40px 0;text-align:center">This assessment needs JavaScript turned on.</p></noscript>
+    </main>
   </div>
-
-  <!-- SECTION: BOOKING -->
-  <section class="tvcb-hero tvcb-dots" id="tvcbHero">
-    <div class="tvcb-wrap">
-
-      <div class="tvcb-stepper tvcb-rise" aria-label="Progress">
-        <div class="tvcb-stepper__item is-active" id="tvcbStep1"><span class="tvcb-stepper__dot" id="tvcbStep1Dot">1</span><span class="tvcb-stepper__label">Qualify</span></div>
-        <span class="tvcb-stepper__line"></span>
-        <div class="tvcb-stepper__item" id="tvcbStep2"><span class="tvcb-stepper__dot">2</span><span class="tvcb-stepper__label">Book Your Call</span></div>
-        <span class="tvcb-stepper__line"></span>
-        <div class="tvcb-stepper__item"><span class="tvcb-stepper__dot">3</span><span class="tvcb-stepper__label">Confirmed</span></div>
-      </div>
-
-      <!-- STEP 1: QUALIFICATION FORM -->
-      <div id="tvcbStepForm" class="tvcb-step1">
-        <div class="tvcb-head">
-          <p class="tvcb-eyebrow tvcb-rise" style="--tvc-dl:80ms">QUICK QUALIFICATION</p>
-          <h1 class="tvcb-display tvcb-rise" style="--tvc-dl:160ms">See if you <span class="tvcb-plum">qualify.</span></h1>
-          <p class="tvcb-hero__sub tvcb-rise" style="--tvc-dl:240ms">A few quick questions so we come to the call already knowing your shop. Takes about 90 seconds.</p>
-        </div>
-
-
-        <!-- CUSTOM QUALIFY FORM: shown when LEAD_WEBHOOK_URL is set in the script below;
-             otherwise the GHL form underneath is used instead. -->
-        <div class="tvcb-quizwrap tvcb-rise" id="tvcbQuizWrap" style="--tvc-dl:320ms" hidden>
-        <div class="tvcb-quiz" id="tvcbQuiz">
-          <div class="tvcb-quiz__bar"><i></i><i></i><i></i><span>TVC creator community intake</span><span class="tvcb-quiz__count" id="tvcbQuizCount">1 / 5</span></div>
-          <div class="tvcb-quiz__progress" aria-hidden="true"><i id="tvcbQuizProg"></i></div>
-          <div class="tvcb-quiz__grid">
-            <aside class="tvcb-quiz__side">
-              <div>
-                <p class="tvcb-quiz__side-h">Apply to work with us</p>
-                <p class="tvcb-quiz__side-sub">Four quick questions, then where to reach you. About 60 seconds.</p>
-                <ol class="tvcb-quiz__steps" id="tvcbQuizSteps">
-                  <li data-from="0" data-to="2" data-n="1"><span>1</span><p>Your shop<small>Samples, CRM, creators</small></p></li>
-                  <li data-from="3" data-to="3" data-n="2"><span>2</span><p>Your website<small>So we can look you up</small></p></li>
-                  <li data-from="4" data-to="4" data-n="3"><span>3</span><p>Contact info<small>Where to reach you</small></p></li>
-                </ol>
-              </div>
-              <div class="tvcb-quiz__stat">
-                <p class="tvcb-eyebrow">THE GUARANTEE</p>
-                <b>100+ creators in 30 days</b>
-                <small>30–35% posting, or 100% of your money back.</small>
-              </div>
-            </aside>
-
-            <form class="tvcb-quiz__main" id="tvcbQuizForm" novalidate>
-              <fieldset class="tvcb-q" data-name="samples_per_month" data-required>
-                <legend class="tvcb-q__title">Roughly how many samples do you send to creators per month? <em>*</em></legend>
-                <p class="tvcb-q__note">Average over the last 2 months.</p>
-                <div class="tvcb-q__opts">
-              <button type="button" class="tvcb-opt" data-val="100–250" aria-pressed="false"><span class="tvcb-opt__radio" aria-hidden="true"></span><span>100–250</span></button>
-              <button type="button" class="tvcb-opt" data-val="250–500" aria-pressed="false"><span class="tvcb-opt__radio" aria-hidden="true"></span><span>250–500</span></button>
-              <button type="button" class="tvcb-opt" data-val="500–1,000" aria-pressed="false"><span class="tvcb-opt__radio" aria-hidden="true"></span><span>500–1,000</span></button>
-              <button type="button" class="tvcb-opt" data-val="1,000+" aria-pressed="false"><span class="tvcb-opt__radio" aria-hidden="true"></span><span>1,000+</span></button>
-            </div>
-              </fieldset>
-
-              <fieldset class="tvcb-q" data-name="affiliate_crm" data-required hidden>
-                <legend class="tvcb-q__title">Which TikTok Shop affiliate CRM do you use? <em>*</em></legend>
-                <div class="tvcb-q__opts is-two">
-              <button type="button" class="tvcb-opt" data-val="Cruva" aria-pressed="false"><span class="tvcb-opt__radio" aria-hidden="true"></span><span>Cruva</span></button>
-              <button type="button" class="tvcb-opt" data-val="Reacher" aria-pressed="false"><span class="tvcb-opt__radio" aria-hidden="true"></span><span>Reacher</span></button>
-              <button type="button" class="tvcb-opt" data-val="Euka" aria-pressed="false"><span class="tvcb-opt__radio" aria-hidden="true"></span><span>Euka</span></button>
-              <button type="button" class="tvcb-opt" data-val="Blazi" aria-pressed="false"><span class="tvcb-opt__radio" aria-hidden="true"></span><span>Blazi</span></button>
-              <button type="button" class="tvcb-opt" data-val="Other" aria-pressed="false"><span class="tvcb-opt__radio" aria-hidden="true"></span><span>Other</span></button>
-              <button type="button" class="tvcb-opt" data-val="None yet" aria-pressed="false"><span class="tvcb-opt__radio" aria-hidden="true"></span><span>None yet</span></button>
-            </div>
-              </fieldset>
-
-              <fieldset class="tvcb-q" data-name="creator_community" hidden>
-                <legend class="tvcb-q__title">Do you already have a creator community or affiliate list?</legend>
-                <div class="tvcb-q__opts">
-              <button type="button" class="tvcb-opt" data-val="Yes - active and posting" aria-pressed="false"><span class="tvcb-opt__radio" aria-hidden="true"></span><span>Yes - active and posting</span></button>
-              <button type="button" class="tvcb-opt" data-val="Yes - but it's gone quiet" aria-pressed="false"><span class="tvcb-opt__radio" aria-hidden="true"></span><span>Yes - but it's gone quiet</span></button>
-              <button type="button" class="tvcb-opt" data-val="No, not yet" aria-pressed="false"><span class="tvcb-opt__radio" aria-hidden="true"></span><span>No, not yet</span></button>
-            </div>
-              </fieldset>
-
-              <fieldset class="tvcb-q" hidden>
-                <legend class="tvcb-q__title">What's your website? <em>*</em></legend>
-                <p class="tvcb-q__note">Your brand's site or store link, so we can look at it before the call.</p>
-                <div class="tvcb-q__fields is-one">
-                  <div class="tvcb-field is-full">
-                    <label for="tvcbWebsite">Website <em>*</em></label>
-                    <input id="tvcbWebsite" name="website" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="yourbrand.com" data-check="website" />
-                  </div>
-                </div>
-              </fieldset>
-
-              <fieldset class="tvcb-q" hidden>
-                <legend class="tvcb-q__title">Where should we reach you?</legend>
-                <p class="tvcb-q__note">We'll send your call details here.</p>
-                <div class="tvcb-q__fields">
-                  <div class="tvcb-field is-full">
-                    <label for="tvcbName">Full name <em>*</em></label>
-                    <input id="tvcbName" name="full_name" type="text" autocomplete="name" placeholder="Enter your full name" data-check="name" />
-                  </div>
-                  <div class="tvcb-field">
-                    <label for="tvcbEmail">Email <em>*</em></label>
-                    <input id="tvcbEmail" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@yourbrand.com" data-check="email" />
-                  </div>
-                  <div class="tvcb-field">
-                    <label for="tvcbPhone">Phone <em>*</em></label>
-                    <input id="tvcbPhone" name="phone" type="tel" autocomplete="tel" placeholder="+1 (555) 000-0000" data-check="phone" />
-                  </div>
-                  <div class="tvcb-field is-full">
-                    <label for="tvcbNotes">Anything else you want our team to know before the call? (optional)</label>
-                    <textarea id="tvcbNotes" name="notes" rows="3"></textarea>
-                  </div>
-                </div>
-              </fieldset>
-
-              <div class="tvcb-quiz__nav">
-                <button type="button" class="tvcb-quiz__back" id="tvcbQuizBack" hidden><span aria-hidden="true">←</span> Back</button>
-                <span class="tvcb-quiz__hint" id="tvcbQuizHint">Tap an answer to continue</span>
-                <button type="submit" class="tvcb-quiz__next" id="tvcbQuizNext">Next <span aria-hidden="true">→</span></button>
-              </div>
-            </form>
-          </div>
-        </div>
-        <p class="tvcb-fineprint"><i></i>Limited brands at a time. No obligation either way.</p>
-        </div>
-
-        <div class="tvcb-formcol tvcb-rise" style="--tvc-dl:320ms">
-          <div class="tvcb-form-card is-loading" id="tvcbFormCard">
-            <div class="tvcb-cal-loader" id="tvcbFormLoader">
-              <div class="tvcb-cal-loader__icon">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm-7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm2 14H7v-2h7v2Zm3-4H7v-2h10v2Zm0-4H7V7h10v2Z"/></svg>
-              </div>
-              <p class="tvcb-cal-loader__text">Loading the form...</p>
-              <div class="tvcb-cal-loader__spinner"></div>
-            </div>
-          </div>
-          <p class="tvcb-fineprint"><i></i>Limited brands at a time. No obligation either way.</p>
-        </div>
-
-        <div class="tvcb-extra tvcb-rise" style="--tvc-dl:400ms">
-          <div class="tvcb-guar">
-            <p class="tvcb-eyebrow">THE GUARANTEE</p>
-            <p class="tvcb-guar__h">100+ creators in <span class="tvcb-pink">30 days.</span></p>
-            <p>30–35% of them actively posting. If we miss, you get 100% of your money back.</p>
-          </div>
-          <div class="tvcb-chips">
-            <span class="tvcb-chip"><span class="tvcb-tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.3 5 8.7l4.5-5.2"/></svg></span>You own the community</span>
-            <span class="tvcb-chip"><span class="tvcb-tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.3 5 8.7l4.5-5.2"/></svg></span>Certified TikTok Shop Partner</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- STEP 2: CALENDAR -->
-      <div id="tvcbStepBook" class="tvcb-step2" hidden>
-        <p class="tvcb-eyebrow" id="tvcbEyebrow">You're In.</p>
-        <h1 class="tvcb-display">Pick a time that <span class="tvcb-plum">works for you.</span></h1>
-        <p class="tvcb-hero__sub">30 minutes. We'll look at your shop, your samples and your current creators, and map out exactly what this looks like for your brand.</p>
-
-        <div class="tvcb-cal-card" id="tvcbCalCard">
-          <div class="tvcb-cal-loader" id="tvcbCalLoader" hidden>
-            <div class="tvcb-cal-loader__icon">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm0 16H5V8h14Z"/></svg>
-            </div>
-            <p class="tvcb-cal-loader__text">Loading calendar...</p>
-            <div class="tvcb-cal-loader__spinner"></div>
-          </div>
-        </div>
-
-        <div class="tvcb-chips">
-          <span class="tvcb-chip"><span class="tvcb-tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.3 5 8.7l4.5-5.2"/></svg></span>Free shop review</span>
-          <span class="tvcb-chip"><span class="tvcb-tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.3 5 8.7l4.5-5.2"/></svg></span>100% money-back guarantee</span>
-          <span class="tvcb-chip"><span class="tvcb-tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.3 5 8.7l4.5-5.2"/></svg></span>No obligation</span>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- SECTION: FOOTER -->
-  <footer class="tvcb-footer">
-    <div class="tvcb-wrap tvcb-footer__inner">
-      <span class="tvcb-footer__brand">The Viral Circle</span>
-      <span id="tvcbFooterCopy">&copy; 2026 The Viral Circle. All rights reserved.</span>
-    </div>
-  </footer>
-
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.13.16/bundle/libphonenumber-mobile.js"></script>
 <script>
 (function () {
   'use strict';
 
-  /* ============ EDIT THIS ============
-     Both values come straight out of GHL: Calendars > (your calendar) >
-     three-dot menu > Embed. Copy them from that snippet rather than making
-     them up.
-
-     GHL_CALENDAR_ID is the iframe id GHL generates ("{locationId}_{stamp}").
-     It looks arbitrary because it is, but form_embed.js uses it to match the
-     resize message to the right frame, so it has to be GHL's own value - a
-     guessed id means the calendar renders at the fallback height and never
-     grows to fit.
-
-     Leave the URL empty and the slot stays an empty framed box, so a GHL
-     Calendar element can be dropped on top of it instead. */
-  var GHL_CALENDAR_URL = 'https://link.omnii.co/widget/booking/hf5UpxtHWmu6jjqjcsfx';
-  var GHL_CALENDAR_ID  = 'vVQ2SoRUXrEjfXZfNFXa_1794513926957';
-
-  /* Qualification form (step 1) - the same GHL form the landing page used
-     to open in a popup. NAME must match the form's real name in GHL (used
-     for tracking and workflow triggers). HEIGHT is GHL's own data-height,
-     the fallback used until form_embed.js measures the form and resizes.
-
-     After a submit the page switches to the calendar by itself. It picks
-     up GHL's submit message, the form moving on inside its frame, and a
-     GHL redirect back to this page (with or without ?step=book). For the
-     most dependable result, set GHL > Forms > this form > On Submit to
-     redirect to:
-         https://theviralcircle.io/booking-page?step=book
-     Do NOT point that redirect at another page (e.g. a thank-you page) or
-     visitors leave before they ever see the calendar. If your GHL form can
-     add the contact's name/email to that URL, the calendar comes pre-filled.
-
-     The submit button's wording ("Submit & Book a Call") lives in the GHL
-     form builder, not in this code - the form runs in GHL's own frame.
-
-     Leave GHL_FORM_URL empty to skip straight to the calendar. */
-  var GHL_FORM_URL    = 'https://link.omnii.co/widget/form/sdBDlvyd0I8SBPhsuq9A';
-  var GHL_FORM_NAME   = 'Opt in Form - Intro Offers';
-  var GHL_FORM_HEIGHT = 1780;
-
-  /* Step-by-step qualify form (built into this page; replaces the GHL form
-     above once switched on).
-
-     LEAD_WEBHOOK_URL is the URL of a GHL workflow's "Inbound Webhook"
-     trigger. Every submit is POSTed there as JSON with these keys:
-         full_name, first_name, last_name, email, phone, website,
-         samples_per_month, affiliate_crm, creator_community, notes,
-         form_name, page_url, submitted_at,
-         plus any utm_* / fbclid / gclid / ttclid on this page's URL.
-     In that workflow, add "Create Or Update Contact" and map each key to
-     its contact field (custom fields for the three questions and website).
-
-     Leave it empty and the page keeps using the GHL form above, so
-     nothing is lost before the workflow exists. */
+  /* ====================== EDIT THESE ======================
+     LANDING_URL      where the close (x) button goes.
+     BOOK_URL         the booking page with the calendar (the separate page,
+                      tvc-creator-community-book-ghl.html).
+     NOT_FIT_URL      the not-a-fit page (tvc-creator-community-next-steps-ghl.html).
+                      "?r=not_on_tts" is added automatically.
+     LEAD_WEBHOOK_URL GHL "Inbound Webhook" trigger. Every screen from 3 on
+                      (once there is an email) POSTs the answers so far, so
+                      drop-offs can be chased. Keys match the spec's custom
+                      field names; see sendToGhl() below.
+     VERIFY_API       optional server for the checks a browser can't do on its
+                      own (WhatsApp code). Leave empty to skip the WhatsApp code
+                      step: numbers are still checked as valid mobile numbers.
+     TEAM_EMAILS      your team's addresses or domains. These get tagged
+                      test-lead and send nothing to Meta.
+     QUALIFY_SAMPLES  the Path A gate: samples per month. */
+  var LANDING_URL      = 'https://theviralcircle.io/creatorcommunity';
+  var BOOK_URL         = 'https://theviralcircle.io/book';
+  var NOT_FIT_URL      = 'https://theviralcircle.io/next-steps';
   var LEAD_WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/U6iljIZCcQuUJGSNypWA/webhook-trigger/85c19506-823f-494d-bb13-7dabfba9c5ec';
-  var LEAD_FORM_NAME   = 'TVC Creator Community - Qualify';
-  /* =================================== */
+  var VERIFY_API       = '';
+  var TEAM_EMAILS      = ['theviralcircle.io', 'theviralcircle.com'];
+  var QUALIFY_SAMPLES  = 200;
+  var CALL_MINUTES     = 30;
+  /* ======================================================== */
 
-  var root = document.getElementById('tvcb-root');
-  if (!root) return;
+  var STORE_KEY = 'tvc_assessment';
 
-  /* footer year */
-  var yearEl = document.getElementById('tvcbFooterCopy');
-  if (yearEl) yearEl.textContent = '© ' + new Date().getFullYear() + ' The Viral Circle. All rights reserved.';
+  function init() {
+    var root = document.getElementById('tvca-root');
+    if (!root || root.getAttribute('data-tvca-ready')) return;
+    root.setAttribute('data-tvca-ready', '1');
 
-  /* ---------- who is this person? ----------
-     URL params first (set your GHL form redirect to pass
-     ?name={{contact.name}}&email={{contact.email}}), then sessionStorage. */
-  function readParam(keys) {
-    try {
-      var qs = new URLSearchParams(window.location.search);
-      for (var i = 0; i < keys.length; i++) {
-        var v = qs.get(keys[i]);
-        if (v) return v.trim();
-      }
-    } catch (e) { /* no URLSearchParams support */ }
-    return '';
-  }
-  function readStore(key) {
-    try { return (sessionStorage.getItem(key) || '').trim(); } catch (e) { return ''; }
-  }
+    var stage = document.getElementById('tvcaStage');
+    var progFill = document.getElementById('tvcaProgFill');
+    var prog = document.getElementById('tvcaProg');
+    var milestoneEl = document.getElementById('tvcaMilestone');
+    var toastEl = document.getElementById('tvcaToast');
+    var backBtn = document.getElementById('tvcaBack');
+    var closeBtn = document.getElementById('tvcaClose');
+    var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var isPhone = !!(window.matchMedia && window.matchMedia('(max-width: 767px)').matches);
 
-  var leadName  = readParam(['name', 'first_name', 'full_name', 'firstName']) || readStore('tvc_lead_name');
-  var leadEmail = readParam(['email', 'contact_email'])                       || readStore('tvc_lead_email');
-  var leadPhone = readParam(['phone'])                                         || readStore('tvc_lead_phone');
+    /* ---------------- state ---------------- */
+    var state = load() || { a: {}, step: 1, ids: {}, started: Date.now(), times: {} };
+    state.a = state.a || {}; state.ids = state.ids || {}; state.times = state.times || {};
+    function save() { try { sessionStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+    function load() { try { return JSON.parse(sessionStorage.getItem(STORE_KEY) || 'null'); } catch (e) { return null; } }
+    var A = state.a;
 
-  /* carry them to the thank-you page */
-  try {
-    if (leadName)  sessionStorage.setItem('tvc_lead_name', leadName);
-    if (leadEmail) sessionStorage.setItem('tvc_lead_email', leadEmail);
-  } catch (e) { /* non-fatal */ }
+    /* tracking context: UTMs, click ids and Meta cookies, kept from first load */
+    function cookie(n) { var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; }
+    (function captureContext() {
+      var c = state.ctx || {};
+      try {
+        var qs = new URLSearchParams(location.search);
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid', 'ttclid'].forEach(function (k) { if (qs.get(k)) c[k] = qs.get(k); });
+        if (qs.get('test') === '1') c.test = true;
+      } catch (e) {}
+      if (!c.fbp && cookie('_fbp')) c.fbp = cookie('_fbp');
+      if (!c.fbc && cookie('_fbc')) c.fbc = cookie('_fbc');
+      if (!c.fbc && c.fbclid) c.fbc = 'fb.1.' + Date.now() + '.' + c.fbclid;
+      c.device = isPhone ? 'mobile' : 'desktop';
+      c.landing = c.landing || location.href.split('#')[0];
+      state.ctx = c; save();
+    })();
 
-  /* personalise the eyebrow */
-  var eyebrow = document.getElementById('tvcbEyebrow');
-  if (eyebrow && leadName) {
-    eyebrow.textContent = "You're In, " + leadName.split(' ')[0] + '.';
-  }
+    var first = function () { return (A.first_name || '').trim(); };
+    var esc = function (s) { return String(s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); };
+    var withName = function (t) { return t.replace(/\{first\}/g, '<em>' + esc(first() || 'there') + '</em>'); };
+    var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
+    var uid = function () { return 'tvc-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 9); };
 
-  /* ---------- tracking ----------
-     Same event names the landing page used for its popup, so existing
-     reports keep working:
-       TVC_FormOpen      the form really rendered (GHL widget booted)
-       TVC_FormStalled   the iframe loaded but the GHL widget never booted
-       TVC_FormSubmit    GHL reported the submission
-       TVC_CalendarShown the calendar step is on screen (from: form|return)
-     Each fires at most once per page view. */
-  var tracked = {}, trackQueue = [], trackRetry = null;
-  function flushTrackQueue() {
-    if (typeof window.fbq !== 'function') return false;
-    while (trackQueue.length) {
-      var e = trackQueue.shift();
-      try { window.fbq('trackCustom', e[0], e[1]); } catch (err) { /* pixel refused */ }
-    }
-    return true;
-  }
-  function track(name, params) {
-    var ev = 'TVC_' + name;
-    if (tracked[ev]) return;
-    tracked[ev] = true;
-    params = params || {};
-    try {
-      if (window.dataLayer && typeof window.dataLayer.push === 'function') {
-        var d = { event: ev };
-        for (var k in params) { if (params.hasOwnProperty(k)) d[k] = params[k]; }
-        window.dataLayer.push(d);
-      }
-    } catch (err) { /* no GTM */ }
-    trackQueue.push([ev, params]);
-    if (flushTrackQueue() || trackRetry) return;
-    /* GHL injects the Meta base code itself and it may not have run yet */
-    var tries = 0;
-    trackRetry = setInterval(function () {
-      if (flushTrackQueue() || ++tries > 40) { clearInterval(trackRetry); trackRetry = null; }
-    }, 250);
-  }
-
-  /* GHL's resize script, loaded at runtime because GHL strips literal script
-     tags. It must come from the same domain as the widget - the generic
-     link.msgsndr.com copy does not resize a white-labelled link.omnii.co
-     widget. One copy per domain serves both the form and the calendar. */
-  function loadEmbedScript(origin) {
-    if (document.querySelector('script[data-tvcb-ghl-embed="' + origin + '"]')) return;
-    var s = document.createElement('script');
-    s.src = origin + '/js/form_embed.js';
-    s.async = true;
-    s.setAttribute('data-tvcb-ghl-embed', origin);
-    document.body.appendChild(s);
-  }
-
-  /* ---------- step state ---------- */
-  var QUAL_KEY = 'tvc_qualified';
-  var stepForm = document.getElementById('tvcbStepForm');
-  var stepBook = document.getElementById('tvcbStepBook');
-  var navStep  = document.getElementById('tvcbNavStep');
-
-  function markQualified() {
-    try { sessionStorage.setItem(QUAL_KEY, '1'); } catch (e) { /* non-fatal */ }
-  }
-
-  var LEAVE_KEY = 'tvc_form_leave';
-
-  /* How this page was reached: 'navigate' (a link or a redirect),
-     'reload' (refresh) or 'back_forward' (Back/Forward button). */
-  function navigationType() {
-    try {
-      var nav = performance.getEntriesByType('navigation')[0];
-      if (nav && nav.type) return nav.type;
-    } catch (e) { /* older browser */ }
-    try {
-      var t = performance.navigation.type;
-      if (t === 1) return 'reload';
-      if (t === 2) return 'back_forward';
-    } catch (e) { /* no navigation timing */ }
-    return 'navigate';
-  }
-
-  function samePage(a, b) {
-    return a.origin === b.origin &&
-           a.pathname.replace(/\/+$/, '') === b.pathname.replace(/\/+$/, '');
-  }
-
-  /* Why this visitor should skip straight to the calendar, or '' if they
-     still need the form. Reads (and clears) the leave marker, so call once. */
-  function qualifiedReason() {
-    var leftAt = parseInt(readStore(LEAVE_KEY), 10);
-    try { sessionStorage.removeItem(LEAVE_KEY); } catch (e) { /* non-fatal */ }
-    var fresh = navigationType() === 'navigate';
-
-    /* the redirect URL set on the GHL form */
-    if (readParam(['step']) === 'book') return 'step';
-    /* submitted earlier in this browser tab */
-    if (readStore(QUAL_KEY) === '1') return 'session';
-    /* GHL's on-submit redirect pointed back at this page. The page has no
-       links to itself, so arriving here FROM here by a fresh navigation -
-       not a refresh, not Back - can only be that redirect. */
-    if (fresh && document.referrer) {
-      try { if (samePage(new URL(document.referrer), window.location)) return 'redirect'; }
-      catch (e) { /* unparsable referrer */ }
-    }
-    /* same redirect, for sites whose referrer policy strips the path: the
-       page unloaded moments ago with the visitor's focus inside the form */
-    if (fresh && leftAt && Date.now() - leftAt < 20000) return 'redirect';
-    return '';
-  }
-
-  function showCalendar(fromForm) {
-    if (stepForm) stepForm.hidden = true;
-    if (stepBook) stepBook.hidden = false;
-    if (navStep) navStep.textContent = 'Step 2 of 3 — Book Your Call';
-    var s1 = document.getElementById('tvcbStep1');
-    var s2 = document.getElementById('tvcbStep2');
-    var dot = document.getElementById('tvcbStep1Dot');
-    if (s1) { s1.classList.remove('is-active'); s1.classList.add('is-done'); }
-    if (dot) dot.textContent = '✓';
-    if (s2) s2.classList.add('is-active');
-    mountCalendar();
-    track('CalendarShown', { from: fromForm ? 'form' : 'return' });
-    if (fromForm) {
-      var hero = document.getElementById('tvcbHero');
-      try { hero.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-      catch (e) { hero.scrollIntoView(true); }
-    }
-  }
-
-  /* ---------- step 1: GHL qualification form ----------
-     Built as GHL's INLINE embed (not the popup variant its Share dialog
-     hands out). The full attribute set matters: form_embed.js only
-     auto-resizes, and only reports the submit, when it is all present. */
-  function mountForm() {
-    var card = document.getElementById('tvcbFormCard');
-    var loader = document.getElementById('tvcbFormLoader');
-    if (!card || card.querySelector('iframe')) return;
-
-    var formId = GHL_FORM_URL.split('/').pop().split('?')[0];
-    var origin = GHL_FORM_URL.split('/widget/')[0];
-    var domId  = 'inline-' + formId;
-
-    /* pass this page's ad/UTM parameters to the form so GHL attributes the lead */
-    var src = GHL_FORM_URL;
-    try {
-      var u = new URL(GHL_FORM_URL);
-      new URLSearchParams(window.location.search).forEach(function (v, k) {
-        if (k !== 'step' && !u.searchParams.has(k)) u.searchParams.set(k, v);
-      });
-      src = u.toString();
-    } catch (e) { /* old browser: plain URL */ }
-
-    var f = document.createElement('iframe');
-    f.src = src;
-    f.id = domId;
-    f.style.cssText = 'width:100%;border:none;display:block;height:' + GHL_FORM_HEIGHT + 'px';
-    f.setAttribute('title', GHL_FORM_NAME);
-    f.setAttribute('data-layout', '{"id":"INLINE"}');
-    f.setAttribute('data-trigger-type', 'alwaysShow');
-    f.setAttribute('data-trigger-value', '');
-    f.setAttribute('data-activation-type', 'alwaysActivated');
-    f.setAttribute('data-activation-value', '');
-    f.setAttribute('data-deactivation-type', 'neverDeactivate');
-    f.setAttribute('data-deactivation-value', '');
-    f.setAttribute('data-form-name', GHL_FORM_NAME);
-    f.setAttribute('data-height', String(GHL_FORM_HEIGHT));
-    f.setAttribute('data-layout-iframe-id', domId);
-    f.setAttribute('data-form-id', formId);
-    f.setAttribute('data-cookie-consent', 'true');
-    f.setAttribute('data-cookie-consent-provider', 'auto');
-
-    function revealForm() {
-      card.classList.remove('is-loading');
-      if (loader) loader.hidden = true;
-    }
-
-    /* Readiness keys off GHL's first message, not the load event: an error
-       page fires load exactly like a working form does. */
-    var readyAt = 0;
-    var submitted = false;
-
-    function formSubmitted(via) {
-      if (submitted) return;
-      submitted = true;
-      markQualified();
-      track('FormSubmit', { via: via });
-      /* a short pause lets the pixel beacon leave, and lets GHL show its
-         own confirmation for a beat */
-      setTimeout(function () { showCalendar(true); }, 600);
-    }
-
-    /* Nobody fills a multi-question form in 3 seconds; any "submitted"
-       signal that early is GHL setting up, not a submission. */
-    function tooEarly() { return !readyAt || Date.now() - readyAt < 3000; }
-
-    /* 1. GHL's own submit message */
-    window.addEventListener('message', function (e) {
-      if (e.origin !== origin || e.source !== f.contentWindow) return;
-      if (!readyAt) {
-        readyAt = Date.now();
-        revealForm();
-        track('FormOpen', {});
-      }
-      var raw;
-      try { raw = typeof e.data === 'string' ? e.data : JSON.stringify(e.data); }
-      catch (_) { return; }
-      if (!/submit|success|complete/i.test(raw || '')) return;
-      if (tooEarly()) return;
-      formSubmitted('message');
-    }, false);
-
-    /* 2. the form moved to another page inside its frame - GHL going on
-       to a thank-you page or redirect that form_embed.js didn't lift to
-       the whole window */
-    var loads = 0;
-    f.addEventListener('load', function () {
-      loads++;
-      if (loads === 1) {
-        revealForm();
-        setTimeout(function () { if (!readyAt) track('FormStalled', {}); }, 4000);
-        return;
-      }
-      if (!tooEarly()) formSubmitted('frame');
-    });
-
-    /* 3. GHL redirects the whole page right after the submit click: the
-       page unloads with the visitor's focus still inside the form. Leave a
-       marker so the reload lands on the calendar (see qualifiedReason). */
-    window.addEventListener('pagehide', function () {
-      if (submitted || tooEarly() || (stepForm && stepForm.hidden)) return;
-      if (document.activeElement !== f) return;
-      try { sessionStorage.setItem(LEAVE_KEY, String(Date.now())); } catch (e) { /* non-fatal */ }
-    });
-    /* never leave the loader up forever */
-    setTimeout(revealForm, 8000);
-
-    card.appendChild(f);
-    loadEmbedScript(origin);
-  }
-
-
-  /* ---------- step 1 (custom): the step-by-step qualify form ----------
-     Option questions move on by themselves once tapped; the website and
-     contact steps validate before moving on. On submit the answers go to
-     LEAD_WEBHOOK_URL and the page switches to the calendar, pre-filled. */
-  function sendLead(data) {
-    return new Promise(function (resolve) {
-      var settled = false;
-      var finish = function (v) { if (!settled) { settled = true; resolve(v); } };
-      /* never hold the visitor back for long: the calendar shows regardless */
-      setTimeout(function () { finish('timeout'); }, 4000);
-      var json = JSON.stringify(data);
-      var simple = function () {
-        /* fallback when the browser refuses the JSON request (CORS): a plain
-           form post that every endpoint accepts, sent without reading a reply */
-        var body = '';
-        try { body = new URLSearchParams(data).toString(); } catch (e) { body = json; }
-        try {
-          fetch(LEAD_WEBHOOK_URL, { method: 'POST', mode: 'no-cors', keepalive: true,
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
-            .then(function () { finish('sent'); }, function () { finish('failed'); });
-        } catch (e) { finish('failed'); }
-      };
-      if (!window.fetch) {
-        try {
-          var x = new XMLHttpRequest();
-          x.open('POST', LEAD_WEBHOOK_URL, true);
-          x.setRequestHeader('Content-Type', 'application/json');
-          x.onload = function () { finish(x.status < 300 ? 'ok' : 'failed'); };
-          x.onerror = function () { finish('failed'); };
-          x.send(json);
-        } catch (e) { finish('failed'); }
-        return;
-      }
-      fetch(LEAD_WEBHOOK_URL, { method: 'POST', keepalive: true,
-        headers: { 'Content-Type': 'application/json' }, body: json })
-        .then(function (r) { finish(r.ok ? 'ok' : 'failed'); }, simple);
-    });
-  }
-
-  function mountQuiz() {
-    var wrap = document.getElementById('tvcbQuizWrap');
-    var form = document.getElementById('tvcbQuizForm');
-    if (!wrap || !form || !LEAD_WEBHOOK_URL) return false;
-
-    var qs = Array.prototype.slice.call(form.querySelectorAll('.tvcb-q'));
-    var side = Array.prototype.slice.call(document.querySelectorAll('#tvcbQuizSteps li'));
-    var back = document.getElementById('tvcbQuizBack');
-    var next = document.getElementById('tvcbQuizNext');
-    var hint = document.getElementById('tvcbQuizHint');
-    var countEl = document.getElementById('tvcbQuizCount');
-    var prog = document.getElementById('tvcbQuizProg');
-    var answers = {};
-    var cur = 0, sending = false, started = false, advanceTimer = 0;
-
-    if (stepForm) stepForm.classList.add('is-quiz');
-    wrap.hidden = false;
-    track('FormOpen', { via: 'quiz' });
-
-    var isChoice = function (i) { return !!qs[i].querySelector('.tvcb-opt'); };
-    var nameOf = function (i) { return qs[i].getAttribute('data-name'); };
-    var lastStep = qs.length - 1;
-
-    function render(dir) {
-      qs.forEach(function (q, i) {
-        q.hidden = i !== cur;
-        q.classList.toggle('is-active', i === cur);
-        q.classList.toggle('is-back', i === cur && dir < 0);
-      });
-      back.hidden = cur === 0;
-      var q = qs[cur];
-      var choice = isChoice(cur);
-      var required = q.hasAttribute('data-required');
-      var answered = choice && !!answers[nameOf(cur)];
-      next.classList.remove('is-skip');
-      if (cur === lastStep) {
-        next.innerHTML = 'Submit &amp; Book a Call <span aria-hidden="true">→</span>';
-      } else if (choice && !required && !answered) {
-        next.textContent = 'Skip';
-        next.classList.add('is-skip');
-      } else {
-        next.innerHTML = 'Next <span aria-hidden="true">→</span>';
-      }
-      next.disabled = choice && required && !answered;
-      if (hint) hint.hidden = !choice || answered;
-      if (countEl) countEl.textContent = (cur + 1) + ' / ' + qs.length;
-      if (prog) prog.style.width = (cur / qs.length * 100) + '%';
-      side.forEach(function (li) {
-        var from = +li.getAttribute('data-from'), to = +li.getAttribute('data-to');
-        var done = cur > to;
-        li.classList.toggle('is-active', cur >= from && cur <= to);
-        li.classList.toggle('is-done', done);
-        li.firstElementChild.textContent = done ? '✓' : li.getAttribute('data-n');
-      });
-      if (dir) {
-        /* keep keyboard and screen-reader users on the new question,
-           without scrolling the page */
-        var target = q.querySelector('input, textarea') || q.querySelector('.tvcb-opt.is-sel') || q.querySelector('.tvcb-opt');
-        if (target) { try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); } }
-      }
-    }
-
-    function setError(input, msg) {
-      var field = input.closest('.tvcb-field');
-      var err = field.querySelector('.tvcb-field__err');
-      if (!msg) {
-        field.classList.remove('has-error');
-        input.removeAttribute('aria-invalid');
-        if (err) err.remove();
-        return true;
-      }
-      if (!err) {
-        err = document.createElement('p');
-        err.className = 'tvcb-field__err';
-        err.id = input.id + 'Err';
-        field.appendChild(err);
-      }
-      err.textContent = msg;
-      field.classList.add('has-error');
-      input.setAttribute('aria-invalid', 'true');
-      input.setAttribute('aria-describedby', err.id);
+    /* ---------------- validation ---------------- */
+    var JUNK_WORDS = /^(test|testing|tester|asdf|asdfg|qwer|qwerty|abc|abcd|xyz|xxx|aaa|fake|none|na|n\/a|name|first|last|user|admin|demo|sample|foo|bar|lorem|ipsum|hello|hi|null|undefined|john doe|jane doe)$/i;
+    function looksMashed(w) {
+      var s = w.toLowerCase();
+      if (/(.)\1\1/.test(s)) return true;                         /* same letter 3+ times */
+      if (JUNK_WORDS.test(s)) return true;
+      if (/^(asdf|qwer|zxcv|hjkl|jkl|sdf|dfg|fgh|ghj)/.test(s)) return true;
+      if (s.length >= 4 && !/[aeiouyáéíóúàèìòùäëïöüâêîôûãõåæøœ]/i.test(s)) return true; /* no vowels at all */
+      if (/[bcdfghjklmnpqrstvwxz]{5,}/i.test(s)) return true;      /* long consonant runs */
       return false;
     }
-
-    function checkInput(input) {
-      var v = (input.value || '').trim();
-      switch (input.getAttribute('data-check')) {
-        case 'website': return setError(input, /^\S+\.\S{2,}$/.test(v) ? '' : 'Enter your website, for example yourbrand.com');
-        case 'name':    return setError(input, v.length >= 2 ? '' : 'Enter your full name');
-        case 'email':   return setError(input, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Enter a valid email address');
-        case 'phone':   return setError(input, (v.replace(/\D/g, '').length >= 7) ? '' : 'Enter a phone number we can reach you on');
+    function checkName(v) {
+      var parts = v.trim().replace(/\s+/g, ' ').split(' ');
+      if (parts.length < 2) return 'Please enter your first and last name.';
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        if (!/^[\p{L}][\p{L}'’\-.]*$/u.test(p)) return 'Please enter your first and last name.';
+        if (p.replace(/[^\p{L}]/gu, '').length < 2 && i < 2) return 'Please enter your first and last name.';
       }
+      if (JUNK_WORDS.test(v.trim()) || looksMashed(parts[0]) || looksMashed(parts[parts.length - 1])) return 'Please enter your first and last name.';
+      return '';
+    }
+    var DISPOSABLE = ['mailinator.com', 'tempmail.com', 'temp-mail.org', 'temp-mail.io', 'tempmail.net', 'tempmailo.com', 'tmpmail.org', '10minutemail.com', '10minutemail.net',
+      'guerrillamail.com', 'guerrillamail.net', 'guerrillamailblock.com', 'sharklasers.com', 'grr.la', 'yopmail.com', 'yopmail.net', 'trashmail.com', 'trashmail.de',
+      'getnada.com', 'nada.email', 'dispostable.com', 'maildrop.cc', 'throwawaymail.com', 'fakeinbox.com', 'mintemail.com', 'mohmal.com', 'emailondeck.com',
+      'burnermail.io', 'spamgourmet.com', 'mailnesia.com', 'mytemp.email', 'tempinbox.com', 'mailcatch.com', 'inboxkitten.com', 'discard.email', 'moakt.com',
+      'tempr.email', 'emailfake.com', 'fakemail.net', 'luxusmail.org', 'mail.tm', 'mail.gw', 'tempail.com', 'mvrht.net', 'spambox.us', 'trbvm.com', 'byom.de'];
+    var FAKE_DOMAINS = ['example.com', 'example.org', 'example.net', 'test.com', 'test.org', 'test.net', 'email.com', 'domain.com', 'mail.com.com', 'abc.com', 'xyz.com', 'asdf.com', 'gmail.con', 'gmial.com', 'gamil.com', 'gmail.co', 'yahoo.con', 'hotmail.con'];
+    function emailFormatError(v) {
+      var e = v.trim().toLowerCase();
+      if (!/^[a-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\.[a-z]{2,}$/.test(e)) return true;
+      var local = e.split('@')[0], dom = e.split('@')[1];
+      if (DISPOSABLE.indexOf(dom) > -1 || FAKE_DOMAINS.indexOf(dom) > -1) return true;
+      if (/^(test|testing|asdf|qwerty|abc|fake|no|noreply|none|example|aaa+)\d*$/.test(local)) return true;
+      return false;
+    }
+    /* DNS-over-HTTPS lookups (Cloudflare, then Google). Resolves true/false, or
+       null when DNS can't be reached, in which case the check is skipped
+       rather than blocking a real person. */
+    function dohHas(name, type) {
+      var urls = ['https://cloudflare-dns.com/dns-query?name=' + encodeURIComponent(name) + '&type=' + type,
+                  'https://dns.google/resolve?name=' + encodeURIComponent(name) + '&type=' + type];
+      var tryOne = function (i) {
+        if (i >= urls.length) return Promise.resolve(null);
+        var ctrl = window.AbortController ? new AbortController() : null;
+        var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 4000);
+        return fetch(urls[i], { headers: { accept: 'application/dns-json' }, signal: ctrl ? ctrl.signal : undefined })
+          .then(function (r) { clearTimeout(t); if (!r.ok) throw 0; return r.json(); })
+          .then(function (j) {
+            if (j.Status === 3) return false;                       /* NXDOMAIN */
+            var want = type === 'MX' ? 15 : (type === 'AAAA' ? 28 : 1);
+            return !!(j.Answer || []).some(function (x) { return x.type === want || (type === 'A' && x.type === 5); });
+          })
+          .catch(function () { clearTimeout(t); return tryOne(i + 1); });
+      };
+      return tryOne(0);
+    }
+    var BLOCKED_SITES = ['tiktok.com', 'shop.tiktok.com', 'instagram.com', 'facebook.com', 'fb.com', 'amazon.com', 'amzn.to', 'linktr.ee', 'beacons.ai', 'x.com', 'twitter.com',
+      'youtube.com', 'youtu.be', 'pinterest.com', 'etsy.com', 'ebay.com', 'walmart.com', 'shopify.com', 'myshopify.com', 'stan.store', 'linkin.bio', 'bio.link', 'campsite.bio', 'lnk.bio', 'tap.bio', 'snapchat.com', 'whatsapp.com', 'wa.me', 'google.com', 'gmail.com'];
+    function normaliseSite(v) {
+      var s = v.trim();
+      if (!s) return null;
+      if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
+      try {
+        var u = new URL(s);
+        var host = u.hostname.toLowerCase().replace(/\.$/, '');
+        if (!/^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/.test(host)) return null;
+        return { url: 'https://' + host + (u.pathname !== '/' ? u.pathname : ''), host: host };
+      } catch (e) { return null; }
+    }
+    function isBlockedSite(host) {
+      var h = host.replace(/^www\./, '');
+      return BLOCKED_SITES.some(function (b) { return h === b || h.slice(-(b.length + 1)) === '.' + b; });
+    }
+
+    /* ---------------- scoring + routing ---------------- */
+    function sampleBucket(n) {
+      if (n >= 1000) return { v: 1000, s: 40, label: '1,000+' };
+      if (n >= 500)  return { v: 500,  s: 35, label: '500–999' };
+      if (n >= 200)  return { v: 200,  s: 30, label: '200–499' };
+      if (n >= 100)  return { v: 100,  s: 15, label: '100–199' };
+      return { v: 50, s: 5, label: 'Under 100' };
+    }
+    function community(n) { var b = sampleBucket(n); var c = b.v * 2 * 0.25; return { creators: c, posting: Math.round(c * 0.30) }; }
+    function gmvPoints(g) { return g >= 50000 ? 20 : g >= 20000 ? 15 : g >= 5000 ? 10 : 5; }
+    var TIMING_PTS = { 'Immediately': 15, 'In the next 2 weeks': 12, 'In 2–4 weeks': 9, 'In 1–2 months': 5, 'Just browsing': 2 };
+    function score() {
+      var s = sampleBucket(+A.samples_per_month || 0).s + gmvPoints(+A.tts_gmv_monthly || 0) + (TIMING_PTS[A.start_timeline] || 0) + Math.round((+A.desire_score || 0) * 1.5) + 10;
+      return Math.max(0, Math.min(100, s));
+    }
+
+    /* ---------------- tracking ---------------- */
+    var teamOrTest = function () {
+      if (state.ctx.test) return true;
+      var e = (A.email || '').toLowerCase();
+      return TEAM_EMAILS.some(function (t) { t = t.toLowerCase(); return e === t || e.slice(-(t.length + 1)) === '@' + t || e.slice(-(t.length + 1)) === '.' + t; });
+    };
+    function dash(name, data) {
+      try {
+        window.dataLayer = window.dataLayer || [];
+        var d = { event: 'TVC_' + name, device: state.ctx.device };
+        for (var k in data) if (data.hasOwnProperty(k)) d[k] = data[k];
+        window.dataLayer.push(d);
+      } catch (e) {}
+    }
+    var metaQueue = [];
+    function flushMeta() {
+      if (typeof window.fbq !== 'function') return false;
+      while (metaQueue.length) { var m = metaQueue.shift(); try { window.fbq(m[0], m[1], m[2], { eventID: m[3] }); } catch (e) {} }
       return true;
     }
-
-    function validStep(i) {
-      var ok = true, first = null;
-      Array.prototype.slice.call(qs[i].querySelectorAll('[data-check]')).forEach(function (input) {
-        if (!checkInput(input)) { ok = false; if (!first) first = input; }
-      });
-      if (first) first.focus();
-      return ok;
+    var metaTimer = null;
+    /* standard: Lead / Schedule. custom: AssessmentStart, QualifiedLead, GrowthLead.
+       Each gets an event_id that also goes to GHL, so a server copy (CAPI) can
+       be matched to this browser copy and counted once. */
+    function meta(name, standard, params) {
+      if (teamOrTest()) return null;
+      var id = state.ids[name] || (state.ids[name] = uid());
+      if (state.ids[name + '_sent']) return id;
+      state.ids[name + '_sent'] = 1; save();
+      metaQueue.push([standard ? 'track' : 'trackCustom', name, params || {}, id]);
+      if (!flushMeta() && !metaTimer) {
+        var tries = 0;
+        metaTimer = setInterval(function () { if (flushMeta() || ++tries > 40) { clearInterval(metaTimer); metaTimer = null; } }, 250);
+      }
+      return id;
     }
 
-    function go(dir) {
-      clearTimeout(advanceTimer);
-      if (dir > 0 && !validStep(cur)) return;
-      var to = Math.max(0, Math.min(lastStep, cur + dir));
-      if (to === cur) return;
-      cur = to;
-      render(dir);
+    /* ---------------- GHL: written as each screen is answered ---------------- */
+    function tagsNow() {
+      var t = ['assessment-started'];
+      if (A.assessment_path === 'A') t.push('path-a-community');
+      if (A.assessment_path === 'B') t.push('path-b-growth');
+      if (A.start_timeline === 'Immediately') t.push('priority-asap');
+      if (teamOrTest()) t.push('test-lead');
+      return t.join(',');
     }
-
-    /* choice questions: tap = answer, then move on */
-    qs.forEach(function (q, i) {
-      Array.prototype.slice.call(q.querySelectorAll('.tvcb-opt')).forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          Array.prototype.slice.call(q.querySelectorAll('.tvcb-opt')).forEach(function (b) {
-            b.classList.toggle('is-sel', b === btn);
-            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-          });
-          answers[nameOf(i)] = btn.getAttribute('data-val');
-          if (!started) { started = true; track('QuizStart', {}); }
-          render(0);
-          clearTimeout(advanceTimer);
-          advanceTimer = setTimeout(function () { if (cur === i) go(1); }, 320);
-        });
-      });
-    });
-
-    /* re-check a field as soon as it is corrected */
-    Array.prototype.slice.call(form.querySelectorAll('[data-check]')).forEach(function (input) {
-      input.addEventListener('input', function () {
-        if (input.closest('.tvcb-field').classList.contains('has-error')) checkInput(input);
-      });
-    });
-
-    back.addEventListener('click', function () { go(-1); });
-
-    /* Next / Submit button, and Enter in a text field */
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (cur < lastStep) { go(1); return; }
-      submit();
-    });
-
-    function val(id) { var el = document.getElementById(id); return el ? (el.value || '').trim() : ''; }
-
-    function submit() {
-      if (sending || !validStep(cur)) return;
-      sending = true;
-      next.disabled = true;
-      next.textContent = 'Sending…';
-
-      var full = val('tvcbName').replace(/\s+/g, ' ');
-      var parts = full.split(' ');
-      var site = val('tvcbWebsite');
-      var data = {
-        full_name: full,
-        first_name: parts[0] || '',
-        last_name: parts.slice(1).join(' '),
-        email: val('tvcbEmail'),
-        phone: val('tvcbPhone'),
-        website: site,
-        samples_per_month: answers.samples_per_month || '',
-        affiliate_crm: answers.affiliate_crm || '',
-        creator_community: answers.creator_community || '',
-        notes: val('tvcbNotes'),
-        form_name: LEAD_FORM_NAME,
-        page_url: window.location.href.split('#')[0],
+    function sendToGhl(extra) {
+      if (!LEAD_WEBHOOK_URL || !A.email) return;
+      var parts = (A.full_name || '').trim().split(/\s+/);
+      var d = {
+        form_name: 'TVC Creator Community - Assessment',
+        full_name: A.full_name || '', first_name: parts[0] || '', last_name: parts.slice(1).join(' '),
+        email: A.email || '', phone: A.phone || '', phone_verified: A.phone_verified ? 'Yes' : 'No',
+        tts_selling_sampling: A.tts_selling_sampling || '',
+        brand_name: A.brand_name || '', website_url: A.website_url || '',
+        tts_gmv_monthly: A.tts_gmv_monthly != null ? A.tts_gmv_monthly : '',
+        samples_per_month: A.samples_per_month != null ? A.samples_per_month : '',
+        creator_setup: A.creator_setup || '', creator_blocker: A.creator_blocker || '',
+        affiliate_crm: A.affiliate_crm || '', start_timeline: A.start_timeline || '',
+        desire_score: A.desire_score != null ? A.desire_score : '',
+        show_up_promise: A.show_up_promise || '',
+        assessment_last_step: state.lastAnswered || 0,
+        assessment_path: A.assessment_path || '',
+        community_score: A.community_score != null ? A.community_score : '',
+        est_community_size: A.est_community_size != null ? A.est_community_size : '',
+        est_posting: A.est_posting != null ? A.est_posting : '',
+        tags: tagsNow(),
+        is_test: teamOrTest() ? 'Yes' : 'No',
+        device: state.ctx.device, page_url: location.href.split('#')[0], landing_url: state.ctx.landing,
+        fbp: state.ctx.fbp || '', fbc: state.ctx.fbc || '',
+        lead_event_id: state.ids.Lead || '', qualified_event_id: state.ids.QualifiedLead || state.ids.GrowthLead || '',
         submitted_at: new Date().toISOString()
       };
-      /* ad and UTM parameters, so GHL keeps the lead's source */
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid', 'ttclid'].forEach(function (k) { d[k] = state.ctx[k] || ''; });
+      for (var k in (extra || {})) d[k] = extra[k];
       try {
-        new URLSearchParams(window.location.search).forEach(function (v, k) {
-          if (k !== 'step' && !(k in data)) data[k] = v;
+        fetch(LEAD_WEBHOOK_URL, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+          .catch(function () {
+            fetch(LEAD_WEBHOOK_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(d).toString() }).catch(function () {});
+          });
+      } catch (e) {}
+    }
+
+    /* ---------------- screens ---------------- */
+    var SCREENS = [
+      { n: 1, key: 'tts_selling_sampling', type: 'cards', q: 'Are you actively selling and sampling on TikTok Shop?', help: 'Pick the closest one.',
+        opts: [{ v: 'Yes', label: 'Yes, selling and sampling', ico: '🛍️' }, { v: 'No', label: 'Not on TikTok Shop yet', ico: '🌱' }] },
+      { n: 2, key: 'full_name', type: 'name', q: "Great. What's your name?", help: 'First and last, so we know who we are talking to.' },
+      { n: 3, key: 'email', type: 'email', q: 'Nice to meet you, {first}! Where should we send your results?', help: 'Use the email you check every day.' },
+      { n: 4, key: 'phone', type: 'phone', q: 'And your WhatsApp number, {first}?', help: 'We use it to send your call time and reminders. No spam.', milestoneAfter: 'WARM-UP DONE' },
+      { n: 5, key: 'brand_name', type: 'text', q: "What's your brand called?", help: 'The name your customers know you by.', placeholder: 'Your brand name' },
+      { n: 6, key: 'website_url', type: 'website', q: "What's your brand's website?", help: "We'll look at your shop before the call.", placeholder: 'yourbrand.com' },
+      { n: 7, key: 'tts_gmv_monthly', type: 'gmv', q: 'Roughly what does your TikTok Shop do a month, {first}?', help: 'A rough number is fine. This never decides anything on its own.' },
+      { n: 8, key: 'samples_per_month', type: 'samples', q: 'How many samples do you send a month?', help: 'Average of the last 2 months.', milestoneAfter: 'HALFWAY THERE' },
+      { n: 9, key: 'creator_setup', type: 'rows', q: 'What does your creator setup look like today?', help: 'Pick the closest one.',
+        opts: [{ v: 'Active community, posting', emo: '🔥' }, { v: "Community that's gone quiet", emo: '😴' }, { v: 'One-off creators, no community', emo: '🎲' }, { v: 'Nothing yet', emo: '🌱' }] },
+      { n: 10, key: 'creator_blocker', type: 'textarea', q: "{first}, what's the main thing stopping creators from posting for you again?", help: 'In your own words. This is what we dig into on the call.' },
+      { n: 11, key: 'affiliate_crm', type: 'rows', q: 'Which affiliate CRM do you use?', help: 'Pick the closest one.',
+        opts: [{ v: 'Cruva', emo: '🧭' }, { v: 'Reacher', emo: '📨' }, { v: 'Euka', emo: '🤖' }, { v: 'Blazi', emo: '⚡' }, { v: 'Other', emo: '🧩' }, { v: 'None', emo: '✋' }] },
+      { n: 12, key: 'start_timeline', type: 'rows', q: 'When do you want to start, {first}?', help: 'Pick the closest one.', milestoneAfter: 'ALMOST THERE',
+        opts: [{ v: 'Immediately', emo: '🚀' }, { v: 'In the next 2 weeks', emo: '📅' }, { v: 'In 2–4 weeks', emo: '🗓️' }, { v: 'In 1–2 months', emo: '⏳' }, { v: 'Just browsing', emo: '👀' }] },
+      { n: 13, key: 'desire_score', type: 'desire', q: 'How badly do you want creators posting for you every week?', help: '1 is "nice to have", 10 is "we need this now".' },
+      { n: 14, key: 'show_up_promise', type: 'promise', q: 'The call is a ' + CALL_MINUTES + '-minute mapping session with James. If something comes up, will you reschedule instead of missing it?', help: 'We hold the slot for you, so this matters.',
+        opts: [{ v: "I'll show up", emo: '✅' }, { v: "I'll reschedule if I can't make it", emo: '🔁' }] }
+    ];
+    var TOTAL = SCREENS.length;
+    var MILESTONE_ON = {}; SCREENS.forEach(function (s) { if (s.milestoneAfter) MILESTONE_ON[s.n + 1] = s.milestoneAfter; });
+
+    var current = 0, timers = [], interShown = false;
+    function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+
+    function setProgress(step) {
+      var pct = step > TOTAL ? 100 : Math.round(((step - 1) / TOTAL) * 100);
+      progFill.style.width = pct + '%';
+      prog.setAttribute('aria-valuenow', String(pct));
+    }
+    function setMilestone(step) {
+      var m = '';
+      for (var s = step; s >= 1; s--) { if (MILESTONE_ON[s]) { m = MILESTONE_ON[s]; break; } }
+      milestoneEl.innerHTML = m ? '<span>' + m + '</span>' : '';
+    }
+    function toast(html) {
+      toastEl.innerHTML = html;
+      toastEl.classList.add('is-on');
+      clearTimeout(toast.t);
+      toast.t = setTimeout(function () { toastEl.classList.remove('is-on'); }, 3800);
+    }
+
+    function setUrl(step, push) {
+      try {
+        var u = new URL(location.href);
+        u.searchParams.set('s', String(step));
+        if (push) history.pushState({ tvca: step }, '', u.toString()); else history.replaceState({ tvca: step }, '', u.toString());
+      } catch (e) {}
+    }
+
+    /* the first screen nobody has answered yet: you can't jump past a gap */
+    function firstOpen() {
+      for (var i = 0; i < SCREENS.length; i++) { var k = SCREENS[i].key; if (A[k] == null || A[k] === '') return SCREENS[i].n; }
+      return TOTAL;
+    }
+
+    function go(step, opts) {
+      opts = opts || {};
+      clearTimers();
+      if (step > TOTAL) step = TOTAL;
+      if (step < 1) step = 1;
+      if (step > firstOpen()) step = firstOpen();
+      var dir = step >= current ? 1 : -1;
+      current = step; state.step = step; save();
+      if (opts.url !== false) setUrl(step, !!opts.push);
+      /* the "Almost there" card plays once, on the way into the last screen */
+      if (step === TOTAL && dir > 0 && !interShown && opts.inter !== false) { interShown = true; return interstitial(); }
+      render(SCREENS[step - 1], dir);
+    }
+
+    function head(s) {
+      return '<p class="tvca-step-label">QUESTION ' + s.n + ' OF ' + TOTAL + '</p>' +
+        '<h1 class="tvca-q" id="tvcaQ' + s.n + '">' + withName(esc(s.q).replace(/\{first\}/g, '{first}')) + '</h1>' +
+        (s.help ? '<p class="tvca-help">' + esc(s.help) + '</p>' : '');
+    }
+    function foot(label) {
+      return '<div class="tvca-foot"><button type="button" class="tvca-cta" id="tvcaNext" aria-disabled="true">' + (label || 'Continue') + ' <span aria-hidden="true">→</span></button>' +
+        (isPhone ? '' : '<p class="tvca-enter">or press <b>Enter</b> ↵</p>') + '</div>';
+    }
+
+    function render(s, dir) {
+      setProgress(s.n);
+      setMilestone(s.n);
+      backBtn.classList.toggle('is-off', s.n === 1);
+      var el = document.createElement('section');
+      el.className = 'tvca-screen' + (dir < 0 ? ' is-back' : '');
+      el.setAttribute('aria-labelledby', 'tvcaQ' + s.n);
+      var html = head(s);
+      var t = s.type;
+      if (t === 'cards') {
+        html += '<div class="tvca-body"><div class="tvca-grid" role="radiogroup" aria-labelledby="tvcaQ' + s.n + '">' + s.opts.map(function (o) {
+          var sel = A[s.key] === o.v;
+          return '<button type="button" class="tvca-card' + (sel ? ' is-sel' : '') + '" role="radio" aria-checked="' + sel + '" data-v="' + esc(o.v) + '"><span class="tvca-card__ico" aria-hidden="true">' + o.ico + '</span><span>' + esc(o.label) + '</span><span class="tvca-radio" aria-hidden="true"></span></button>';
+        }).join('') + '</div></div>';
+      } else if (t === 'rows' || t === 'promise') {
+        html += '<div class="tvca-body" role="radiogroup" aria-labelledby="tvcaQ' + s.n + '">' + s.opts.map(function (o) {
+          var sel = A[s.key] === o.v;
+          return '<button type="button" class="tvca-row' + (sel ? ' is-sel' : '') + '" role="radio" aria-checked="' + sel + '" data-v="' + esc(o.v) + '"><span class="tvca-row__emo" aria-hidden="true">' + o.emo + '</span><span>' + esc(o.v) + '</span><span class="tvca-radio" aria-hidden="true"></span></button>';
+        }).join('') + '</div>';
+        if (t === 'promise') html += '<div class="tvca-hold-wrap" id="tvcaHoldWrap" hidden>' +
+          '<button type="button" class="tvca-hold" id="tvcaHold" aria-label="Press and hold to promise">' +
+          '<svg viewBox="0 0 192 192" aria-hidden="true"><circle class="tvca-hold__track" cx="96" cy="96" r="90"/><circle class="tvca-hold__fill" id="tvcaHoldFill" cx="96" cy="96" r="90" stroke-dasharray="565.5" stroke-dashoffset="565.5"/></svg>' +
+          '<span class="tvca-hold__emo" aria-hidden="true">🤝</span><span class="tvca-hold__t">Hold to promise</span><span class="tvca-hold__s">Press &amp; hold</span></button>' +
+          '<p class="tvca-hold-note" id="tvcaHoldNote" aria-live="polite">Keep holding until the ring fills.</p></div>';
+      } else if (t === 'name') {
+        html += '<div class="tvca-body"><div class="tvca-field" id="tvcaF"><label for="tvcaIn">Full name</label><input class="tvca-input" id="tvcaIn" type="text" autocomplete="name" autocapitalize="words" placeholder="First and last name" value="' + esc(A.full_name || '') + '" /></div></div>' + foot();
+      } else if (t === 'email') {
+        html += '<div class="tvca-body"><div class="tvca-field" id="tvcaF"><label for="tvcaIn">Email</label><input class="tvca-input" id="tvcaIn" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@yourbrand.com" value="' + esc(A.email || '') + '" /></div></div>' + foot();
+      } else if (t === 'phone') {
+        html += '<div class="tvca-body"><div class="tvca-field" id="tvcaF"><label for="tvcaIn">WhatsApp number</label><div class="tvca-phone"><span class="tvca-cc"><span class="tvca-select tvca-cc__face" id="tvcaCcFace" aria-hidden="true"></span><select id="tvcaCc" aria-label="Country code"></select></span><input class="tvca-input" id="tvcaIn" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="415 555 2671" value="' + esc(A.phone_national || '') + '" /></div></div>' +
+          '<div class="tvca-field" id="tvcaCodeF" hidden><label for="tvcaCode0">Enter the 4-digit code we sent on WhatsApp</label><div class="tvca-code">' + [0, 1, 2, 3].map(function (i) { return '<input class="tvca-input" id="tvcaCode' + i + '" inputmode="numeric" maxlength="1" autocomplete="' + (i ? 'off' : 'one-time-code') + '" aria-label="Digit ' + (i + 1) + '" />'; }).join('') + '</div><button type="button" class="tvca-linkbtn" id="tvcaResend">Resend the code</button></div></div>' + foot();
+      } else if (t === 'text') {
+        html += '<div class="tvca-body"><div class="tvca-field" id="tvcaF"><label for="tvcaIn">Brand name</label><input class="tvca-input" id="tvcaIn" type="text" autocomplete="organization" placeholder="' + esc(s.placeholder) + '" value="' + esc(A[s.key] || '') + '" /></div></div>' + foot();
+      } else if (t === 'website') {
+        html += '<div class="tvca-body"><div class="tvca-field" id="tvcaF"><label for="tvcaIn">Website</label><input class="tvca-input" id="tvcaIn" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="' + esc(s.placeholder) + '" value="' + esc(A.website_input || '') + '" /></div></div>' + foot();
+      } else if (t === 'textarea') {
+        html += '<div class="tvca-body"><div class="tvca-field" id="tvcaF"><label for="tvcaIn" class="tvca-visually">Your answer</label><textarea class="tvca-textarea" id="tvcaIn" placeholder="Tell me what is really going on.">' + esc(A[s.key] || '') + '</textarea><p class="tvca-hint"><span>A sentence or two is perfect.</span><b id="tvcaCount">0 / 20</b></p></div></div>' + foot();
+      } else if (t === 'gmv' || t === 'samples' || t === 'desire') {
+        html += '<div class="tvca-body"><div class="tvca-bignum" aria-live="polite" id="tvcaBig"></div>' +
+          '<div class="tvca-range is-idle" id="tvcaRange"><input class="tvca-slider" id="tvcaIn" type="range" min="0" max="' + (t === 'desire' ? 9 : 1000) + '" step="1" value="' + (t === 'desire' ? 4 : 0) + '" aria-labelledby="tvcaQ' + s.n + '" />' +
+          '<div class="tvca-range__ends"><span>' + (t === 'gmv' ? '$0' : t === 'samples' ? '0' : '1') + '</span><span>' + (t === 'gmv' ? '$500k+' : t === 'samples' ? '2,000+' : '10') + '</span></div></div>' +
+          (t === 'samples' ? '<div class="tvca-live" id="tvcaLive"><p class="tvca-live__lead">Your sample pool could support</p><div class="tvca-live__nums"><div class="tvca-live__num"><b id="tvcaLiveC">–</b><span>creators in your community</span></div><div class="tvca-live__num"><b id="tvcaLiveP">–</b><span>posting in 30 days</span></div></div></div>' : '') +
+          '</div>' + foot();
+      }
+      el.innerHTML = html;
+      stage.innerHTML = '';
+      stage.appendChild(el);
+      var wire = WIRE[t]; if (wire) wire(s, el);
+      var focusEl = el.querySelector('input:not([type=range]), textarea');
+      if (focusEl && !isPhone) { try { focusEl.focus({ preventScroll: true }); } catch (e) { focusEl.focus(); } }
+      else { var h = el.querySelector('.tvca-q'); if (h) { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) {} } }
+      window.scrollTo(0, 0);
+      state.times[s.n] = state.times[s.n] || Date.now();
+      if (s.n === 1) meta('AssessmentStart', false, {});
+      dash('AssessmentView', { step: s.n });
+    }
+
+    /* ---------- answer handling ---------- */
+    function answered(s, value, extra) {
+      A[s.key] = value;
+      for (var k in (extra || {})) A[k] = extra[k];
+      state.lastAnswered = Math.max(state.lastAnswered || 0, s.n);
+      var took = state.times[s.n] ? Math.round((Date.now() - state.times[s.n]) / 1000) : null;
+      save();
+      dash('AssessmentStep', { step: s.n, seconds: took, utm_source: state.ctx.utm_source || '' });
+      if (s.n === 1 && value === 'No') return notFit();
+      if (s.n === 3) meta('Lead', true, {});
+      if (s.n >= 3) sendToGhl({ assessment_event: 'step_' + s.n });
+      if (s.n === TOTAL) return finish();
+      go(s.n + 1, { push: true });
+    }
+
+    function nextBtn(el) { return el.querySelector('#tvcaNext'); }
+    function setReady(el, ok) { var b = nextBtn(el); if (b) b.setAttribute('aria-disabled', ok ? 'false' : 'true'); }
+    function showErr(el, msg) {
+      var f = el.querySelector('#tvcaF'); if (!f) return;
+      var e = f.querySelector('.tvca-err');
+      if (!msg) { f.classList.remove('is-error'); if (e) e.remove(); var i0 = f.querySelector('input,textarea'); if (i0) i0.removeAttribute('aria-invalid'); return; }
+      if (!e) { e = document.createElement('p'); e.className = 'tvca-err'; e.id = 'tvcaErr'; e.setAttribute('role', 'alert'); f.appendChild(e); }
+      e.textContent = msg;
+      f.classList.add('is-error');
+      var inp = f.querySelector('input,textarea'); if (inp) { inp.setAttribute('aria-invalid', 'true'); inp.setAttribute('aria-describedby', 'tvcaErr'); }
+      f.classList.remove('is-shake'); void f.offsetWidth; f.classList.add('is-shake');
+    }
+    function busy(el, on) {
+      var b = nextBtn(el); if (!b) return;
+      if (on) { b._html = b.innerHTML; b.innerHTML = '<span class="tvca-cta__spin" aria-hidden="true"></span> Checking'; b.classList.add('is-busy'); }
+      else if (b._html) { b.innerHTML = b._html; b.classList.remove('is-busy'); }
+    }
+    /* Continue + Enter both run the screen's submit; the button stays pale until valid */
+    function wireSubmit(el, ready, submit) {
+      var b = nextBtn(el);
+      var input = el.querySelector('input:not([type=range]):not([id^="tvcaCode"]), textarea');
+      var refresh = function () { setReady(el, ready()); };
+      refresh();
+      if (input) input.addEventListener('input', function () { refresh(); if (el.querySelector('.is-error')) showErr(el, ''); });
+      b.addEventListener('click', function () {
+        if (b.getAttribute('aria-disabled') === 'true') { var i = el.querySelector('input,textarea'); if (i && i.type !== 'range') i.focus(); return; }
+        submit();
+      });
+      if (input && input.tagName === 'INPUT') input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); b.click(); } });
+      return refresh;
+    }
+
+    function choose(s, el, autoAdvance) {
+      Array.prototype.forEach.call(el.querySelectorAll('[data-v]'), function (btn) {
+        btn.addEventListener('click', function () {
+          Array.prototype.forEach.call(el.querySelectorAll('[data-v]'), function (b) { b.classList.toggle('is-sel', b === btn); b.setAttribute('aria-checked', b === btn ? 'true' : 'false'); });
+          var v = btn.getAttribute('data-v');
+          if (autoAdvance) timers.push(setTimeout(function () { answered(s, v); }, 260));
+          else autoAdvance === false && s.onPick && s.onPick(v, el);
         });
-      } catch (e) { /* old browser */ }
-
-      leadName = full; leadEmail = data.email; leadPhone = data.phone;
-      try {
-        sessionStorage.setItem('tvc_lead_name', leadName);
-        sessionStorage.setItem('tvc_lead_email', leadEmail);
-        sessionStorage.setItem('tvc_lead_phone', leadPhone);
-      } catch (e) { /* non-fatal */ }
-      if (eyebrow && parts[0]) eyebrow.textContent = "You're In, " + parts[0] + '.';
-
-      if (prog) prog.style.width = '100%';
-      sendLead(data).then(function (result) {
-        track('FormSubmit', { via: 'quiz', delivery: result });
-        markQualified();
-        showCalendar(true);
       });
     }
 
-    render(0);
-    return true;
-  }
+    var WIRE = {
+      cards: function (s, el) { choose(s, el, true); },
+      rows: function (s, el) { choose(s, el, true); },
+      name: function (s, el) {
+        var inp = el.querySelector('#tvcaIn');
+        wireSubmit(el, function () { return inp.value.trim().split(/\s+/).length >= 2; }, function () {
+          var msg = checkName(inp.value);
+          if (msg) return showErr(el, msg);
+          var clean = inp.value.trim().replace(/\s+/g, ' ').replace(/(^|[\s\-'’])(\p{Ll})/gu, function (m, a, b) { return a + b.toUpperCase(); });
+          var parts = clean.split(' ');
+          answered(s, clean, { first_name: parts[0], last_name: parts.slice(1).join(' ') });
+        });
+      },
+      email: function (s, el) {
+        var inp = el.querySelector('#tvcaIn');
+        wireSubmit(el, function () { return /@.+\./.test(inp.value); }, function () {
+          var v = inp.value.trim().toLowerCase();
+          var bad = "That email doesn't look right. Use the one you check every day.";
+          if (emailFormatError(v)) return showErr(el, bad);
+          busy(el, true);
+          dohHas(v.split('@')[1], 'MX').then(function (has) {
+            busy(el, false);
+            if (has === false) return showErr(el, bad);
+            answered(s, v);
+          });
+        });
+      },
+      phone: function (s, el) {
+        var L = window.libphonenumber;
+        var sel = el.querySelector('#tvcaCc'), inp = el.querySelector('#tvcaIn');
+        var codeF = el.querySelector('#tvcaCodeF');
+        var codes = Array.prototype.slice.call(el.querySelectorAll('[id^="tvcaCode"]'));
+        var names = null; try { names = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) {}
+        var flag = function (cc) { return cc.replace(/./g, function (ch) { return String.fromCodePoint(127397 + ch.charCodeAt(0)); }); };
+        var countries = L ? L.getCountries() : ['US', 'GB', 'CA', 'AU', 'PK', 'IN', 'AE'];
+        var list = countries.map(function (cc) {
+          var dial = L ? L.getCountryCallingCode(cc) : ({ US: '1', GB: '44', CA: '1', AU: '61', PK: '92', IN: '91', AE: '971' })[cc];
+          return { cc: cc, dial: dial, name: names ? names.of(cc) : cc };
+        }).sort(function (a, b) { return a.name.localeCompare(b.name); });
+        var TOP = ['US', 'GB', 'CA', 'AU'];
+        var opt = function (c) { return '<option value="' + c.cc + '">' + flag(c.cc) + ' +' + c.dial + ' ' + esc(c.name) + '</option>'; };
+        sel.innerHTML = '<optgroup label="Common">' + list.filter(function (c) { return TOP.indexOf(c.cc) > -1; }).sort(function (a, b) { return TOP.indexOf(a.cc) - TOP.indexOf(b.cc); }).map(opt).join('') + '</optgroup><optgroup label="All countries">' + list.map(opt).join('') + '</optgroup>';
+        sel.value = A.phone_country || 'US';
+        var face = el.querySelector('#tvcaCcFace');
+        var showFace = function () { var c = list.filter(function (x) { return x.cc === sel.value; })[0]; if (c && face) face.textContent = flag(c.cc) + ' +' + c.dial; };
+        showFace();
+        var verified = false, verifying = false;
+        var parsed = function () {
+          if (!L) { var d = inp.value.replace(/\D/g, ''); return d.length >= 7 && d.length <= 15 ? { number: '+' + (inp.value.trim().charAt(0) === '+' ? '' : (list.filter(function (x) { return x.cc === sel.value; })[0] || {}).dial || '') + d, valid: true } : null; }
+          var raw = inp.value.trim();
+          var p = L.parsePhoneNumberFromString(raw, raw.charAt(0) === '+' ? undefined : sel.value);
+          return p ? { number: p.number, valid: p.isValid(), country: p.country, national: p.formatNational() } : null;
+        };
+        var refresh = wireSubmit(el, function () { return inp.value.replace(/\D/g, '').length >= 6; }, function () {
+          var p = parsed();
+          if (!p || !p.valid) return showErr(el, "That number doesn't look right. Include your country code, e.g. +1 415 555 2671.");
+          if (!VERIFY_API) return answered(s, p.number, { phone_country: p.country || sel.value, phone_national: inp.value.trim(), phone_verified: false });
+          if (verified) return answered(s, p.number, { phone_country: p.country || sel.value, phone_national: inp.value.trim(), phone_verified: true });
+          /* WhatsApp code: send, then check the 4 digits on this same screen */
+          if (codeF.hidden) {
+            busy(el, true);
+            fetch(VERIFY_API.replace(/\/$/, '') + '/whatsapp/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone: p.number }) })
+              .then(function (r) { busy(el, false); if (!r.ok) throw 0; codeF.hidden = false; codes[0].focus(); nextBtn(el).firstChild.nodeValue = 'Verify '; })
+              .catch(function () { busy(el, false); showErr(el, "We couldn't send a code to that number. Check it's on WhatsApp, or try again."); });
+            return;
+          }
+          var code = codes.map(function (c) { return c.value; }).join('');
+          if (code.length < 4 || verifying) return;
+          verifying = true; busy(el, true);
+          fetch(VERIFY_API.replace(/\/$/, '') + '/whatsapp/check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone: p.number, code: code }) })
+            .then(function (r) { return r.ok ? r.json() : { ok: false }; })
+            .then(function (j) {
+              verifying = false; busy(el, false);
+              if (!j.ok) { codes.forEach(function (c) { c.value = ''; }); codes[0].focus(); return showErr(el, 'Wrong code. Try again or resend.'); }
+              verified = true; answered(s, p.number, { phone_country: p.country || sel.value, phone_national: inp.value.trim(), phone_verified: true });
+            })
+            .catch(function () { verifying = false; busy(el, false); showErr(el, 'Wrong code. Try again or resend.'); });
+        });
+        if (L) inp.addEventListener('input', function () {
+          var v = inp.value; if (v.charAt(0) === '+') return;
+          var f = new L.AsYouType(sel.value).input(v.replace(/[^\d]/g, ''));
+          if (v.length > (inp._last || '').length) inp.value = f;
+          inp._last = inp.value;
+        });
+        sel.addEventListener('change', function () { showFace(); refresh(); showErr(el, ''); inp.focus(); });
+        codes.forEach(function (c, i) {
+          c.addEventListener('input', function () { c.value = c.value.replace(/\D/g, '').slice(-1); if (c.value && codes[i + 1]) codes[i + 1].focus(); if (codes.every(function (x) { return x.value; })) nextBtn(el).click(); });
+          c.addEventListener('keydown', function (e) { if (e.key === 'Backspace' && !c.value && codes[i - 1]) codes[i - 1].focus(); });
+          c.addEventListener('paste', function (e) { var t = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, ''); if (t.length >= 4) { e.preventDefault(); codes.forEach(function (x, j) { x.value = t[j] || ''; }); nextBtn(el).click(); } });
+        });
+        var resend = el.querySelector('#tvcaResend');
+        if (resend) resend.addEventListener('click', function () { codeF.hidden = true; codes.forEach(function (c) { c.value = ''; }); nextBtn(el).click(); });
+      },
+      text: function (s, el) {
+        var inp = el.querySelector('#tvcaIn');
+        wireSubmit(el, function () { return inp.value.trim().length >= 2; }, function () {
+          var v = inp.value.trim().replace(/\s+/g, ' ');
+          if (v.length < 2 || !/\p{L}/u.test(v) || /^(.)\1+$/i.test(v.replace(/\s/g, '')) || JUNK_WORDS.test(v)) return showErr(el, "What's your brand called?");
+          answered(s, v);
+        });
+      },
+      website: function (s, el) {
+        var inp = el.querySelector('#tvcaIn');
+        var bad = "Please add your brand's own website, not a social or TikTok Shop link.";
+        wireSubmit(el, function () { return /\.\S{2,}/.test(inp.value); }, function () {
+          var n = normaliseSite(inp.value);
+          if (!n || isBlockedSite(n.host)) return showErr(el, bad);
+          busy(el, true);
+          var bare = n.host.replace(/^www\./, '');
+          Promise.all([dohHas(n.host, 'A'), dohHas(n.host, 'AAAA'), n.host !== bare ? dohHas(bare, 'A') : Promise.resolve(false)]).then(function (r) {
+            var known = r.some(function (x) { return x === true; }) || r.every(function (x) { return x === null; });
+            if (!known) { busy(el, false); return showErr(el, "We couldn't find that website. Check the spelling, e.g. yourbrand.com."); }
+            /* does it answer within 5 seconds? an opaque reply is enough; a
+               network error means nothing is there */
+            var ctrl = window.AbortController ? new AbortController() : null;
+            var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 5000);
+            fetch(n.url, { mode: 'no-cors', cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+              .then(function () { clearTimeout(t); busy(el, false); answered(s, n.url, { website_input: inp.value.trim() }); })
+              .catch(function () { clearTimeout(t); busy(el, false); answered(s, n.url, { website_input: inp.value.trim(), website_slow: 'yes' }); });
+          });
+        });
+      },
+      textarea: function (s, el) {
+        var inp = el.querySelector('#tvcaIn'), count = el.querySelector('#tvcaCount');
+        var len = function () { return inp.value.trim().length; };
+        var upd = function () { count.textContent = Math.min(len(), 999) + ' / 20'; count.classList.toggle('is-ok', len() >= 20); };
+        upd(); inp.addEventListener('input', upd);
+        wireSubmit(el, function () { return len() >= 20; }, function () {
+          var v = inp.value.trim();
+          if (v.length < 20 || /^(.)\1+$/.test(v.replace(/\s/g, '')) || !/[\p{L}\p{N}]/u.test(v) || v.replace(/[^\p{L}]/gu, '').length < 10) return showErr(el, 'Tell us a bit more, at least a sentence.');
+          answered(s, v);
+        });
+        inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); nextBtn(el).click(); } });
+      },
+      gmv: function (s, el) { slider(s, el); },
+      samples: function (s, el) { slider(s, el); },
+      desire: function (s, el) { slider(s, el); },
+      promise: function (s, el) {
+        var wrap = el.querySelector('#tvcaHoldWrap');
+        var pick = function (v) {
+          A.show_up_choice = v; save();
+          wrap.hidden = false;
+          timers.push(setTimeout(function () { wrap.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }); }, 80));
+        };
+        Array.prototype.forEach.call(el.querySelectorAll('[data-v]'), function (btn) {
+          btn.addEventListener('click', function () {
+            Array.prototype.forEach.call(el.querySelectorAll('[data-v]'), function (b) { b.classList.toggle('is-sel', b === btn); b.setAttribute('aria-checked', b === btn ? 'true' : 'false'); });
+            pick(btn.getAttribute('data-v'));
+          });
+        });
+        if (A.show_up_choice) { var pre = el.querySelector('[data-v="' + A.show_up_choice.replace(/"/g, '\\"') + '"]'); if (pre) pre.click(); }
+        holdButton(el, function () { answered(s, 'Yes', { show_up_choice: A.show_up_choice }); });
+      }
+    };
 
-  /* ---------- step 2: GHL calendar ---------- */
-  var calendarMounted = false;
-  function mountCalendar() {
-    var card = document.getElementById('tvcbCalCard');
-    var loader = document.getElementById('tvcbCalLoader');
-
-    if (calendarMounted || !GHL_CALENDAR_URL || !card) return;
-    calendarMounted = true;
-
-    if (loader) loader.hidden = false;
-
-    /* prefill what we know so the booker doesn't retype it */
-    var url = GHL_CALENDAR_URL;
-    var params = [];
-    if (leadName) {
-      var parts = leadName.split(' ');
-      params.push('first_name=' + encodeURIComponent(parts[0]));
-      if (parts.length > 1) params.push('last_name=' + encodeURIComponent(parts.slice(1).join(' ')));
+    /* ---------- sliders: big rolling number, live card, toast ---------- */
+    function odometer(el, text) {
+      var chars = String(text).split('');
+      if (el._len !== chars.length || el._shape !== text.replace(/\d/g, '0')) {
+        el.innerHTML = chars.map(function (ch) {
+          if (!/\d/.test(ch)) return '<span class="tvca-odo__s">' + esc(ch) + '</span>';
+          return '<span class="tvca-odo__d"><span class="tvca-odo__col">' + '0123456789'.split('').map(function (d) { return '<span>' + d + '</span>'; }).join('') + '</span></span>';
+        }).join('');
+        el._len = chars.length; el._shape = text.replace(/\d/g, '0');
+      }
+      var cols = el.querySelectorAll('.tvca-odo__col'), i = 0;
+      chars.forEach(function (ch) { if (/\d/.test(ch)) { cols[i].style.transform = 'translateY(' + (-+ch) + 'em)'; i++; } });
+      el.setAttribute('aria-label', text);
     }
-    if (leadEmail) params.push('email=' + encodeURIComponent(leadEmail));
-    if (leadPhone) params.push('phone=' + encodeURIComponent(leadPhone));
-    if (params.length) url += (url.indexOf('?') === -1 ? '?' : '&') + params.join('&');
+    function gmvFromPos(p) {
+      if (p <= 0) return 0;
+      if (p >= 1000) return 500000;
+      var v = 500 * Math.pow(1000, p / 1000);                  /* log scale, $500 → $500k */
+      var step = v < 2000 ? 100 : v < 10000 ? 500 : v < 50000 ? 1000 : v < 200000 ? 5000 : 10000;
+      return Math.round(v / step) * step;
+    }
+    function posFromGmv(v) { if (!v) return 0; if (v >= 500000) return 1000; return Math.round(1000 * Math.log(v / 500) / Math.log(1000)); }
+    function samplesFromPos(p) {
+      if (p >= 1000) return 2000;
+      var v = Math.pow(p / 1000, 2) * 2000;                    /* more room for small values */
+      var step = v < 100 ? 5 : v < 500 ? 10 : 50;
+      return Math.round(v / step) * step;
+    }
+    function posFromSamples(v) { return Math.round(Math.sqrt(Math.min(v, 2000) / 2000) * 1000); }
+    function money(v) { return v >= 500000 ? '$500,000+' : '$' + fmt(v); }
 
-    var iframe = document.createElement('iframe');
-    iframe.src = url;
-    iframe.scrolling = 'no';
-    iframe.setAttribute('title', 'Book your call');
-    /* GHL's own snippet carries allow="payment"; without it a calendar that
-       takes a deposit cannot open its payment step. */
-    iframe.setAttribute('allow', 'payment');
-    iframe.id = GHL_CALENDAR_ID || (GHL_CALENDAR_URL.split('/').pop().split('?')[0] + '_iframe');
-    iframe.style.cssText = 'width:100%;border:none;overflow:hidden;display:block';
-    iframe.onload = function () { if (loader) loader.hidden = true; };
-    card.appendChild(iframe);
+    function slider(s, el) {
+      var t = s.type;
+      var inp = el.querySelector('#tvcaIn'), range = el.querySelector('#tvcaRange'), big = el.querySelector('#tvcaBig');
+      var liveC = el.querySelector('#tvcaLiveC'), liveP = el.querySelector('#tvcaLiveP'), live = el.querySelector('#tvcaLive');
+      var touched = A[s.key] != null;
+      var val = function () {
+        var p = +inp.value;
+        return t === 'gmv' ? gmvFromPos(p) : t === 'samples' ? samplesFromPos(p) : p + 1;
+      };
+      if (touched) inp.value = t === 'gmv' ? posFromGmv(+A[s.key]) : t === 'samples' ? posFromSamples(+A[s.key]) : (+A[s.key] - 1);
+      var paint = function () {
+        var p = +inp.value, max = +inp.max;
+        inp.style.setProperty('--fill', (p / max * 100) + '%');
+        range.classList.toggle('is-idle', !touched);
+        if (!touched) {
+          big.innerHTML = t === 'desire' ? '<span class="tvca-bignum__val" aria-label="Not chosen yet">? <span style="font-size:.5em;color:#A99DAD">&nbsp;/ 10</span></span>' : '<span class="tvca-bignum__idle">Slide to choose</span>';
+          inp.setAttribute('aria-valuetext', 'Not chosen yet');
+          return;
+        }
+        var v = val();
+        var text = t === 'gmv' ? money(v) : t === 'samples' ? (v >= 2000 ? '2,000+' : fmt(v)) : String(v);
+        if (!big.querySelector('.tvca-odo')) big.innerHTML = '<span class="tvca-bignum__val' + (t === 'desire' ? ' is-accent' : '') + '"><span class="tvca-odo"></span>' + (t === 'desire' ? '<span style="font-size:.45em;color:#A99DAD">&nbsp;/ 10</span>' : '') + '</span>' + (t === 'samples' ? '<span class="tvca-bignum__unit">samples a month</span>' : t === 'gmv' ? '<span class="tvca-bignum__unit">a month on TikTok Shop</span>' : '');
+        odometer(big.querySelector('.tvca-odo'), text);
+        inp.setAttribute('aria-valuetext', text);
+        if (live) {
+          var c = community(v);
+          liveC.textContent = fmt(c.creators) + '+';
+          liveP.textContent = fmt(c.posting) + '+';
+          live.classList.add('is-on');
+        }
+      };
+      var settle = null;
+      var onMove = function () {
+        touched = true; paint(); setReady(el, true);
+        if (t === 'samples') {
+          clearTimeout(settle);
+          settle = setTimeout(function () { var v = val(); if (v > 0) toast('<span aria-hidden="true">📦</span><span>That\'s about <b>' + (v >= 2000 ? '4,000+' : fmt(v * 2)) + ' creators</b> already holding your product.</span>'); }, 700);
+        }
+      };
+      inp.addEventListener('input', onMove);
+      inp.addEventListener('change', onMove);
+      paint();
+      var b = nextBtn(el);
+      setReady(el, touched);
+      b.addEventListener('click', function () {
+        if (!touched) { inp.focus(); return; }
+        answered(s, val());
+      });
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && touched) b.click(); });
+    }
 
-    loadEmbedScript(GHL_CALENDAR_URL.split('/widget/')[0]);
+    /* ---------- press and hold ---------- */
+    function holdButton(el, done) {
+      var btn = el.querySelector('#tvcaHold'), fill = el.querySelector('#tvcaHoldFill'), note = el.querySelector('#tvcaHoldNote');
+      if (!btn) return;
+      var LEN = 565.5, HOLD_MS = reduceMotion ? 1200 : 2000, start = 0, raf = 0, finished = false;
+      var draw = function (f) { fill.setAttribute('stroke-dashoffset', String(LEN * (1 - f))); };
+      var tick = function (now) {
+        var f = Math.min(1, (now - start) / HOLD_MS);
+        draw(f);
+        if (f >= 1) {
+          finished = true; btn.classList.remove('is-holding'); btn.classList.add('is-done');
+          btn.querySelector('.tvca-hold__t').textContent = 'Promised!';
+          btn.querySelector('.tvca-hold__s').textContent = 'Thank you';
+          note.textContent = '';
+          try { if (navigator.vibrate) navigator.vibrate([30, 40, 60]); } catch (e) {}
+          timers.push(setTimeout(done, 450));
+          return;
+        }
+        raf = requestAnimationFrame(tick);
+      };
+      var down = function (e) {
+        if (finished) return;
+        if (e.type === 'keydown' && e.key !== ' ' && e.key !== 'Enter') return;
+        if (e.type === 'keydown' && e.repeat) return;
+        e.preventDefault();
+        start = performance.now(); btn.classList.add('is-holding');
+        note.textContent = 'Keep holding…';
+        cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+      };
+      var up = function (e) {
+        if (finished || !start) return;
+        if (e && e.type === 'keyup' && e.key !== ' ' && e.key !== 'Enter') return;
+        cancelAnimationFrame(raf); start = 0; btn.classList.remove('is-holding');
+        draw(0); note.textContent = 'Hold a little longer, until the ring fills.';
+      };
+      btn.addEventListener('pointerdown', down);
+      btn.addEventListener('keydown', down);
+      ['pointerup', 'pointerleave', 'pointercancel', 'keyup', 'blur'].forEach(function (ev) { btn.addEventListener(ev, up); });
+      btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    }
 
-    /* never leave the loader up forever */
-    setTimeout(function () { if (loader) loader.hidden = true; }, 8000);
+    /* ---------- the "Almost there" card ---------- */
+    function interstitial() {
+      setProgress(TOTAL);
+      backBtn.classList.remove('is-off');
+      var el = document.createElement('section');
+      el.className = 'tvca-screen';
+      el.innerHTML = '<div class="tvca-inter" id="tvcaInter" role="button" tabindex="0" aria-label="Continue to the last question">' +
+        '<span class="tvca-inter__emo" aria-hidden="true">🏁</span><h2>Almost there, ' + esc(first() || 'friend') + '!</h2>' +
+        '<p>Only one question left. Then I\'ll tell you what\'s next.</p><span class="tvca-inter__bar" aria-hidden="true"><i></i></span><small>Tap to skip</small></div>';
+      stage.innerHTML = ''; stage.appendChild(el);
+      var moveOn = function () { clearTimers(); render(SCREENS[TOTAL - 1], 1); };
+      var card = el.querySelector('#tvcaInter');
+      card.addEventListener('click', moveOn);
+      card.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); moveOn(); } });
+      try { card.focus({ preventScroll: true }); } catch (e) {}
+      timers.push(setTimeout(moveOn, 3000));
+    }
+
+    /* ---------- routing + result ---------- */
+    function notFit() {
+      dash('Disqualified', { step: 1 });
+      state.done = 'C'; save();
+      var u = NOT_FIT_URL + (NOT_FIT_URL.indexOf('?') > -1 ? '&' : '?') + 'r=not_on_tts';
+      try { window.top.location.href = u; } catch (e) { location.href = u; }
+    }
+
+    function finish() {
+      var samples = +A.samples_per_month || 0;
+      var path = samples >= QUALIFY_SAMPLES ? 'A' : 'B';
+      var c = community(samples);
+      A.assessment_path = path;
+      A.community_score = score();
+      A.est_community_size = c.creators;
+      A.est_posting = c.posting;
+      state.done = path; save();
+      meta(path === 'A' ? 'QualifiedLead' : 'GrowthLead', false, { path: path });
+      dash(path === 'A' ? 'QualifiedLead' : 'GrowthLead', { score: A.community_score });
+      sendToGhl({ assessment_event: 'completed' });
+      /* what the booking page and thank-you page read */
+      try {
+        sessionStorage.setItem('tvc_lead_name', A.full_name || '');
+        sessionStorage.setItem('tvc_lead_email', A.email || '');
+        sessionStorage.setItem('tvc_lead_phone', A.phone || '');
+        sessionStorage.setItem('tvc_qualified', '1');
+      } catch (e) {}
+      calculating();
+    }
+
+    function calculating() {
+      setProgress(TOTAL + 1);
+      milestoneEl.innerHTML = '';
+      backBtn.classList.add('is-off');
+      var el = document.createElement('section');
+      el.className = 'tvca-screen';
+      el.innerHTML = '<div class="tvca-calc" role="status"><span class="tvca-calc__ring" aria-hidden="true"></span><p>Calculating your score<span class="tvca-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></p></div>';
+      stage.innerHTML = ''; stage.appendChild(el);
+      timers.push(setTimeout(result, reduceMotion ? 300 : 1200));
+    }
+
+    function countUp(node, to, ms, suffix) {
+      if (reduceMotion) { node.textContent = fmt(to) + (suffix || ''); return; }
+      var t0 = performance.now();
+      var step = function (now) {
+        var f = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - f, 3);
+        node.textContent = fmt(to * e) + (suffix || '');
+        if (f < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
+    function result() {
+      var sc = A.community_score, cr = A.est_community_size, po = A.est_posting;
+      var R = 86, CIRC = 2 * Math.PI * R;
+      var el = document.createElement('section');
+      el.className = 'tvca-screen';
+      el.setAttribute('aria-labelledby', 'tvcaResH');
+      el.innerHTML = '<div class="tvca-result">' +
+        '<span class="tvca-result__badge">YOUR RESULT</span>' +
+        '<h1 id="tvcaResH">Congratulations, ' + esc(first() || 'friend') + '. You qualify.</h1>' +
+        '<div class="tvca-score" role="img" aria-label="Your Creator Community Score: ' + sc + ' out of 100">' +
+          '<svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="tvcaScoreGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CE4272"/><stop offset="1" stop-color="#4C3481"/></linearGradient></defs>' +
+          '<circle class="tvca-score__track" cx="100" cy="100" r="' + R + '"/><circle class="tvca-score__fill" id="tvcaScoreFill" cx="100" cy="100" r="' + R + '" stroke-dasharray="' + CIRC + '" stroke-dashoffset="' + CIRC + '"/></svg>' +
+          '<div class="tvca-score__mid" aria-hidden="true"><span class="tvca-score__n" id="tvcaScoreN">0</span><span class="tvca-score__of">/ 100</span></div></div>' +
+        '<p class="tvca-score__lbl">Your Creator Community Score</p>' +
+        '<p class="tvca-result__line">Your sample pool can support a community of <b>' + fmt(cr) + '+ creators</b>, with <b>' + fmt(po) + '+ posting</b> inside 30 days.</p>' +
+        '<div class="tvca-result__nums"><div class="tvca-result__num"><b id="tvcaResC">0</b><span>creators in your community</span></div><div class="tvca-result__num"><b id="tvcaResP">0</b><span>posting in 30 days</span></div></div>' +
+        '</div><div class="tvca-foot"><button type="button" class="tvca-cta" id="tvcaBook" aria-disabled="false">Pick your time <span aria-hidden="true">→</span></button></div>';
+      stage.innerHTML = ''; stage.appendChild(el);
+      setUrl('result', false);
+      var fillC = el.querySelector('#tvcaScoreFill');
+      requestAnimationFrame(function () {
+        fillC.style.transition = reduceMotion ? 'none' : 'stroke-dashoffset 1.2s cubic-bezier(.22,1,.36,1)';
+        fillC.setAttribute('stroke-dashoffset', String(CIRC * (1 - sc / 100)));
+      });
+      countUp(el.querySelector('#tvcaScoreN'), sc, 1200);
+      timers.push(setTimeout(function () {
+        countUp(el.querySelector('#tvcaResC'), cr, 900, '+');
+        countUp(el.querySelector('#tvcaResP'), po, 900, '+');
+        confetti();
+      }, reduceMotion ? 0 : 1250));
+      el.querySelector('#tvcaBook').addEventListener('click', function () {
+        try { window.top.location.href = BOOK_URL; } catch (e) { location.href = BOOK_URL; }
+      });
+      var h = el.querySelector('#tvcaResH'); h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) {}
+    }
+
+    function confetti() {
+      if (reduceMotion) return;
+      var cv = document.createElement('canvas'); cv.className = 'tvca-confetti'; cv.setAttribute('aria-hidden', 'true');
+      root.appendChild(cv);
+      var dpr = Math.min(2, window.devicePixelRatio || 1), W = cv.width = innerWidth * dpr, H = cv.height = innerHeight * dpr;
+      var ctx = cv.getContext('2d');
+      var COLORS = ['#CE4272', '#8E397A', '#4C3481', '#F0A3C0', '#F6DCE6', '#1A1A1A'];
+      var ps = [];
+      for (var i = 0; i < 140; i++) {
+        var a = -Math.PI / 2 + (Math.random() - .5) * 1.6, sp = (7 + Math.random() * 9) * dpr;
+        ps.push({ x: W / 2, y: H * .42, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: (4 + Math.random() * 5) * dpr, c: COLORS[i % COLORS.length], rot: Math.random() * 6, vr: (Math.random() - .5) * .3, sq: Math.random() > .5 });
+      }
+      var t0 = performance.now();
+      var frame = function (now) {
+        var age = now - t0;
+        ctx.clearRect(0, 0, W, H);
+        ps.forEach(function (p) {
+          p.vy += .32 * dpr; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+          ctx.save(); ctx.globalAlpha = Math.max(0, 1 - age / 2600); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.c;
+          if (p.sq) ctx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); else { ctx.beginPath(); ctx.arc(0, 0, p.r / 2, 0, Math.PI * 2); ctx.fill(); }
+          ctx.restore();
+        });
+        if (age < 2600) requestAnimationFrame(frame); else cv.remove();
+      };
+      requestAnimationFrame(frame);
+    }
+
+    /* ---------- top bar ---------- */
+    backBtn.addEventListener('click', function () {
+      if (current > 1) { try { history.back(); } catch (e) { go(current - 1, { inter: false }); } }
+    });
+    closeBtn.addEventListener('click', function () { try { window.top.location.href = LANDING_URL; } catch (e) { location.href = LANDING_URL; } });
+    window.addEventListener('popstate', function (e) {
+      var s = e.state && e.state.tvca;
+      if (!s) { try { s = +new URL(location.href).searchParams.get('s'); } catch (x) {} }
+      if (s && s !== 'result') { interShown = s >= TOTAL ? interShown : false; go(+s, { url: false, inter: false }); }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && toastEl.classList.contains('is-on')) toastEl.classList.remove('is-on'); });
+
+    /* ---------- start ---------- */
+    var startAt = 1;
+    try {
+      var qs = new URLSearchParams(location.search);
+      /* the landing page can answer screen 1 inline and hand over here */
+      if (qs.get('a1') === 'yes' && !A.tts_selling_sampling) { A.tts_selling_sampling = 'Yes'; state.lastAnswered = Math.max(state.lastAnswered || 0, 1); save(); meta('AssessmentStart', false, {}); }
+      var sParam = qs.get('s');
+      if (sParam && /^\d+$/.test(sParam)) startAt = +sParam;
+      else if (state.step && (state.lastAnswered || 0) > 0 && !state.done) startAt = state.step;
+    } catch (e) {}
+    if (state.done === 'A' || state.done === 'B') { setProgress(TOTAL + 1); backBtn.classList.add('is-off'); result(); return; }
+    go(startAt, { push: false, inter: false });
   }
 
-  /* ---------- start ---------- */
-  var hadFlag = readStore(QUAL_KEY) === '1';
-  var reason = (GHL_FORM_URL || LEAD_WEBHOOK_URL) ? qualifiedReason() : 'no-form';
-  if (reason) {
-    /* arrived on the back of GHL's redirect: count the submit here, unless
-       the page that sent them already did */
-    if ((reason === 'redirect' || reason === 'step') && !hadFlag) track('FormSubmit', { via: 'redirect' });
-    markQualified();
-    showCalendar(false);
-  } else if (!mountQuiz()) {
-    mountForm();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
 </script>
