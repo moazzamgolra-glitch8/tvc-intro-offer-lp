@@ -1,0 +1,697 @@
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap" />
+<style>
+  /* TVC Sample Waste Calculator: 5 sliders, one per screen, then the number.
+     Full-screen white shell, one narrow column, pill button pinned to the bottom. */
+  #tvcw-root {
+    --tvc-rose: #CE4272;
+    --tvc-rose-ink: #A3284F;
+    --tvc-plum: #8E397A;
+    --tvc-plum-dark: #6E2A5E;
+    --tvc-indigo: #4C3481;
+    --tvc-cream: #F5F0E8;
+    --tvc-ink: #1A1A1A;
+    --tvc-ink-soft: #3A3340;
+    --tvc-muted: #5C4F63;
+    --tvc-blush: #F6DCE6;
+    --tvc-pink: #F0A3C0;
+    --tvc-line: #E8D7E1;
+    --tvc-track: #EEE7EC;
+    --tvc-err: #C0263F;
+    --tvc-gradient: linear-gradient(90deg, #CE4272, #4C3481);
+    --tvc-display: Montserrat, "Arial Black", system-ui, sans-serif;
+    --tvc-ease: cubic-bezier(.22, 1, .36, 1);
+    position: relative; width: 100%; min-height: 100vh; min-height: 100dvh;
+    background: #FFFFFF; color: var(--tvc-ink);
+    font-family: Poppins, system-ui, sans-serif;
+    font-size: 16px; font-weight: 400; line-height: 1.5; letter-spacing: normal; text-align: left;
+    -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased;
+    overflow-x: hidden; overflow-x: clip;
+  }
+  #tvcw-root * { box-sizing: border-box; font-family: inherit; }
+  #tvcw-root h1, #tvcw-root h2, #tvcw-root p, #tvcw-root label { font-size: inherit; line-height: inherit; color: inherit; letter-spacing: inherit; margin: 0; font-weight: inherit; }
+  #tvcw-root button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
+  #tvcw-root input, #tvcw-root select, #tvcw-root textarea { font: inherit; margin: 0; }
+  #tvcw-root a { color: inherit; }
+  #tvcw-root [hidden] { display: none !important; }
+  #tvcw-root :focus-visible { outline: 2px solid var(--tvc-plum); outline-offset: 3px; }
+
+  /* ---------- shell: full-screen white layer ---------- */
+  #tvcw-root .tvcw-shell { position: relative; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+  #tvcw-root .tvcw-top {
+    position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(8px);
+    padding: 14px 16px 10px;
+  }
+  #tvcw-root .tvcw-top__row { max-width: 560px; margin: 0 auto; display: flex; align-items: center; gap: 14px; }
+  #tvcw-root .tvcw-icon-btn {
+    width: 40px; height: 40px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center;
+    color: var(--tvc-muted); transition: background-color .2s, color .2s;
+  }
+  #tvcw-root .tvcw-icon-btn:hover { background: var(--tvc-track); color: var(--tvc-ink); }
+  #tvcw-root .tvcw-icon-btn svg { width: 22px; height: 22px; }
+  #tvcw-root .tvcw-icon-btn.is-off { visibility: hidden; }
+  #tvcw-root .tvcw-progress { flex: 1; height: 8px; border-radius: 8px; background: var(--tvc-track); overflow: hidden; }
+  #tvcw-root .tvcw-progress i { display: block; height: 100%; width: 0; border-radius: 8px; background: var(--tvc-gradient); transition: width .5s var(--tvc-ease); }
+  #tvcw-root .tvcw-milestone {
+    max-width: 560px; margin: 6px auto 0; text-align: center; min-height: 16px;
+    font-family: var(--tvc-display); font-weight: 800; font-size: 11px; line-height: 16px; letter-spacing: .16em; color: var(--tvc-plum);
+  }
+  #tvcw-root .tvcw-milestone span { display: inline-block; animation: tvcw-pop .5s var(--tvc-ease) both; }
+
+  /* toast: slides down over the progress bar */
+  #tvcw-root .tvcw-toast {
+    position: fixed; top: 12px; left: 50%; z-index: 40; width: max-content; max-width: calc(100% - 32px);
+    display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 30px;
+    background: #2B2530; color: #FFFFFF; font-size: 14px; line-height: 20px; font-weight: 500;
+    box-shadow: 0 14px 36px rgba(18,10,31,.3);
+    transform: translate(-50%, -140%); opacity: 0; transition: transform .45s var(--tvc-ease), opacity .3s;
+    pointer-events: none;
+  }
+  #tvcw-root .tvcw-toast.is-on { transform: translate(-50%, 0); opacity: 1; }
+  #tvcw-root .tvcw-toast b { font-weight: 700; color: var(--tvc-pink); }
+
+  /* ---------- the column ---------- */
+  #tvcw-root .tvcw-stage { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 532px; margin: 0 auto; padding: 22px 16px 0; }
+  #tvcw-root .tvcw-screen { flex: 1; display: flex; flex-direction: column; animation: tvcw-in .45s var(--tvc-ease) both; }
+  #tvcw-root .tvcw-screen.is-back { animation-name: tvcw-in-back; }
+  @keyframes tvcw-in { from { opacity: 0; transform: translate3d(28px, 0, 0); } to { opacity: 1; transform: none; } }
+  @keyframes tvcw-in-back { from { opacity: 0; transform: translate3d(-28px, 0, 0); } to { opacity: 1; transform: none; } }
+  @keyframes tvcw-pop { 0% { opacity: 0; transform: scale(.6); } 70% { transform: scale(1.08); } 100% { opacity: 1; transform: none; } }
+  @keyframes tvcw-rise { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: none; } }
+  @keyframes tvcw-spin { to { transform: rotate(360deg); } }
+  @keyframes tvcw-shake { 0%, 100% { transform: none; } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+
+  #tvcw-root .tvcw-step-label { font-family: var(--tvc-display); font-weight: 800; font-size: 12px; letter-spacing: .14em; color: var(--tvc-rose); margin-bottom: 10px; }
+  #tvcw-root .tvcw-q { font-family: var(--tvc-display); font-weight: 700; font-size: 28px; line-height: 1.22; letter-spacing: -.015em; color: var(--tvc-ink); text-wrap: balance; }
+  #tvcw-root .tvcw-q em { font-style: normal; color: var(--tvc-plum); }
+  #tvcw-root .tvcw-q:focus, #tvcw-root h1:focus { outline: none; }
+  #tvcw-root .tvcw-help { margin-top: 10px; font-size: 15px; line-height: 23px; color: var(--tvc-muted); }
+  #tvcw-root .tvcw-body { margin-top: 26px; display: flex; flex-direction: column; gap: 12px; }
+
+  /* primary button: full-width pill pinned to the bottom of the column */
+  #tvcw-root .tvcw-foot { position: sticky; bottom: 0; margin-top: auto; padding: 18px 0 max(18px, env(safe-area-inset-bottom)); background: linear-gradient(rgba(255,255,255,0), #FFFFFF 30%); z-index: 5; }
+  #tvcw-root button.tvcw-cta {
+    width: 100%; min-height: 56px; border-radius: 30px; padding: 0 24px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--tvc-gradient); color: #FFFFFF;
+    font-family: var(--tvc-display); font-weight: 800; font-size: 17px; line-height: 22px;
+    box-shadow: inset 0 -4px 0 rgba(0,0,0,.2), 0 10px 24px rgba(206,66,114,.3);
+    transition: transform .15s, box-shadow .2s, opacity .2s, filter .2s;
+  }
+  #tvcw-root button.tvcw-cta:hover { filter: brightness(1.06); }
+  #tvcw-root button.tvcw-cta:active { transform: translateY(2px); box-shadow: inset 0 -2px 0 rgba(0,0,0,.2), 0 6px 14px rgba(206,66,114,.3); }
+  #tvcw-root button.tvcw-cta[aria-disabled="true"] { opacity: .35; box-shadow: inset 0 -4px 0 rgba(0,0,0,.12); filter: saturate(.6); cursor: not-allowed; }
+  #tvcw-root button.tvcw-cta.is-busy { pointer-events: none; }
+  #tvcw-root .tvcw-cta__spin { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.4); border-top-color: #FFFFFF; animation: tvcw-spin .7s linear infinite; }
+  #tvcw-root .tvcw-enter { margin-top: 8px; text-align: center; font-size: 12px; color: var(--tvc-muted); }
+
+  /* ---------- choice cards (2-column grid) ---------- */
+  #tvcw-root .tvcw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  #tvcw-root button.tvcw-card {
+    position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; text-align: left;
+    min-height: 150px; padding: 18px 16px; border-radius: 18px; border: 1.5px solid var(--tvc-line); background: #FFFFFF;
+    font-weight: 600; font-size: 16px; line-height: 22px; color: var(--tvc-ink);
+    transition: border-color .2s, background-color .2s, transform .2s var(--tvc-ease), box-shadow .2s;
+  }
+  #tvcw-root button.tvcw-card:hover { border-color: #D9B7CC; transform: translateY(-2px); box-shadow: 0 10px 22px rgba(76,52,129,.1); }
+  #tvcw-root .tvcw-card__ico { width: 48px; height: 48px; border-radius: 14px; background: var(--tvc-blush); display: flex; align-items: center; justify-content: center; font-size: 24px; }
+  #tvcw-root .tvcw-radio { position: absolute; top: 16px; right: 16px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #CFC3CB; transition: border-color .2s, background .2s; }
+  #tvcw-root .is-sel .tvcw-radio { border-color: var(--tvc-plum); background: radial-gradient(circle, var(--tvc-plum) 45%, transparent 50%); }
+  #tvcw-root button.tvcw-card.is-sel { border-color: var(--tvc-plum); background: #FCF4F8; }
+
+  /* ---------- list rows ---------- */
+  #tvcw-root button.tvcw-row {
+    position: relative; display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
+    min-height: 60px; padding: 14px 52px 14px 16px; border-radius: 16px; border: 1.5px solid var(--tvc-line); background: #FFFFFF;
+    font-weight: 600; font-size: 16px; line-height: 22px; color: var(--tvc-ink);
+    transition: border-color .2s, background-color .2s, transform .2s var(--tvc-ease);
+  }
+  #tvcw-root button.tvcw-row:hover { border-color: #D9B7CC; background: #FDFAFC; transform: translateX(2px); }
+  #tvcw-root button.tvcw-row.is-sel { border-color: var(--tvc-plum); background: #FCF4F8; }
+  #tvcw-root .tvcw-row__emo { width: 36px; height: 36px; flex: none; border-radius: 10px; background: var(--tvc-cream); display: flex; align-items: center; justify-content: center; font-size: 19px; }
+  #tvcw-root .tvcw-row .tvcw-radio { top: 50%; margin-top: -10px; }
+
+  /* ---------- text fields ---------- */
+  #tvcw-root .tvcw-field { display: flex; flex-direction: column; gap: 8px; }
+  #tvcw-root .tvcw-field label { font-size: 13px; font-weight: 600; color: var(--tvc-muted); }
+  #tvcw-root .tvcw-field label.tvcw-visually { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  #tvcw-root .tvcw-input, #tvcw-root .tvcw-textarea, #tvcw-root .tvcw-select {
+    width: 100%; height: 58px; border-radius: 14px; border: 1.5px solid var(--tvc-line); background: #FFFFFF;
+    padding: 0 18px; font-size: 18px; line-height: 24px; color: var(--tvc-ink); box-shadow: none; outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  #tvcw-root .tvcw-input::placeholder, #tvcw-root .tvcw-textarea::placeholder { color: #A99DAD; opacity: 1; }
+  #tvcw-root .tvcw-input:focus, #tvcw-root .tvcw-textarea:focus, #tvcw-root .tvcw-select:focus { border-color: var(--tvc-plum); box-shadow: 0 0 0 4px rgba(142,57,122,.14); }
+  #tvcw-root .tvcw-textarea { height: 160px; padding: 16px 18px; resize: vertical; font-size: 17px; }
+  #tvcw-root .tvcw-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  #tvcw-root .is-error .tvcw-input, #tvcw-root .is-error .tvcw-textarea { border-color: var(--tvc-err); }
+  #tvcw-root .tvcw-err { color: var(--tvc-err); font-size: 14px; line-height: 20px; font-weight: 500; display: flex; gap: 6px; align-items: flex-start; }
+  #tvcw-root .tvcw-err::before { content: "!"; flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--tvc-err); color: #FFFFFF; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  #tvcw-root .is-shake { animation: tvcw-shake .4s; }
+  #tvcw-root .tvcw-hint { font-size: 13px; color: var(--tvc-muted); display: flex; justify-content: space-between; gap: 10px; }
+  #tvcw-root .tvcw-hint b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  #tvcw-root .tvcw-hint b.is-ok { color: var(--tvc-plum); }
+
+  /* phone: country picker + number */
+  #tvcw-root .tvcw-phone { display: grid; grid-template-columns: 118px 1fr; gap: 10px; }
+  #tvcw-root .tvcw-select { appearance: none; -webkit-appearance: none; padding: 0 30px 0 14px; font-size: 17px; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%235C4F63' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 10px center; background-size: 18px; }
+  #tvcw-root .tvcw-cc { position: relative; display: block; }
+  #tvcw-root .tvcw-cc__face { display: flex; align-items: center; white-space: nowrap; overflow: hidden; }
+  #tvcw-root .tvcw-cc select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+  #tvcw-root .tvcw-cc:focus-within .tvcw-cc__face { border-color: var(--tvc-plum); box-shadow: 0 0 0 4px rgba(142,57,122,.14); }
+  #tvcw-root .tvcw-code { display: grid; grid-template-columns: repeat(4, 56px); gap: 10px; }
+  #tvcw-root .tvcw-code input { height: 62px; text-align: center; font-size: 26px; font-weight: 700; padding: 0; }
+  #tvcw-root .tvcw-linkbtn { color: var(--tvc-plum); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }
+
+  /* ---------- sliders ---------- */
+  #tvcw-root .tvcw-bignum {
+    border-radius: 20px; background: #F6F2F5; padding: 26px 16px; text-align: center; min-height: 118px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  }
+  #tvcw-root .tvcw-bignum__val { font-family: var(--tvc-display); font-weight: 900; font-size: 52px; line-height: 1; letter-spacing: -.03em; color: var(--tvc-ink); display: inline-flex; align-items: baseline; }
+  #tvcw-root .tvcw-bignum__val.is-accent { color: var(--tvc-plum); }
+  #tvcw-root .tvcw-bignum__idle { font-size: 18px; font-weight: 600; color: #A99DAD; }
+  #tvcw-root .tvcw-bignum__unit { font-size: 14px; color: var(--tvc-muted); font-weight: 500; }
+  /* odometer: each digit is a column of 0-9 that rolls to its value */
+  #tvcw-root .tvcw-odo { display: inline-flex; align-items: baseline; }
+  #tvcw-root .tvcw-odo__d { display: inline-block; height: 1em; overflow: hidden; line-height: 1; }
+  #tvcw-root .tvcw-odo__col { display: flex; flex-direction: column; transition: transform .45s var(--tvc-ease); }
+  #tvcw-root .tvcw-odo__col span { display: block; height: 1em; text-align: center; }
+  #tvcw-root .tvcw-odo__s { display: inline-block; }
+
+  #tvcw-root .tvcw-range { position: relative; padding: 18px 0 6px; }
+  #tvcw-root input.tvcw-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 34px; background: transparent; cursor: pointer; }
+  #tvcw-root input.tvcw-slider:focus { outline: none; }
+  #tvcw-root input.tvcw-slider::-webkit-slider-runnable-track { height: 10px; border-radius: 10px; background: linear-gradient(90deg, var(--tvc-rose), var(--tvc-indigo)) 0 0 / var(--fill, 0%) 100% no-repeat, var(--tvc-track); }
+  #tvcw-root input.tvcw-slider::-moz-range-track { height: 10px; border-radius: 10px; background: var(--tvc-track); }
+  #tvcw-root input.tvcw-slider::-moz-range-progress { height: 10px; border-radius: 10px; background: var(--tvc-gradient); }
+  #tvcw-root input.tvcw-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -10px; border-radius: 50%; background: #FFFFFF; border: 3px solid var(--tvc-plum); box-shadow: 0 4px 12px rgba(76,52,129,.3); transition: transform .15s; }
+  #tvcw-root input.tvcw-slider::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; border: 3px solid var(--tvc-plum); box-shadow: 0 4px 12px rgba(76,52,129,.3); }
+  #tvcw-root input.tvcw-slider:active::-webkit-slider-thumb { transform: scale(1.15); }
+  #tvcw-root input.tvcw-slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgba(142,57,122,.25); }
+  #tvcw-root .tvcw-range.is-idle input.tvcw-slider::-webkit-slider-thumb { border-color: #BFB2BB; }
+  #tvcw-root .tvcw-range__ends { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--tvc-muted); }
+
+  /* live estimate card under the samples slider */
+  #tvcw-root .tvcw-live { border: 1.5px solid var(--tvc-line); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 14px; transition: border-color .3s, background-color .3s; }
+  #tvcw-root .tvcw-live.is-on { border-color: #E3C3D6; background: #FDF8FB; }
+  #tvcw-root .tvcw-live__lead { font-size: 14px; line-height: 21px; color: var(--tvc-muted); }
+  #tvcw-root .tvcw-live__nums { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  #tvcw-root .tvcw-live__num { border-radius: 14px; background: #FFFFFF; border: 1px solid var(--tvc-line); padding: 14px; }
+  #tvcw-root .tvcw-live__num b { display: block; font-family: var(--tvc-display); font-weight: 900; font-size: 30px; line-height: 1.1; color: var(--tvc-plum); font-variant-numeric: tabular-nums; }
+  #tvcw-root .tvcw-live__num span { font-size: 13px; line-height: 18px; color: var(--tvc-muted); }
+
+  /* ---------- interstitial: "Almost there" ---------- */
+  #tvcw-root .tvcw-inter { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 16px; padding: 40px 8px; cursor: pointer; }
+  #tvcw-root .tvcw-inter__emo { font-size: 64px; line-height: 1; animation: tvcw-pop .6s var(--tvc-ease) both; }
+  #tvcw-root .tvcw-inter h2 { font-family: var(--tvc-display); font-weight: 900; font-size: 42px; line-height: 1.05; letter-spacing: -.02em; text-transform: uppercase; animation: tvcw-rise .6s var(--tvc-ease) .1s both; }
+  #tvcw-root .tvcw-inter p { font-size: 17px; color: var(--tvc-muted); animation: tvcw-rise .6s var(--tvc-ease) .2s both; }
+  #tvcw-root .tvcw-inter small { margin-top: 18px; font-size: 13px; color: #A99DAD; }
+  #tvcw-root .tvcw-inter__bar { width: 160px; height: 4px; border-radius: 4px; background: var(--tvc-track); overflow: hidden; }
+  #tvcw-root .tvcw-inter__bar i { display: block; height: 100%; width: 100%; background: var(--tvc-gradient); transform-origin: left; animation: tvcw-shrink 3s linear both; }
+  @keyframes tvcw-shrink { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* ---------- press and hold to promise ---------- */
+  #tvcw-root .tvcw-hold-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 18px 0 4px; animation: tvcw-rise .5s var(--tvc-ease) both; }
+  #tvcw-root button.tvcw-hold {
+    position: relative; width: 168px; height: 168px; border-radius: 50%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #FFFFFF;
+    background: var(--tvc-gradient); box-shadow: inset 0 -6px 0 rgba(0,0,0,.18), 0 18px 40px rgba(206,66,114,.35);
+    transition: transform .2s var(--tvc-ease);
+  }
+  #tvcw-root button.tvcw-hold.is-holding { transform: scale(.95); }
+  #tvcw-root button.tvcw-hold.is-done { transform: scale(1.04); }
+  #tvcw-root .tvcw-hold__emo { font-size: 44px; line-height: 1; }
+  #tvcw-root .tvcw-hold__t { font-family: var(--tvc-display); font-weight: 800; font-size: 15px; }
+  #tvcw-root .tvcw-hold__s { font-size: 12px; opacity: .85; }
+  #tvcw-root .tvcw-hold svg { position: absolute; inset: -12px; width: calc(100% + 24px); height: calc(100% + 24px); transform: rotate(-90deg); pointer-events: none; }
+  #tvcw-root .tvcw-hold circle { fill: none; stroke-width: 6; }
+  #tvcw-root .tvcw-hold .tvcw-hold__track { stroke: var(--tvc-track); }
+  #tvcw-root .tvcw-hold .tvcw-hold__fill { stroke: var(--tvc-plum); stroke-linecap: round; }
+  #tvcw-root .tvcw-hold-note { font-size: 13px; color: var(--tvc-muted); min-height: 20px; text-align: center; }
+
+  /* ---------- calculating + result ---------- */
+  #tvcw-root .tvcw-calc { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 40px 0; }
+  #tvcw-root .tvcw-calc__ring { width: 56px; height: 56px; border-radius: 50%; border: 5px solid var(--tvc-track); border-top-color: var(--tvc-rose); border-right-color: var(--tvc-indigo); animation: tvcw-spin .8s linear infinite; }
+  #tvcw-root .tvcw-calc p { font-family: var(--tvc-display); font-weight: 800; font-size: 20px; }
+  #tvcw-root .tvcw-dots i { animation: tvcw-blink 1.2s infinite; font-style: normal; }
+  #tvcw-root .tvcw-dots i:nth-child(2) { animation-delay: .2s; }
+  #tvcw-root .tvcw-dots i:nth-child(3) { animation-delay: .4s; }
+  @keyframes tvcw-blink { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+
+  #tvcw-root .tvcw-result { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; padding: 6px 0 0; }
+  #tvcw-root .tvcw-result__badge { font-family: var(--tvc-display); font-weight: 800; font-size: 12px; letter-spacing: .16em; color: var(--tvc-plum); background: var(--tvc-blush); border-radius: 30px; padding: 7px 14px; animation: tvcw-pop .5s var(--tvc-ease) both; }
+  #tvcw-root .tvcw-result h1 { font-family: var(--tvc-display); font-weight: 900; font-size: 36px; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; animation: tvcw-rise .6s var(--tvc-ease) .05s both; }
+  #tvcw-root .tvcw-score { position: relative; width: 200px; height: 200px; animation: tvcw-pop .6s var(--tvc-ease) .1s both; }
+  #tvcw-root .tvcw-score svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  #tvcw-root .tvcw-score circle { fill: none; stroke-width: 14; }
+  #tvcw-root .tvcw-score__track { stroke: var(--tvc-track); }
+  #tvcw-root .tvcw-score__fill { stroke: url(#tvcaScoreGrad); stroke-linecap: round; }
+  #tvcw-root .tvcw-score__mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #tvcw-root .tvcw-score__n { font-family: var(--tvc-display); font-weight: 900; font-size: 60px; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  #tvcw-root .tvcw-score__of { font-size: 14px; font-weight: 600; color: var(--tvc-muted); }
+  #tvcw-root .tvcw-score__lbl { font-size: 13px; font-weight: 600; color: var(--tvc-muted); margin-top: -6px; }
+  #tvcw-root .tvcw-result__nums { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; animation: tvcw-rise .6s var(--tvc-ease) .2s both; }
+  #tvcw-root .tvcw-result__num { border-radius: 18px; background: #F6F2F5; padding: 16px 12px; }
+  #tvcw-root .tvcw-result__num b { display: block; font-family: var(--tvc-display); font-weight: 900; font-size: 34px; line-height: 1.05; color: var(--tvc-plum); font-variant-numeric: tabular-nums; }
+  #tvcw-root .tvcw-result__num span { font-size: 13px; line-height: 18px; color: var(--tvc-muted); }
+  #tvcw-root .tvcw-result__line { font-size: 16px; line-height: 25px; color: var(--tvc-ink-soft); max-width: 440px; animation: tvcw-rise .6s var(--tvc-ease) .25s both; }
+  #tvcw-root .tvcw-result__line b { color: var(--tvc-ink); }
+  #tvcw-root .tvcw-confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+
+  @media (max-width: 520px) {
+    #tvcw-root .tvcw-q { font-size: 24px; }
+    #tvcw-root .tvcw-body { margin-top: 22px; }
+    #tvcw-root button.tvcw-card { min-height: 136px; padding: 16px 14px; font-size: 15px; }
+    #tvcw-root .tvcw-bignum__val { font-size: 44px; }
+    #tvcw-root .tvcw-two { grid-template-columns: 1fr; }
+    #tvcw-root .tvcw-phone { grid-template-columns: 104px 1fr; }
+    #tvcw-root .tvcw-inter h2 { font-size: 34px; }
+    #tvcw-root .tvcw-result h1 { font-size: 29px; }
+    #tvcw-root .tvcw-score { width: 172px; height: 172px; }
+    #tvcw-root .tvcw-score__n { font-size: 52px; }
+    #tvcw-root .tvcw-result__num b { font-size: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #tvcw-root *, #tvcw-root *::before, #tvcw-root *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; }
+  }
+
+  /* ---------- calculator extras ---------- */
+  #tvcw-root .tvcw-intro { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; padding: 24px 0 0; }
+  #tvcw-root .tvcw-intro__badge { font-family: var(--tvc-display); font-weight: 800; font-size: 12px; letter-spacing: .16em; color: var(--tvc-plum); background: var(--tvc-blush); border-radius: 30px; padding: 7px 14px; }
+  #tvcw-root .tvcw-intro h1 { font-family: var(--tvc-display); font-weight: 900; font-size: 40px; line-height: 1.05; letter-spacing: -.02em; text-transform: uppercase; text-wrap: balance; }
+  #tvcw-root .tvcw-intro p { font-size: 17px; line-height: 27px; color: var(--tvc-ink-soft); max-width: 440px; }
+  #tvcw-root .tvcw-intro__steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 4px; }
+  #tvcw-root .tvcw-intro__steps span { font-size: 13px; font-weight: 600; border: 1px solid var(--tvc-line); border-radius: 30px; padding: 6px 12px; color: var(--tvc-muted); }
+  #tvcw-root .tvcw-liveline { text-align: center; font-size: 15px; line-height: 22px; color: var(--tvc-muted); min-height: 22px; }
+  #tvcw-root .tvcw-liveline b { color: var(--tvc-plum); font-variant-numeric: tabular-nums; }
+  #tvcw-root button.tvcw-skip { align-self: center; color: var(--tvc-plum); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; font-size: 15px; padding: 6px; }
+
+  #tvcw-root .tvcw-res { display: flex; flex-direction: column; gap: 18px; padding-bottom: 8px; }
+  #tvcw-root .tvcw-res__eye { align-self: center; font-family: var(--tvc-display); font-weight: 800; font-size: 12px; letter-spacing: .16em; color: var(--tvc-plum); background: var(--tvc-blush); border-radius: 30px; padding: 7px 14px; animation: tvcw-pop .5s var(--tvc-ease) both; }
+  #tvcw-root .tvcw-res__big { text-align: center; background: #000000; color: #FFFFFF; border-radius: 22px; padding: 28px 18px 32px; position: relative; overflow: hidden; animation: tvcw-rise .6s var(--tvc-ease) .05s both; }
+  #tvcw-root .tvcw-res__big::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--tvc-rose); }
+  #tvcw-root .tvcw-res__num { font-family: var(--tvc-display); font-weight: 900; font-size: 64px; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; background: linear-gradient(90deg, #F0A3C0, #FFFFFF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #tvcw-root .tvcw-res__per { font-family: var(--tvc-display); font-weight: 800; font-size: 18px; color: var(--tvc-pink); }
+  #tvcw-root .tvcw-res__what { margin-top: 10px; font-size: 16px; line-height: 24px; color: #E9E1EE; }
+  #tvcw-root .tvcw-res__year { margin-top: 12px; display: inline-block; font-size: 14px; font-weight: 600; background: rgba(255,255,255,.1); border-radius: 30px; padding: 6px 14px; }
+  #tvcw-root .tvcw-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; animation: tvcw-rise .6s var(--tvc-ease) .15s both; }
+  #tvcw-root .tvcw-tile { border-radius: 18px; background: #F6F2F5; padding: 16px; }
+  #tvcw-root .tvcw-tile b { display: block; font-family: var(--tvc-display); font-weight: 900; font-size: 26px; line-height: 1.15; color: var(--tvc-ink); font-variant-numeric: tabular-nums; }
+  #tvcw-root .tvcw-tile span { font-size: 13px; line-height: 18px; color: var(--tvc-muted); }
+  #tvcw-root .tvcw-tile.is-hot { background: var(--tvc-gradient); color: #FFFFFF; }
+  #tvcw-root .tvcw-tile.is-hot b, #tvcw-root .tvcw-tile.is-hot span { color: #FFFFFF; }
+  #tvcw-root .tvcw-upside { border: 2px dashed var(--tvc-plum); border-radius: 18px; padding: 16px 18px; font-size: 15px; line-height: 23px; color: var(--tvc-ink-soft); animation: tvcw-rise .6s var(--tvc-ease) .25s both; }
+  #tvcw-root .tvcw-upside b { color: var(--tvc-ink); }
+  #tvcw-root .tvcw-upside small { display: block; margin-top: 6px; font-size: 12px; color: var(--tvc-muted); }
+  #tvcw-root details.tvcw-how { border: 1px solid var(--tvc-line); border-radius: 18px; padding: 0 18px; background: #FFFFFF; }
+  #tvcw-root details.tvcw-how summary { cursor: pointer; list-style: none; padding: 16px 0; font-family: var(--tvc-display); font-weight: 800; font-size: 15px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  #tvcw-root details.tvcw-how summary::-webkit-details-marker { display: none; }
+  #tvcw-root details.tvcw-how summary::after { content: "+"; width: 26px; height: 26px; border-radius: 50%; background: var(--tvc-blush); color: var(--tvc-plum); display: flex; align-items: center; justify-content: center; font-size: 18px; transition: transform .3s var(--tvc-ease); flex: none; }
+  #tvcw-root details.tvcw-how[open] summary::after { transform: rotate(45deg); }
+  #tvcw-root .tvcw-how__body { padding: 0 0 18px; display: flex; flex-direction: column; gap: 14px; }
+  #tvcw-root .tvcw-how__f { font-size: 14px; line-height: 21px; color: var(--tvc-ink-soft); }
+  #tvcw-root .tvcw-how__f b { color: var(--tvc-ink); }
+  #tvcw-root .tvcw-how__f code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; background: #F6F2F5; border-radius: 6px; padding: 2px 6px; }
+  #tvcw-root .tvcw-assume { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  #tvcw-root .tvcw-assume label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: var(--tvc-muted); }
+  #tvcw-root .tvcw-assume label em { font-style: normal; font-weight: 500; color: var(--tvc-rose); }
+  #tvcw-root .tvcw-assume input { height: 44px; border-radius: 10px; border: 1.5px solid var(--tvc-line); padding: 0 12px; font-size: 16px; color: var(--tvc-ink); font-variant-numeric: tabular-nums; outline: none; }
+  #tvcw-root .tvcw-assume input:focus { border-color: var(--tvc-plum); box-shadow: 0 0 0 3px rgba(142,57,122,.14); }
+  #tvcw-root .tvcw-gate { display: flex; flex-direction: column; gap: 12px; }
+  #tvcw-root .tvcw-done { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding: 20px 0 0; }
+  #tvcw-root .tvcw-done__ico { width: 76px; height: 76px; border-radius: 50%; background: var(--tvc-gradient); color: #FFFFFF; display: flex; align-items: center; justify-content: center; animation: tvcw-pop .6s var(--tvc-ease) both; }
+  #tvcw-root .tvcw-done__ico svg { width: 36px; height: 36px; }
+  #tvcw-root .tvcw-done h1 { font-family: var(--tvc-display); font-weight: 900; font-size: 32px; line-height: 1.08; text-wrap: balance; }
+  #tvcw-root .tvcw-done p { font-size: 16px; line-height: 25px; color: var(--tvc-ink-soft); max-width: 440px; }
+  #tvcw-root .tvcw-bridge { width: 100%; margin-top: 10px; background: #000000; color: #FFFFFF; border-radius: 20px; padding: 24px 20px; text-align: left; position: relative; overflow: hidden; }
+  #tvcw-root .tvcw-bridge::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--tvc-rose); }
+  #tvcw-root .tvcw-bridge p { color: #FFFFFF; font-family: var(--tvc-display); font-weight: 800; font-size: 19px; line-height: 1.35; max-width: none; }
+  #tvcw-root a.tvcw-bridge__btn { margin-top: 16px; display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; color: var(--tvc-ink); text-decoration: none; border-radius: 30px; padding: 14px 22px; font-family: var(--tvc-display); font-weight: 800; font-size: 15px; }
+  #tvcw-root a.tvcw-bridge__btn:hover { background: var(--tvc-blush); }
+  @media (max-width: 520px) {
+    #tvcw-root .tvcw-intro h1 { font-size: 31px; }
+    #tvcw-root .tvcw-res__num { font-size: 50px; }
+    #tvcw-root .tvcw-tile b { font-size: 22px; }
+    #tvcw-root .tvcw-done h1 { font-size: 27px; }
+  }
+</style>
+
+<div id="tvcw-root">
+  <div class="tvcw-shell">
+    <header class="tvcw-top">
+      <div class="tvcw-top__row">
+        <button type="button" class="tvcw-icon-btn is-off" id="tvcwBack" aria-label="Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg>
+        </button>
+        <div class="tvcw-progress" role="progressbar" aria-label="Calculator progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="tvcwProg"><i id="tvcwProgFill"></i></div>
+        <a class="tvcw-icon-btn" id="tvcwClose" aria-label="Close the calculator" href="https://theviralcircle.io/creatorcommunity">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </a>
+      </div>
+      <p class="tvcw-milestone" id="tvcwMilestone" aria-live="polite"></p>
+    </header>
+    <div class="tvcw-toast" id="tvcwToast" role="status" aria-live="polite"></div>
+    <main class="tvcw-stage" id="tvcwStage">
+      <noscript><p style="padding:40px 0;text-align:center">This calculator needs JavaScript turned on.</p></noscript>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ====================== EDIT THESE ======================
+     DEFAULT_GMV_PER_VIDEO  used when someone skips the GMV question. Set to
+                            the midpoint of the first-video (~$7) and
+                            tenth-video (~$55) figures (Deren Baker, Flywheel).
+                            Confirm the source before ads run.
+     COMMUNITY_TARGET       the share of sampled creators a community
+                            typically targets posting regularly (low end of
+                            our 30-35% range). Shown as a target, not a promise.
+     VIDEOS_PER_MONTH       videos a regular poster makes a month (weekly = 4).
+     LEAD_WEBHOOK_URL       GHL Inbound Webhook: every input and result is sent
+                            as a field when they ask for the report, so the
+                            workflow can send the report and the closer sees it.
+     LANDING_URL            the bridge button at the end. */
+  var DEFAULT_GMV_PER_VIDEO = 31;
+  var COMMUNITY_TARGET      = 0.30;
+  var VIDEOS_PER_MONTH      = 4;
+  var LEAD_WEBHOOK_URL      = 'https://services.leadconnectorhq.com/hooks/U6iljIZCcQuUJGSNypWA/webhook-trigger/85c19506-823f-494d-bb13-7dabfba9c5ec';
+  var LANDING_URL           = 'https://theviralcircle.io/creatorcommunity';
+  var LEAD_MAGNET           = 'Sample Waste Calculator';
+  /* ======================================================== */
+
+  function init() {
+    var root = document.getElementById('tvcw-root');
+    if (!root || root.getAttribute('data-tvcw-ready')) return;
+    root.setAttribute('data-tvcw-ready', '1');
+    var stage = document.getElementById('tvcwStage'), progFill = document.getElementById('tvcwProgFill'), prog = document.getElementById('tvcwProg');
+    var backBtn = document.getElementById('tvcwBack'), toastEl = document.getElementById('tvcwToast');
+    var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var isPhone = !!(window.matchMedia && window.matchMedia('(max-width: 767px)').matches);
+    document.getElementById('tvcwClose').href = LANDING_URL;
+
+    var A = {};       /* answers */
+    var ctx = {};
+    try { new URLSearchParams(location.search).forEach(function (v, k) { if (/^(utm_|fbclid|gclid|ttclid)/.test(k)) ctx[k] = v; }); } catch (e) {}
+    var cookie = function (n) { var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; };
+    var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
+    var money = function (n) { return '$' + fmt(n); };
+    var dash = function (name, data) { try { window.dataLayer = window.dataLayer || []; var d = { event: 'TVC_' + name, lead_magnet: LEAD_MAGNET }; for (var k in (data || {})) d[k] = data[k]; window.dataLayer.push(d); } catch (e) {} };
+
+    /* ---------------- the numbers ---------------- */
+    function calc(a) {
+      var S = +a.samples || 0, C = +a.cost || 0, p1 = (+a.post_once || 0) / 100, p2 = (+a.post_again || 0) / 100;
+      var G = a.gmv_per_video != null && a.gmv_per_video !== '' ? +a.gmv_per_video : DEFAULT_GMV_PER_VIDEO;
+      var T = a.target != null ? +a.target / 100 : COMMUNITY_TARGET, V = a.videos != null ? +a.videos : VIDEOS_PER_MONTH;
+      var spend = S * C;
+      var neverCreators = S * (1 - p1);
+      var wasted = spend * (1 - p1);
+      var repeatRate = p1 * p2;
+      var repeaters = S * repeatRate;
+      var targetPosters = S * T;
+      var extraPosters = Math.max(0, targetPosters - repeaters);
+      var extraVideos = extraPosters * V;
+      var revenueLeft = extraVideos * G;
+      return { S: S, C: C, p1: p1, p2: p2, G: G, T: T, V: V, spend: spend, neverCreators: neverCreators, wasted: wasted, repeatRate: repeatRate,
+               repeaters: repeaters, targetPosters: targetPosters, extraPosters: extraPosters, extraVideos: extraVideos, revenueLeft: revenueLeft };
+    }
+
+    /* ---------------- screens ---------------- */
+    var SCREENS = [
+      { key: 'samples', q: 'How many samples do you send a month?', help: 'A rough monthly average is fine.', kind: 'samples' },
+      { key: 'cost', q: 'What does one sample cost you?', help: 'Product cost plus shipping.', kind: 'cost' },
+      { key: 'post_once', q: 'Of the creators you sample, roughly what % post at least once?', help: 'Your best guess is fine. You can change it on the results.', kind: 'pct' },
+      { key: 'post_again', q: 'Of those who post, what % post a second time?', help: 'Creators with 2+ videos for you.', kind: 'pct' },
+      { key: 'gmv_per_video', q: 'Roughly what does one creator video earn you?', help: 'Average GMV per video. Not sure? Skip it and we\'ll use a default you can edit.', kind: 'gmv', optional: true }
+    ];
+    var TOTAL = SCREENS.length;
+    var current = -1, timers = [];
+    var clearTimers = function () { timers.forEach(clearTimeout); timers = []; };
+    function setProgress(i) { var pct = Math.round(Math.max(0, i) / TOTAL * 100); progFill.style.width = pct + '%'; prog.setAttribute('aria-valuenow', String(pct)); }
+    function toast(html) { toastEl.innerHTML = html; toastEl.classList.add('is-on'); clearTimeout(toast.t); toast.t = setTimeout(function () { toastEl.classList.remove('is-on'); }, 3600); }
+    function setUrl(step, push) { try { var u = new URL(location.href); u.searchParams.set('s', String(step)); if (push) history.pushState({ tvcw: step }, '', u.toString()); else history.replaceState({ tvcw: step }, '', u.toString()); } catch (e) {} }
+    function mount(html, dir, label) {
+      var el = document.createElement('section'); el.className = 'tvcw-screen' + (dir < 0 ? ' is-back' : '');
+      if (label) el.setAttribute('aria-labelledby', label);
+      el.innerHTML = html; stage.innerHTML = ''; stage.appendChild(el); window.scrollTo(0, 0);
+      var h = el.querySelector('h1'); if (h) { h.setAttribute('tabindex', '-1'); h.style.outline = 'none'; try { h.focus({ preventScroll: true }); } catch (e) {} }
+      return el;
+    }
+
+    function intro() {
+      current = -1; setProgress(0); backBtn.classList.add('is-off');
+      var el = mount('<div class="tvcw-intro"><span class="tvcw-intro__badge">FREE · 60 SECONDS</span>' +
+        '<h1 id="tvcwH">How much of your sample budget goes to creators who never post?</h1>' +
+        '<p>Five quick sliders. Your number shows on screen, and the full report goes to your inbox.</p>' +
+        '<div class="tvcw-intro__steps" aria-hidden="true"><span>Samples a month</span><span>Cost per sample</span><span>% who post</span><span>% who post again</span><span>GMV per video</span></div>' +
+        '</div><div class="tvcw-foot"><button type="button" class="tvcw-cta" id="tvcwNext" aria-disabled="false">Start the calculator <span aria-hidden="true">→</span></button></div>', 1, 'tvcwH');
+      el.querySelector('#tvcwNext').addEventListener('click', function () { dash('CalculatorStart', {}); go(0, 1, true); });
+    }
+
+    /* slider mapping per kind */
+    var KIND = {
+      samples: { max: 1000, from: function (p) { if (p >= 1000) return 2000; var v = Math.pow(p / 1000, 2) * 2000; var st = v < 100 ? 5 : v < 500 ? 10 : 50; return Math.round(v / st) * st; },
+                 to: function (v) { return Math.round(Math.sqrt(Math.min(v, 2000) / 2000) * 1000); }, show: function (v) { return v >= 2000 ? '2,000+' : fmt(v); }, unit: 'samples a month', ends: ['0', '2,000+'] },
+      cost: { max: 100, from: function (p) { return p; }, to: function (v) { return Math.min(100, Math.round(v)); }, show: function (v) { return v >= 100 ? '$100+' : '$' + v; }, unit: 'per sample, product + shipping', ends: ['$0', '$100+'] },
+      pct: { max: 100, from: function (p) { return p; }, to: function (v) { return v; }, show: function (v) { return v + '%'; }, unit: '', ends: ['0%', '100%'] },
+      gmv: { max: 1000, from: function (p) { if (p <= 0) return 0; if (p >= 1000) return 1000; var v = 5 * Math.pow(200, p / 1000); var st = v < 20 ? 1 : v < 100 ? 5 : v < 500 ? 10 : 50; return Math.round(v / st) * st; },
+             to: function (v) { if (!v) return 0; if (v >= 1000) return 1000; return Math.round(1000 * Math.log(v / 5) / Math.log(200)); }, show: function (v) { return v >= 1000 ? '$1,000+' : '$' + fmt(v); }, unit: 'GMV per video', ends: ['$0', '$1,000+'] }
+    };
+    function liveLine(s, v) {
+      var c = calc(A);
+      if (s.key === 'samples') return v ? 'That\'s <b>' + fmt(v * 12) + '</b> samples a year.' : '';
+      if (s.key === 'cost') return A.samples ? 'You spend about <b>' + money(A.samples * v) + '</b> a month on samples.' : '';
+      if (s.key === 'post_once') return A.samples ? '<b>' + fmt(A.samples * (1 - v / 100)) + '</b> creators a month never post.' : '';
+      if (s.key === 'post_again') return A.samples ? '<b>' + fmt(A.samples * (A.post_once / 100) * (v / 100)) + '</b> creators a month post twice or more.' : '';
+      if (s.key === 'gmv_per_video') return '';
+      return '';
+    }
+
+    function odometer(el, text) {
+      var chars = String(text).split('');
+      var shape = text.replace(/\d/g, '0');
+      if (el._shape !== shape) {
+        el.innerHTML = chars.map(function (ch) { return /\d/.test(ch) ? '<span class="tvcw-odo__d"><span class="tvcw-odo__col">' + '0123456789'.split('').map(function (d) { return '<span>' + d + '</span>'; }).join('') + '</span></span>' : '<span class="tvcw-odo__s">' + esc(ch) + '</span>'; }).join('');
+        el._shape = shape;
+      }
+      var cols = el.querySelectorAll('.tvcw-odo__col'), i = 0;
+      chars.forEach(function (ch) { if (/\d/.test(ch)) { cols[i].style.transform = 'translateY(' + (-+ch) + 'em)'; i++; } });
+    }
+
+    function go(i, dir, push) {
+      clearTimers();
+      if (i < 0) return intro();
+      current = i; setProgress(i); backBtn.classList.remove('is-off');
+      if (push !== false) setUrl(i + 1, !!push);
+      var s = SCREENS[i], K = KIND[s.kind];
+      var el = mount('<p class="tvcw-step-label">QUESTION ' + (i + 1) + ' OF ' + TOTAL + '</p><h1 class="tvcw-q" id="tvcwQ">' + esc(s.q) + '</h1><p class="tvcw-help">' + esc(s.help) + '</p>' +
+        '<div class="tvcw-body"><div class="tvcw-bignum" id="tvcwBig" aria-hidden="true"></div>' +
+        '<div class="tvcw-range is-idle" id="tvcwRange"><input class="tvcw-slider" id="tvcwIn" type="range" min="0" max="' + K.max + '" step="1" value="0" aria-labelledby="tvcwQ" />' +
+        '<div class="tvcw-range__ends"><span>' + K.ends[0] + '</span><span>' + K.ends[1] + '</span></div></div>' +
+        '<p class="tvcw-liveline" id="tvcwLive"></p>' + (s.optional ? '<button type="button" class="tvcw-skip" id="tvcwSkip">Not sure, use the default (' + money(DEFAULT_GMV_PER_VIDEO) + ')</button>' : '') + '</div>' +
+        '<div class="tvcw-foot"><button type="button" class="tvcw-cta" id="tvcwNext" aria-disabled="true">' + (i === TOTAL - 1 ? 'See my number' : 'Continue') + ' <span aria-hidden="true">→</span></button>' + (isPhone ? '' : '<p class="tvcw-enter">or press <b>Enter</b> ↵</p>') + '</div>', dir, 'tvcwQ');
+      var inp = el.querySelector('#tvcwIn'), range = el.querySelector('#tvcwRange'), big = el.querySelector('#tvcwBig'), live = el.querySelector('#tvcwLive'), next = el.querySelector('#tvcwNext');
+      var touched = A[s.key] != null && A[s.key] !== '' && !A[s.key + '_default'];
+      if (touched) inp.value = K.to(+A[s.key]);
+      var val = function () { return K.from(+inp.value); };
+      var paint = function () {
+        inp.style.setProperty('--fill', (+inp.value / K.max * 100) + '%');
+        range.classList.toggle('is-idle', !touched);
+        next.setAttribute('aria-disabled', touched ? 'false' : 'true');
+        if (!touched) { big.innerHTML = '<span class="tvcw-bignum__idle">Slide to choose</span>'; inp.setAttribute('aria-valuetext', 'Not chosen yet'); live.innerHTML = ''; return; }
+        var v = val(), text = K.show(v);
+        if (!big.querySelector('.tvcw-odo')) big.innerHTML = '<span class="tvcw-bignum__val"><span class="tvcw-odo"></span></span>' + (K.unit ? '<span class="tvcw-bignum__unit">' + K.unit + '</span>' : '');
+        odometer(big.querySelector('.tvcw-odo'), text);
+        inp.setAttribute('aria-valuetext', text);
+        live.innerHTML = liveLine(s, v);
+      };
+      var settle = null;
+      var onMove = function () {
+        touched = true; paint();
+        clearTimeout(settle);
+        if (s.key === 'post_once') settle = setTimeout(function () { var v = val(); if (A.samples && A.cost && v < 100) toast('<span aria-hidden="true">💸</span><span>That\'s about <b>' + money(A.samples * A.cost * (1 - v / 100)) + '</b> a month on samples that never get a video.</span>'); }, 700);
+      };
+      inp.addEventListener('input', onMove); inp.addEventListener('change', onMove);
+      paint();
+      var submit = function () {
+        if (!touched) { inp.focus(); return; }
+        A[s.key] = val(); delete A[s.key + '_default'];
+        dash('CalculatorStep', { step: i + 1 });
+        if (i === TOTAL - 1) return calculating();
+        go(i + 1, 1, true);
+      };
+      next.addEventListener('click', submit);
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
+      var skip = el.querySelector('#tvcwSkip');
+      if (skip) skip.addEventListener('click', function () { A[s.key] = DEFAULT_GMV_PER_VIDEO; A[s.key + '_default'] = true; dash('CalculatorStep', { step: i + 1, skipped: true }); calculating(); });
+      if (!isPhone) { try { inp.focus({ preventScroll: true }); } catch (e) {} }
+    }
+
+    function calculating() {
+      setProgress(TOTAL); backBtn.classList.add('is-off'); setUrl('result', false);
+      mount('<div class="tvcw-calc" role="status"><span class="tvcw-calc__ring" aria-hidden="true"></span><p>Working out your number<span class="tvcw-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></p></div>', 1);
+      timers.push(setTimeout(result, reduceMotion ? 250 : 1100));
+    }
+
+    function countUp(node, to, ms, prefix) {
+      if (reduceMotion) { node.textContent = (prefix || '') + fmt(to); return; }
+      var t0 = performance.now();
+      (function step(now) { var f = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - f, 3); node.textContent = (prefix || '') + fmt(to * e); if (f < 1) requestAnimationFrame(step); })(t0);
+    }
+
+    function resultHtml(c) {
+      var upside = c.extraPosters > 0
+        ? 'If <b>' + Math.round(c.T * 100) + '%</b> of the creators you sample posted every week, you\'d have about <b>' + fmt(c.extraPosters) + ' more regular posters</b> and <b>' + fmt(c.extraVideos) + ' more videos a month</b>. At ' + money(c.G) + ' a video, that\'s about <b>' + money(c.revenueLeft) + ' a month</b> left on the table.'
+        : 'Your repeat-post rate is already at or above the ' + Math.round(c.T * 100) + '% a community typically targets. Your number to protect is the spend on creators who never post.';
+      return '<div class="tvcw-res">' +
+        '<span class="tvcw-res__eye">YOUR SAMPLE WASTE</span>' +
+        '<div class="tvcw-res__big"><div class="tvcw-res__num" id="tvcwWaste">$0</div><div class="tvcw-res__per">a month</div>' +
+          '<p class="tvcw-res__what">spent on samples for creators who never post a single video.</p>' +
+          '<span class="tvcw-res__year" id="tvcwYear">That\'s ' + money(c.wasted * 12) + ' a year.</span></div>' +
+        '<div class="tvcw-tiles">' +
+          '<div class="tvcw-tile"><b id="tvcwT1">' + money(c.spend) + '</b><span>monthly sample spend</span></div>' +
+          '<div class="tvcw-tile"><b id="tvcwT2">' + fmt(c.neverCreators) + '</b><span>creators a month who never post</span></div>' +
+          '<div class="tvcw-tile"><b id="tvcwT3">' + (Math.round(c.repeatRate * 1000) / 10) + '%</b><span>repeat-post rate (sampled creators with 2+ videos)</span></div>' +
+          '<div class="tvcw-tile is-hot"><b id="tvcwT4">' + (c.revenueLeft > 0 ? '≈ ' + money(c.revenueLeft) : '$0') + '</b><span>a month left on the table</span></div>' +
+        '</div>' +
+        '<p class="tvcw-upside" id="tvcwUpside">' + upside + '<small>' + Math.round(c.T * 100) + '% is what a creator community typically targets, not a promise.</small></p>' +
+        '<details class="tvcw-how"><summary>How we worked this out, and change any number</summary><div class="tvcw-how__body">' +
+          '<p class="tvcw-how__f"><b>Spent on creators who never post</b> = <code>samples × cost per sample × (1 − % who post)</code></p>' +
+          '<p class="tvcw-how__f"><b>Repeat-post rate</b> = <code>% who post × % who post again</code></p>' +
+          '<p class="tvcw-how__f"><b>Left on the table</b> = <code>(samples × target % − creators posting twice+) × videos a month × GMV per video</code></p>' +
+          '<div class="tvcw-assume">' +
+            field('samples', 'Samples a month', c.S) + field('cost', 'Cost per sample ($)', c.C) +
+            field('post_once', '% who post at least once', Math.round(c.p1 * 100)) + field('post_again', '% who post again', Math.round(c.p2 * 100)) +
+            field('gmv_per_video', 'GMV per video ($)', c.G, A.gmv_per_video_default ? 'default, to confirm' : '') + field('videos', 'Videos a regular poster makes a month', c.V, 'assumption') +
+            field('target', 'Community target (%)', Math.round(c.T * 100), 'assumption') +
+          '</div></div></details>' +
+        '</div><div class="tvcw-foot"><button type="button" class="tvcw-cta" id="tvcwReport" aria-disabled="false">Get the full report <span aria-hidden="true">→</span></button></div>';
+    }
+    function field(k, label, v, note) { return '<label>' + label + (note ? ' <em>' + note + '</em>' : '') + '<input type="number" inputmode="decimal" min="0" step="any" data-k="' + k + '" value="' + v + '" /></label>'; }
+
+    function result() {
+      var c = calc(A);
+      var el = mount(resultHtml(c), 1);
+      countUp(el.querySelector('#tvcwWaste'), c.wasted, 1400, '$');
+      dash('CalculatorResult', { wasted: Math.round(c.wasted) });
+      /* edits recalculate in place */
+      Array.prototype.forEach.call(el.querySelectorAll('[data-k]'), function (inp) {
+        inp.addEventListener('input', function () {
+          var k = inp.getAttribute('data-k'), v = inp.value === '' ? 0 : Math.max(0, +inp.value);
+          if (k === 'post_once' || k === 'post_again' || k === 'target') v = Math.min(100, v);
+          A[k] = v; if (k === 'gmv_per_video') delete A.gmv_per_video_default;
+          var n = calc(A);
+          el.querySelector('#tvcwWaste').textContent = money(n.wasted);
+          el.querySelector('#tvcwYear').textContent = 'That\'s ' + money(n.wasted * 12) + ' a year.';
+          el.querySelector('#tvcwT1').textContent = money(n.spend);
+          el.querySelector('#tvcwT2').textContent = fmt(n.neverCreators);
+          el.querySelector('#tvcwT3').textContent = (Math.round(n.repeatRate * 1000) / 10) + '%';
+          el.querySelector('#tvcwT4').textContent = n.revenueLeft > 0 ? '≈ ' + money(n.revenueLeft) : '$0';
+          var up = resultHtml(n).match(/<p class="tvcw-upside" id="tvcwUpside">([\s\S]*?)<\/p>/);
+          if (up) el.querySelector('#tvcwUpside').innerHTML = up[1];
+        });
+      });
+      el.querySelector('#tvcwReport').addEventListener('click', gate);
+    }
+
+    /* ---------------- the email gate ---------------- */
+    var DISPOSABLE = ['mailinator.com', 'tempmail.com', 'temp-mail.org', 'temp-mail.io', 'tempmail.net', '10minutemail.com', 'guerrillamail.com', 'sharklasers.com', 'yopmail.com', 'trashmail.com', 'getnada.com', 'dispostable.com', 'maildrop.cc', 'throwawaymail.com', 'fakeinbox.com', 'mohmal.com', 'burnermail.io', 'mail.tm', 'discard.email', 'emailfake.com'];
+    var FAKE = ['example.com', 'example.org', 'test.com', 'test.org', 'email.com', 'domain.com', 'gmail.con', 'gmial.com', 'gamil.com', 'gmail.co'];
+    var badEmail = function (v) {
+      if (!/^[a-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\.[a-z]{2,}$/.test(v)) return true;
+      var dom = v.split('@')[1], local = v.split('@')[0];
+      return DISPOSABLE.indexOf(dom) > -1 || FAKE.indexOf(dom) > -1 || /^(test|testing|asdf|qwerty|abc|fake|none|example)\d*$/.test(local);
+    };
+    var hasMx = function (domain) {
+      var ctrl = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 4000);
+      return fetch('https://cloudflare-dns.com/dns-query?name=' + encodeURIComponent(domain) + '&type=MX', { headers: { accept: 'application/dns-json' }, signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) { clearTimeout(t); return r.json(); }).then(function (j) { return j.Status === 3 ? false : (j.Answer || []).some(function (a) { return a.type === 15; }); })
+        .catch(function () { clearTimeout(t); return null; });
+    };
+
+    function gate() {
+      backBtn.classList.remove('is-off'); backBtn.onclick = function () { backBtn.onclick = null; result(); };
+      var el = mount('<p class="tvcw-step-label">YOUR FULL REPORT</p><h1 class="tvcw-q" id="tvcwG">Where should we send your report?</h1>' +
+        '<p class="tvcw-help">One page: your numbers, your weakest number named plainly, and the 3 fixes that move it first.</p>' +
+        '<form class="tvcw-body tvcw-gate" id="tvcwGate" novalidate>' +
+          '<div class="tvcw-field" id="tvcwF1"><label for="tvcwName">First name</label><input class="tvcw-input" id="tvcwName" type="text" autocomplete="given-name" placeholder="First name" /></div>' +
+          '<div class="tvcw-field" id="tvcwF2"><label for="tvcwEmail">Email</label><input class="tvcw-input" id="tvcwEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@yourbrand.com" /></div>' +
+        '</form><div class="tvcw-foot"><button type="submit" form="tvcwGate" class="tvcw-cta" id="tvcwSend" aria-disabled="false">Send my report <span aria-hidden="true">→</span></button>' +
+        '<p class="tvcw-enter">100% private. No spam.</p></div>', 1, 'tvcwG');
+      if (!isPhone) el.querySelector('#tvcwName').focus();
+      var err = function (fid, msg) {
+        var f = el.querySelector('#' + fid), e = f.querySelector('.tvcw-err'), i = f.querySelector('input');
+        if (!msg) { f.classList.remove('is-error'); if (e) e.remove(); i.removeAttribute('aria-invalid'); return; }
+        if (!e) { e = document.createElement('p'); e.className = 'tvcw-err'; e.id = fid + 'E'; e.setAttribute('role', 'alert'); f.appendChild(e); }
+        e.textContent = msg; f.classList.add('is-error'); f.classList.remove('is-shake'); void f.offsetWidth; f.classList.add('is-shake');
+        i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', fid + 'E');
+      };
+      el.querySelector('#tvcwName').addEventListener('input', function () { err('tvcwF1', ''); });
+      el.querySelector('#tvcwEmail').addEventListener('input', function () { err('tvcwF2', ''); });
+      var sending = false;
+      el.querySelector('#tvcwGate').addEventListener('submit', function (e) {
+        e.preventDefault(); if (sending) return;
+        var name = el.querySelector('#tvcwName').value.trim().replace(/\s+/g, ' '), email = el.querySelector('#tvcwEmail').value.trim().toLowerCase();
+        var ok = true;
+        if (name.replace(/[^\p{L}]/gu, '').length < 2 || /^(test|asdf|qwerty|abc|xxx|fake|name)$/i.test(name)) { err('tvcwF1', 'Please enter your first name.'); ok = false; }
+        if (badEmail(email)) { err('tvcwF2', "That email doesn't look right. Use the one you check every day."); ok = false; }
+        if (!ok) return;
+        sending = true;
+        var btn = el.querySelector('#tvcwSend'); btn.classList.add('is-busy'); btn.innerHTML = '<span class="tvcw-cta__spin" aria-hidden="true"></span> Sending';
+        hasMx(email.split('@')[1]).then(function (mx) {
+          if (mx === false) { sending = false; btn.classList.remove('is-busy'); btn.innerHTML = 'Send my report <span aria-hidden="true">→</span>'; return err('tvcwF2', "That email doesn't look right. Use the one you check every day."); }
+          var c = calc(A), id = 'tvc-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+          /* every input and result as its own field, for the report and the closer */
+          var data = {
+            form_name: LEAD_MAGNET, lead_magnet: LEAD_MAGNET, tags: 'lead-magnet-calculator',
+            first_name: name.split(' ')[0], full_name: name, email: email,
+            calc_samples_per_month: c.S, calc_cost_per_sample: c.C, calc_post_once_pct: Math.round(c.p1 * 100), calc_post_again_pct: Math.round(c.p2 * 100),
+            calc_gmv_per_video: c.G, calc_gmv_is_default: A.gmv_per_video_default ? 'Yes' : 'No', calc_videos_per_month: c.V, calc_target_pct: Math.round(c.T * 100),
+            calc_monthly_spend: Math.round(c.spend), calc_wasted_monthly: Math.round(c.wasted), calc_wasted_yearly: Math.round(c.wasted * 12),
+            calc_never_post_creators: Math.round(c.neverCreators), calc_repeat_rate_pct: Math.round(c.repeatRate * 1000) / 10,
+            calc_extra_posters: Math.round(c.extraPosters), calc_extra_videos: Math.round(c.extraVideos), calc_revenue_left_monthly: Math.round(c.revenueLeft),
+            calc_weakest: c.p1 < 0.5 ? 'posting rate' : 'repeat-post rate',
+            page_url: location.href.split('#')[0], fbp: cookie('_fbp'), fbc: cookie('_fbc') || (ctx.fbclid ? 'fb.1.' + Date.now() + '.' + ctx.fbclid : ''),
+            optin_event_id: id, submitted_at: new Date().toISOString()
+          };
+          for (var k in ctx) data[k] = ctx[k];
+          var tries = 0;
+          (function fire() { if (typeof window.fbq === 'function') { try { window.fbq('track', 'CompleteRegistration', { content_name: LEAD_MAGNET }, { eventID: id }); } catch (x) {} return; } if (++tries < 20) setTimeout(fire, 250); })();
+          dash('CalculatorOptin', {});
+          try { sessionStorage.setItem('tvc_lead_name', name); sessionStorage.setItem('tvc_lead_email', email); } catch (x) {}
+          var finish = function () { done(name.split(' ')[0]); };
+          if (!LEAD_WEBHOOK_URL) return finish();
+          fetch(LEAD_WEBHOOK_URL, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+            .then(finish, function () { fetch(LEAD_WEBHOOK_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() }).then(finish, finish); });
+        });
+      });
+    }
+
+    function done(first) {
+      backBtn.classList.add('is-off'); backBtn.onclick = null; setProgress(TOTAL);
+      mount('<div class="tvcw-done" role="status"><span class="tvcw-done__ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 4.5"/></svg></span>' +
+        '<h1 id="tvcwD">Your report is on its way, ' + esc(first) + '.</h1>' +
+        '<p>Check your inbox in a few minutes. If it isn\'t there, look in promotions or spam.</p>' +
+        '<div class="tvcw-bridge"><p>Doing this for every creator, every week, is a full-time job. That\'s what we do.</p><a class="tvcw-bridge__btn" href="' + LANDING_URL + '" target="_top">See how it works <span aria-hidden="true">→</span></a></div></div>', 1, 'tvcwD');
+    }
+
+    /* ---------------- top bar + history ---------------- */
+    backBtn.addEventListener('click', function () { if (backBtn.onclick) return; if (current >= 0) { try { history.back(); } catch (e) { go(current - 1, -1, false); } } });
+    window.addEventListener('popstate', function (e) {
+      var s = e.state && e.state.tvcw;
+      if (s === 'result' || s == null) { if (current >= 0 && s == null) intro(); return; }
+      go(+s - 1, -1, false);
+    });
+    setUrl(0, false);
+    intro();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>

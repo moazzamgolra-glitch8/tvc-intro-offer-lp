@@ -674,7 +674,7 @@
       } else if (t === 'textarea') {
         html += '<div class="tvca-body"><div class="tvca-field" id="tvcaF"><label for="tvcaIn" class="tvca-visually">Your answer</label><textarea class="tvca-textarea" id="tvcaIn" placeholder="Tell me what is really going on.">' + esc(A[s.key] || '') + '</textarea><p class="tvca-hint"><span>A sentence or two is perfect.</span><b id="tvcaCount">0 / 20</b></p></div></div>' + foot();
       } else if (t === 'gmv' || t === 'samples' || t === 'desire') {
-        html += '<div class="tvca-body"><div class="tvca-bignum" aria-live="polite" id="tvcaBig"></div>' +
+        html += '<div class="tvca-body"><div class="tvca-bignum" aria-hidden="true" id="tvcaBig"></div>' +
           '<div class="tvca-range is-idle" id="tvcaRange"><input class="tvca-slider" id="tvcaIn" type="range" min="0" max="' + (t === 'desire' ? 9 : 1000) + '" step="1" value="' + (t === 'desire' ? 4 : 0) + '" aria-labelledby="tvcaQ' + s.n + '" />' +
           '<div class="tvca-range__ends"><span>' + (t === 'gmv' ? '$0' : t === 'samples' ? '0' : '1') + '</span><span>' + (t === 'gmv' ? '$500k+' : t === 'samples' ? '2,000+' : '10') + '</span></div></div>' +
           (t === 'samples' ? '<div class="tvca-live" id="tvcaLive"><p class="tvca-live__lead">Your sample pool could support</p><div class="tvca-live__nums"><div class="tvca-live__num"><b id="tvcaLiveC">–</b><span>creators in your community</span></div><div class="tvca-live__num"><b id="tvcaLiveP">–</b><span>posting in 30 days</span></div></div></div>' : '') +
