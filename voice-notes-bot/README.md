@@ -1,0 +1,60 @@
+# Voice notes bot
+
+The Viral Circle Discord App joins a voice channel when someone joins it, records each speaker separately, and when the channel empties it posts meeting minutes (summary, key points, decisions, action items with owners) to a notes channel, with the full transcript attached as a .txt file.
+
+## How it works
+
+1. The bot logs in with `DISCORD_BOT_TOKEN` and watches voice channels.
+2. When a person joins a voice channel, the bot joins too (muted) and posts a recording notice in that channel's chat.
+3. Each person's speech is saved as separate clips, so the transcript knows who said what.
+4. When the channel has been empty for `EMPTY_GRACE_SECONDS`, the bot leaves, sends each clip to the transcription API, then sends the transcript to Claude for the minutes.
+5. The minutes and transcript go to `NOTES_CHANNEL_ID`. Audio is deleted after processing.
+
+The bot records one voice channel per server at a time. If it starts the server busy, it joins the busiest channel.
+
+## Environment variables
+
+| Variable | Required | What it is |
+|---|---|---|
+| `DISCORD_BOT_TOKEN` | yes | The bot token from the Discord Developer Portal (Bot tab). |
+| `NOTES_CHANNEL_ID` | yes | The text channel for minutes. Turn on Developer Mode in Discord, right-click the channel, Copy Channel ID. |
+| `ANTHROPIC_API_KEY` | yes | Claude API key from console.anthropic.com. |
+| `WHISPER_API_KEY` | yes | API key for speech to text. OpenAI by default (`OPENAI_API_KEY` also works). |
+| `WHISPER_BASE_URL` | no | Default `https://api.openai.com/v1`. For Groq use `https://api.groq.com/openai/v1`. |
+| `WHISPER_MODEL` | no | Default `whisper-1`. For Groq use `whisper-large-v3-turbo`. |
+| `WHISPER_LANGUAGE` | no | Language code like `en` or `ur`. Empty means auto-detect. |
+| `CLAUDE_MODEL` | no | Default `claude-opus-5-5`. |
+| `VOICE_CHANNEL_IDS` | no | Comma-separated voice channel ids to record. Empty means all. |
+| `IGNORE_VOICE_CHANNEL_IDS` | no | Comma-separated voice channel ids never to record. |
+| `MAX_TURN_SECONDS` | no | Default 90. One speaker's back-to-back clips are joined up to this length before transcription, to keep requests low on free tiers. |
+| `EMPTY_GRACE_SECONDS` | no | Default 20. How long the channel stays empty before the meeting closes. |
+| `MIN_MEETING_SECONDS` | no | Default 30. Shorter calls get no minutes. |
+| `ANNOUNCE_TEXT` | no | The recording notice posted when the bot joins. |
+
+## Discord setup
+
+- Developer Portal: nothing extra. The bot only uses the `Guilds` and `GuildVoiceStates` intents, which need no switch.
+- In the server, the bot's role needs **View Channels**, **Connect**, **Send Messages** and **Attach Files** (in the voice channels and the notes channel), and no channel override that removes them.
+- Tell your team that calls are recorded. The bot also posts a notice in the voice channel's chat each time it joins.
+
+## Deploy on Railway
+
+1. New Project > Deploy from GitHub repo > `moazzamgolra-glitch8/tvc-intro-offer-lp`.
+2. In the service's Settings, set **Root Directory** to `/voice-notes-bot` and the branch to the one holding this folder. Railway then builds from `Dockerfile` (see `railway.json`).
+3. In Variables, add the required variables above.
+4. Deploy. The logs should show `Logged in as ...`. No public domain or port is needed.
+
+## Run locally
+
+```bash
+cd voice-notes-bot
+npm install
+DISCORD_BOT_TOKEN=... NOTES_CHANNEL_ID=... ANTHROPIC_API_KEY=... WHISPER_API_KEY=... npm start
+```
+
+Needs Node 22.12+ and ffmpeg on the PATH.
+
+## Known limits
+
+- Discord doesn't officially support bots receiving voice. The `@discordjs/voice` library makes it work, including Discord's newer end-to-end voice encryption (DAVE), but a Discord change can break it until the library updates.
+- Only one bot can be in a server's voice at a time per bot account, so one call per server is recorded at once.
