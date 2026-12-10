@@ -35,6 +35,8 @@ export const config = {
 
   // Claude writes the minutes. ANTHROPIC_API_KEY is read by the SDK itself.
   claudeModel: env.CLAUDE_MODEL || 'claude-opus-5-5',
+  // Language the minutes are written in, whatever language the call was in.
+  minutesLanguage: env.MINUTES_LANGUAGE || 'English',
 
   // Only record in these voice channels (comma-separated ids). Empty = any voice channel.
   voiceChannelIds: list('VOICE_CHANNEL_IDS'),
