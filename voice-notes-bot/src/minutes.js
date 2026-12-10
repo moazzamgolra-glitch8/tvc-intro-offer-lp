@@ -3,10 +3,12 @@ import { config } from './config.js';
 
 const client = new Anthropic(); // reads ANTHROPIC_API_KEY
 
-const SYSTEM = `You write meeting minutes from a Discord voice call transcript.
+const SYSTEM = (language) => `You write meeting minutes from a Discord voice call transcript.
 Each transcript line is "[mm:ss] Speaker: words". Speech-to-text makes mistakes, so read past obvious mishearings, and never invent anything that was not said.
 
-Write the minutes in Discord markdown, in the language the call was held in, using exactly these sections:
+The call may be in Urdu, English or a mix of both, and the transcript may show Urdu in Urdu script, Hindi script or Roman letters. Understand it all, and write the minutes in ${language}, translating as you go. Keep names, brands and product names as they were said.
+
+Write the minutes in Discord markdown, using exactly these sections:
 
 **Summary**
 Two to four sentences on what the call was about and where it landed.
@@ -39,7 +41,7 @@ export async function writeMinutes({ transcript, channelName, startedAt, duratio
     output_config: { effort: 'medium' },
     betas: ['server-side-fallback-2026-07-01'],
     fallbacks: 'default',
-    system: SYSTEM,
+    system: SYSTEM(config.minutesLanguage),
     messages: [{ role: 'user', content: header }],
   });
   const message = await stream.finalMessage();
