@@ -1,4 +1,4 @@
-import { ChannelType, Client, Events, GatewayIntentBits } from 'discord.js';
+import { ChannelType, Client, Events, GatewayIntentBits, PermissionFlagsBits } from 'discord.js';
 import { generateDependencyReport } from '@discordjs/voice';
 import { checkConfig, config } from './config.js';
 import { MeetingSession } from './recorder.js';
@@ -28,12 +28,29 @@ function humansIn(channel) {
   return channel.members.filter((m) => !m.user.bot).size;
 }
 
+const VOICE_TYPES = [ChannelType.GuildVoice, ChannelType.GuildStageVoice];
+const NEEDED = ['ViewChannel', 'Connect'];
+
+function isVoice(channel) {
+  return !!channel && VOICE_TYPES.includes(channel.type);
+}
+
+// Returns null when the bot may record here, otherwise the reason it won't.
+function skipReason(channel) {
+  if (!channel) return 'no channel';
+  if (!isVoice(channel)) return `not a voice channel (type ${channel.type})`;
+  if (config.ignoreChannelIds.includes(channel.id)) return 'listed in IGNORE_CHANNEL_IDS';
+  if (config.voiceChannelIds.length && !config.voiceChannelIds.includes(channel.id)) return 'not in VOICE_CHANNEL_IDS';
+  if (channel.guild.afkChannelId === channel.id) return 'it is the AFK channel';
+  const me = channel.guild.members.me;
+  const perms = me && channel.permissionsFor(me);
+  const lacking = perms ? NEEDED.filter((p) => !perms.has(PermissionFlagsBits[p])) : NEEDED;
+  if (lacking.length) return `the bot lacks ${lacking.join(' and ')} there`;
+  return null;
+}
+
 function allowed(channel) {
-  if (!channel) return false;
-  if (config.ignoreChannelIds.includes(channel.id)) return false;
-  if (config.voiceChannelIds.length && !config.voiceChannelIds.includes(channel.id)) return false;
-  if (channel.guild.afkChannelId === channel.id) return false;
-  return true;
+  return skipReason(channel) === null;
 }
 
 async function startSession(channel) {
@@ -85,7 +102,7 @@ function scheduleEndIfEmpty(guildId) {
 async function joinBusiestChannel(guild) {
   if (sessions.has(guild.id)) return;
   const candidates = guild.channels.cache.filter(
-    (c) => c.type === ChannelType.GuildVoice && allowed(c) && humansIn(c) > 0,
+    (c) => isVoice(c) && allowed(c) && humansIn(c) > 0,
   );
   const busiest = candidates.sort((a, b) => humansIn(b) - humansIn(a)).first();
   if (busiest) await startSession(busiest);
@@ -94,23 +111,37 @@ async function joinBusiestChannel(guild) {
 client.once(Events.ClientReady, async (c) => {
   console.log(`Logged in as ${c.user.tag}; in ${c.guilds.cache.size} server(s)`);
   for (const guild of c.guilds.cache.values()) {
+    const voice = guild.channels.cache.filter((ch) => isVoice(ch));
+    log(guild.id, `${guild.name}: ${voice.size} voice channel(s) visible to the bot`);
+    for (const ch of voice.values()) {
+      const why = skipReason(ch);
+      log(guild.id, `  #${ch.name}: ${why ? `skipped, ${why}` : 'will record'}`);
+    }
+    const notes = guild.channels.cache.get(config.notesChannelId);
+    if (notes) log(guild.id, `notes channel: #${notes.name}`);
     await joinBusiestChannel(guild).catch((err) => log(guild.id, err.message));
   }
 });
 
 client.on(Events.VoiceStateUpdate, async (oldState, newState) => {
   const member = newState.member || oldState.member;
-  if (!member || member.user.bot) return;
   const guildId = newState.guild.id;
+  log(guildId, `voice update: ${member?.displayName ?? newState.id} ${oldState.channelId ?? '-'} -> ${newState.channelId ?? '-'}`);
+  if (!member || member.user.bot) return;
   const session = sessions.get(guildId);
 
   // Someone joined (or moved into) a voice channel.
   if (newState.channelId && newState.channelId !== oldState.channelId) {
     if (session) {
       if (newState.channelId === session.channel.id) scheduleEndIfEmpty(guildId);
-    } else if (newState.channel?.type === ChannelType.GuildVoice && allowed(newState.channel)) {
-      log(guildId, `${member.displayName} joined #${newState.channel.name}; starting recording`);
-      await startSession(newState.channel);
+    } else {
+      const why = skipReason(newState.channel);
+      if (why) {
+        log(guildId, `${member.displayName} joined #${newState.channel?.name ?? newState.channelId}; not recording: ${why}`);
+      } else {
+        log(guildId, `${member.displayName} joined #${newState.channel.name}; starting recording`);
+        await startSession(newState.channel);
+      }
     }
   }
 
