@@ -1,5 +1,5 @@
 import { createWriteStream } from 'node:fs';
-import { mkdir, rm, stat } from 'node:fs/promises';
+import { mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import {
@@ -167,13 +167,37 @@ export class MeetingSession {
     const usable = [];
     for (const clip of this.clips.sort((a, b) => a.startMs - b.startMs)) {
       const size = await stat(clip.file).then((s) => s.size).catch(() => 0);
-      if (size / PCM_BYTES_PER_SECOND >= config.minClipSeconds) usable.push(clip);
+      if (size / PCM_BYTES_PER_SECOND >= config.minClipSeconds) usable.push({ ...clip, bytes: size });
     }
-    this.log(`transcribing ${usable.length} clips`);
+    // Join back-to-back clips from the same speaker into one turn, so a call
+    // makes far fewer transcription requests (Groq bills each under 10s as 10s).
+    const turns = [];
+    for (const clip of usable) {
+      const last = turns[turns.length - 1];
+      const secs = clip.bytes / PCM_BYTES_PER_SECOND;
+      if (last && last.userId === clip.userId && last.secs + secs <= config.maxTurnSeconds) {
+        last.files.push(clip.file);
+        last.secs += secs;
+      } else {
+        turns.push({ userId: clip.userId, startMs: clip.startMs, files: [clip.file], secs });
+      }
+    }
+    for (const [i, turn] of turns.entries()) {
+      if (turn.files.length === 1) {
+        turn.file = turn.files[0];
+        continue;
+      }
+      turn.file = path.join(this.dir, `turn-${String(i).padStart(5, '0')}.pcm`);
+      const gap = Buffer.alloc(Math.round(PCM_BYTES_PER_SECOND * 0.3)); // short pause between clips
+      const parts = [];
+      for (const f of turn.files) parts.push(await readFile(f), gap);
+      await writeFile(turn.file, Buffer.concat(parts));
+    }
+    this.log(`transcribing ${turns.length} speaker turns from ${usable.length} clips`);
 
-    const texts = await mapLimit(usable, 3, async (clip) => {
+    const texts = await mapLimit(turns, 2, async (turn) => {
       try {
-        return await transcribeClip(clip.file);
+        return await transcribeClip(turn.file);
       } catch (err) {
         this.log(`transcription error: ${err.message}`);
         return '';
@@ -181,11 +205,11 @@ export class MeetingSession {
     });
 
     const lines = [];
-    for (let i = 0; i < usable.length; i++) {
+    for (let i = 0; i < turns.length; i++) {
       const text = texts[i];
       if (!text) continue;
-      const name = await this.nameOf(usable[i].userId);
-      lines.push(`[${stamp(usable[i].startMs)}] ${name}: ${text}`);
+      const name = await this.nameOf(turns[i].userId);
+      lines.push(`[${stamp(turns[i].startMs)}] ${name}: ${text}`);
     }
 
     const durationMin = Math.max(1, Math.round(durationSec / 60));
@@ -198,7 +222,7 @@ export class MeetingSession {
     }
 
     const transcript = lines.join('\n');
-    const speakers = [...new Set(usable.map((c) => this.names.get(c.userId)).filter(Boolean))];
+    const speakers = [...new Set(turns.map((t) => this.names.get(t.userId)).filter(Boolean))];
     this.log(`writing minutes from ${lines.length} lines`);
     const minutes = await writeMinutes({
       transcript,

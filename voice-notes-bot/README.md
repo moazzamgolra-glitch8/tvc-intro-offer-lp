@@ -26,6 +26,7 @@ The bot records one voice channel per server at a time. If it starts the server 
 | `CLAUDE_MODEL` | no | Default `claude-opus-5-5`. |
 | `VOICE_CHANNEL_IDS` | no | Comma-separated voice channel ids to record. Empty means all. |
 | `IGNORE_VOICE_CHANNEL_IDS` | no | Comma-separated voice channel ids never to record. |
+| `MAX_TURN_SECONDS` | no | Default 90. One speaker's back-to-back clips are joined up to this length before transcription, to keep requests low on free tiers. |
 | `EMPTY_GRACE_SECONDS` | no | Default 20. How long the channel stays empty before the meeting closes. |
 | `MIN_MEETING_SECONDS` | no | Default 30. Shorter calls get no minutes. |
 | `ANNOUNCE_TEXT` | no | The recording notice posted when the bot joins. |

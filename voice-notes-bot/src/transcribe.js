@@ -33,8 +33,9 @@ export async function transcribeFile(mp3Path, attempt = 1) {
   });
 
   if (res.status === 429 || res.status >= 500) {
-    if (attempt < 4) {
-      const wait = Number(res.headers.get('retry-after')) * 1000 || 2000 * attempt;
+    // Free tiers rate-limit by the minute, so wait it out rather than drop speech.
+    if (attempt < 10) {
+      const wait = Math.min(Number(res.headers.get('retry-after')) * 1000 || 3000 * attempt, 65_000);
       await new Promise((r) => setTimeout(r, wait));
       return transcribeFile(mp3Path, attempt + 1);
     }

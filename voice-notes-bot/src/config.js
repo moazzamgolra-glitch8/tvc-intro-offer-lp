@@ -37,6 +37,8 @@ export const config = {
   minMeetingSeconds: num('MIN_MEETING_SECONDS', 30),
   // Speech clips shorter than this are skipped (coughs, clicks).
   minClipSeconds: num('MIN_CLIP_SECONDS', 0.6),
+  // Longest stretch of one speaker's back-to-back clips sent as one request.
+  maxTurnSeconds: num('MAX_TURN_SECONDS', 90),
   // Silence that ends one speech clip.
   silenceMs: num('SILENCE_MS', 1200),
 
