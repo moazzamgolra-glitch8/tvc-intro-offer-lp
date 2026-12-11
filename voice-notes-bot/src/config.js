@@ -38,6 +38,11 @@ export const config = {
   // Language the minutes are written in, whatever language the call was in.
   minutesLanguage: env.MINUTES_LANGUAGE || 'English',
 
+  // Post a mixed, voice-quality recording of each call with the minutes.
+  recordAudio: !/^(0|false|no|off)$/i.test(env.RECORD_AUDIO || ''),
+  // Discord's upload limit for the server, in MB (10 unless the server is boosted).
+  uploadLimitMb: num('UPLOAD_LIMIT_MB', 10),
+
   // Only record in these voice channels (comma-separated ids). Empty = any voice channel.
   voiceChannelIds: list('VOICE_CHANNEL_IDS'),
   // Never record in these voice channels.
