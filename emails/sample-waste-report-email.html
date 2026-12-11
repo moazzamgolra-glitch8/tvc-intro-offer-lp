@@ -1,0 +1,130 @@
+<!--
+  TVC · Sample Waste Report email (GHL)
+  ------------------------------------------------------------
+  Subject:  Your Sample Waste Report, {{contact.first_name}}
+  Preview:  {{contact.calc_wasted_monthly_txt}} a month on creators who never post. Here's what to fix first.
+
+  How to use:
+  1. In GHL, create a custom field for each {{contact.calc_...}} key below
+     (Settings > Custom Fields; the field key must match, e.g. calc_wasted_monthly_txt).
+  2. In the workflow that starts from the calculator's Inbound Webhook, map each
+     webhook value to its field in "Create/Update Contact".
+  3. Add a "Send Email" step, switch the editor to Code/HTML, paste this file.
+  The calculator page works out every number and every line of text (weakest
+  number, the 3 fixes, the bridge), so this one template covers every result.
+  No branches needed.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Sample Waste Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 0; background: #F5F0E8; }
+  @media (max-width: 620px) {
+    .wrap { width: 100% !important; }
+    .pad { padding-left: 20px !important; padding-right: 20px !important; }
+    .big { font-size: 46px !important; }
+    .cell3 { display: block !important; width: 100% !important; margin-bottom: 8px; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#F5F0E8;">
+<div style="display:none;max-height:0;overflow:hidden;">{{contact.calc_wasted_monthly_txt}} a month on creators who never post. Here's what to fix first.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F5F0E8;">
+<tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:#FFFFFF;border-radius:20px;overflow:hidden;">
+
+  <!-- header -->
+  <tr><td class="pad" style="background:#000000;padding:28px 36px 24px;border-bottom:6px solid #CE4272;">
+    <p style="margin:0;font-family:Montserrat,Arial,sans-serif;font-weight:900;font-size:13px;letter-spacing:2px;color:#F0A3C0;">THE VIRAL CIRCLE</p>
+    <h1 style="margin:10px 0 4px;font-family:Montserrat,Arial,sans-serif;font-weight:900;font-size:28px;line-height:1.1;color:#FFFFFF;">YOUR SAMPLE WASTE REPORT</h1>
+    <p style="margin:0;font-family:Poppins,Arial,sans-serif;font-size:15px;color:#E9E1EE;">Prepared for {{contact.first_name}}</p>
+  </td></tr>
+
+  <!-- the number -->
+  <tr><td class="pad" align="center" style="padding:32px 36px 8px;">
+    <p style="margin:0;font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:12px;letter-spacing:2px;color:#8E397A;">SPENT ON CREATORS WHO NEVER POST</p>
+    <p class="big" style="margin:8px 0 0;font-family:Montserrat,Arial,sans-serif;font-weight:900;font-size:58px;line-height:1;color:#CE4272;">{{contact.calc_wasted_monthly_txt}}</p>
+    <p style="margin:6px 0 0;font-family:Poppins,Arial,sans-serif;font-size:15px;color:#5C4F63;">a month. That's <b style="color:#1A1A1A;">{{contact.calc_wasted_yearly_txt}} a year</b>.</p>
+  </td></tr>
+
+  <!-- funnel -->
+  <tr><td class="pad" style="padding:20px 36px 8px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td class="cell3" width="33%" align="center" style="background:#F6F2F5;border-radius:14px;padding:14px 6px;"><p style="margin:0;font-family:Montserrat,Arial,sans-serif;font-weight:900;font-size:24px;color:#1A1A1A;">{{contact.calc_samples_per_month}}</p><p style="margin:2px 0 0;font-family:Poppins,Arial,sans-serif;font-size:12px;color:#5C4F63;">sampled</p></td>
+      <td width="8" style="font-size:0;">&nbsp;</td>
+      <td class="cell3" width="33%" align="center" style="background:#F6F2F5;border-radius:14px;padding:14px 6px;"><p style="margin:0;font-family:Montserrat,Arial,sans-serif;font-weight:900;font-size:24px;color:#1A1A1A;">{{contact.calc_posted}}</p><p style="margin:2px 0 0;font-family:Poppins,Arial,sans-serif;font-size:12px;color:#5C4F63;">posted ({{contact.calc_post_once_pct}}%)</p></td>
+      <td width="8" style="font-size:0;">&nbsp;</td>
+      <td class="cell3" width="33%" align="center" style="background:#F6F2F5;border-radius:14px;padding:14px 6px;"><p style="margin:0;font-family:Montserrat,Arial,sans-serif;font-weight:900;font-size:24px;color:#1A1A1A;">{{contact.calc_posted_twice}}</p><p style="margin:2px 0 0;font-family:Poppins,Arial,sans-serif;font-size:12px;color:#5C4F63;">posted twice or more</p></td>
+    </tr></table>
+  </td></tr>
+
+  <!-- your numbers -->
+  <tr><td class="pad" style="padding:24px 36px 8px;">
+    <p style="margin:0 0 10px;font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:12px;letter-spacing:2px;color:#8E397A;">YOUR NUMBERS</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family:Poppins,Arial,sans-serif;font-size:14px;color:#3A3340;">
+      <tr><td style="padding:9px 0;border-bottom:1px solid #EEE6EC;">Samples a month</td><td align="right" style="padding:9px 0;border-bottom:1px solid #EEE6EC;font-weight:600;color:#1A1A1A;">{{contact.calc_samples_per_month}}</td></tr>
+      <tr><td style="padding:9px 0;border-bottom:1px solid #EEE6EC;">Cost per sample</td><td align="right" style="padding:9px 0;border-bottom:1px solid #EEE6EC;font-weight:600;color:#1A1A1A;">{{contact.calc_cost_per_sample_txt}}</td></tr>
+      <tr><td style="padding:9px 0;border-bottom:1px solid #EEE6EC;">GMV per video</td><td align="right" style="padding:9px 0;border-bottom:1px solid #EEE6EC;font-weight:600;color:#1A1A1A;">{{contact.calc_gmv_per_video_txt}}</td></tr>
+      <tr><td style="padding:9px 0;border-bottom:1px solid #EEE6EC;">Monthly sample spend</td><td align="right" style="padding:9px 0;border-bottom:1px solid #EEE6EC;font-weight:600;color:#1A1A1A;">{{contact.calc_monthly_spend_txt}}</td></tr>
+      <tr><td style="padding:9px 0;border-bottom:1px solid #EEE6EC;">Creators who post at least once</td><td align="right" style="padding:9px 0;border-bottom:1px solid #EEE6EC;font-weight:600;color:#1A1A1A;">{{contact.calc_posted}} ({{contact.calc_post_once_pct}}%)</td></tr>
+      <tr><td style="padding:9px 0;border-bottom:1px solid #EEE6EC;">Creators who never post</td><td align="right" style="padding:9px 0;border-bottom:1px solid #EEE6EC;font-weight:600;color:#1A1A1A;">{{contact.calc_never_post_creators}}</td></tr>
+      <tr><td style="padding:9px 0;border-bottom:1px solid #EEE6EC;">Repeat-post rate</td><td align="right" style="padding:9px 0;border-bottom:1px solid #EEE6EC;font-weight:600;color:#1A1A1A;">{{contact.calc_repeat_rate_pct}}%</td></tr>
+      <tr><td style="padding:9px 0;border-bottom:1px solid #EEE6EC;">Cost per posted video</td><td align="right" style="padding:9px 0;border-bottom:1px solid #EEE6EC;font-weight:600;color:#1A1A1A;">about {{contact.calc_cost_per_posted_video_txt}}</td></tr>
+      <tr><td style="padding:9px 0;font-weight:600;color:#1A1A1A;">Left on the table</td><td align="right" style="padding:9px 0;font-weight:600;color:#CE4272;">about {{contact.calc_revenue_left_txt}} a month</td></tr>
+    </table>
+  </td></tr>
+
+  <!-- weakest number -->
+  <tr><td class="pad" style="padding:24px 36px 8px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:2px solid #1A1A1A;border-radius:18px;">
+    <tr><td style="padding:22px 20px;">
+      <p style="margin:0;font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:11px;letter-spacing:2px;color:#8E397A;text-transform:uppercase;">YOUR WEAKEST NUMBER · {{contact.calc_weakest}}</p>
+      <p style="margin:8px 0 12px;font-family:Montserrat,Arial,sans-serif;font-weight:900;font-size:26px;line-height:1.15;color:#1A1A1A;">{{contact.calc_weak_stat}}</p>
+      <p style="margin:0 0 10px;font-family:Poppins,Arial,sans-serif;font-size:15px;line-height:23px;color:#1A1A1A;font-weight:600;">{{contact.calc_weak_detail}}</p>
+      <p style="margin:0;font-family:Poppins,Arial,sans-serif;font-size:15px;line-height:23px;color:#3A3340;">{{contact.calc_weak_why}}</p>
+
+      <p style="margin:22px 0 10px;font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:12px;letter-spacing:2px;color:#8E397A;">THE 3 FIXES THAT MOVE IT FIRST</p>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family:Poppins,Arial,sans-serif;">
+        <tr><td width="36" valign="top" style="padding:12px 0;"><div style="width:28px;height:28px;line-height:28px;border-radius:14px;background:#CE4272;color:#FFFFFF;text-align:center;font-family:Montserrat,Arial,sans-serif;font-weight:900;font-size:14px;">1</div></td>
+            <td style="padding:12px 0;border-bottom:1px solid #EEE6EC;"><p style="margin:0;font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:15px;color:#1A1A1A;">{{contact.calc_fix1_title}}</p><p style="margin:3px 0 0;font-size:14px;line-height:21px;color:#3A3340;">{{contact.calc_fix1_text}}</p></td></tr>
+        <tr><td width="36" valign="top" style="padding:12px 0;"><div style="width:28px;height:28px;line-height:28px;border-radius:14px;background:#8E397A;color:#FFFFFF;text-align:center;font-family:Montserrat,Arial,sans-serif;font-weight:900;font-size:14px;">2</div></td>
+            <td style="padding:12px 0;border-bottom:1px solid #EEE6EC;"><p style="margin:0;font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:15px;color:#1A1A1A;">{{contact.calc_fix2_title}}</p><p style="margin:3px 0 0;font-size:14px;line-height:21px;color:#3A3340;">{{contact.calc_fix2_text}}</p></td></tr>
+        <tr><td width="36" valign="top" style="padding:12px 0;"><div style="width:28px;height:28px;line-height:28px;border-radius:14px;background:#4C3481;color:#FFFFFF;text-align:center;font-family:Montserrat,Arial,sans-serif;font-weight:900;font-size:14px;">3</div></td>
+            <td style="padding:12px 0;"><p style="margin:0;font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:15px;color:#1A1A1A;">{{contact.calc_fix3_title}}</p><p style="margin:3px 0 0;font-size:14px;line-height:21px;color:#3A3340;">{{contact.calc_fix3_text}}</p></td></tr>
+      </table>
+      <p style="margin:12px 0 0;font-family:Poppins,Arial,sans-serif;font-size:13px;line-height:19px;color:#5C4F63;">{{contact.calc_weak_note}}</p>
+    </td></tr></table>
+  </td></tr>
+
+  <!-- how we worked it out -->
+  <tr><td class="pad" style="padding:24px 36px 8px;font-family:Poppins,Arial,sans-serif;font-size:13px;line-height:20px;color:#5C4F63;">
+    <p style="margin:0 0 8px;font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:12px;letter-spacing:2px;color:#8E397A;">HOW WE WORKED THIS OUT</p>
+    <p style="margin:0 0 6px;"><b style="color:#1A1A1A;">Spent on creators who never post</b> = samples × cost per sample × (1 − % who post)</p>
+    <p style="margin:0 0 6px;"><b style="color:#1A1A1A;">Posted twice or more</b> = creators who post × % who post again</p>
+    <p style="margin:0 0 6px;"><b style="color:#1A1A1A;">Videos you get now</b> = one-time posters × 1 + repeat posters × {{contact.calc_videos_per_month}} videos a month ({{contact.calc_videos_now}} videos)</p>
+    <p style="margin:0 0 6px;"><b style="color:#1A1A1A;">Cost per posted video</b> = monthly sample spend ÷ videos you get now</p>
+    <p style="margin:0 0 6px;"><b style="color:#1A1A1A;">Left on the table</b> = (samples × {{contact.calc_target_pct}}% × {{contact.calc_videos_per_month}} videos − videos you get now) × GMV per video. {{contact.calc_target_pct}}% posting weekly is what a creator community typically targets, not a promise.</p>
+  </td></tr>
+
+  <!-- bridge -->
+  <tr><td class="pad" style="padding:24px 36px 32px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#000000;border-radius:18px;border-bottom:6px solid #CE4272;">
+    <tr><td style="padding:24px 22px;">
+      <p style="margin:0;font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:19px;line-height:1.35;color:#FFFFFF;">{{contact.calc_bridge_text}}</p>
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:16px;"><tr><td style="background:#FFFFFF;border-radius:30px;">
+        <a href="{{contact.calc_bridge_url}}" style="display:inline-block;padding:14px 24px;font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:15px;color:#1A1A1A;text-decoration:none;">{{contact.calc_bridge_cta}} →</a>
+      </td></tr></table>
+    </td></tr></table>
+  </td></tr>
+
+  <tr><td class="pad" align="center" style="padding:0 36px 28px;font-family:Poppins,Arial,sans-serif;font-size:12px;line-height:18px;color:#8A7F90;">
+    The Viral Circle · You got this because you asked for your Sample Waste Report.
+  </td></tr>
+</table>
+</td></tr></table>
+</body>
+</html>

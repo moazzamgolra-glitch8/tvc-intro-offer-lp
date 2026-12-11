@@ -332,7 +332,33 @@
   #tvcw-root .tvcw-bridge p { color: #FFFFFF; font-family: var(--tvc-display); font-weight: 800; font-size: 19px; line-height: 1.35; max-width: none; }
   #tvcw-root a.tvcw-bridge__btn { margin-top: 16px; display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; color: var(--tvc-ink); text-decoration: none; border-radius: 30px; padding: 14px 22px; font-family: var(--tvc-display); font-weight: 800; font-size: 15px; }
   #tvcw-root a.tvcw-bridge__btn:hover { background: var(--tvc-blush); }
+  #tvcw-root .tvcw-funnel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; animation: tvcw-rise .6s var(--tvc-ease) .1s both; }
+  #tvcw-root .tvcw-funnel div { position: relative; text-align: center; border: 1.5px solid var(--tvc-line); border-radius: 16px; padding: 14px 6px 12px; background: #FFFFFF; }
+  #tvcw-root .tvcw-funnel b { display: block; font-family: var(--tvc-display); font-weight: 900; font-size: 24px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  #tvcw-root .tvcw-funnel span { display: block; font-size: 12px; line-height: 16px; color: var(--tvc-muted); margin-top: 2px; }
+  #tvcw-root .tvcw-funnel em { display: block; font-style: normal; font-size: 12px; font-weight: 700; color: var(--tvc-rose); margin-top: 4px; }
+  #tvcw-root .tvcw-weak { border-radius: 22px; background: #FFFFFF; border: 2px solid var(--tvc-ink); box-shadow: 6px 6px 0 var(--tvc-rose); padding: 20px 18px; display: flex; flex-direction: column; gap: 12px; animation: tvcw-rise .6s var(--tvc-ease) .2s both; }
+  #tvcw-root .tvcw-weak__eye { align-self: flex-start; font-family: var(--tvc-display); font-weight: 800; font-size: 11px; letter-spacing: .16em; color: #FFFFFF; background: var(--tvc-ink); border-radius: 12px; padding: 6px 12px; line-height: 1.5; }
+  #tvcw-root .tvcw-weak__stat { font-family: var(--tvc-display); font-weight: 900; font-size: 30px; line-height: 1.1; letter-spacing: -.01em; }
+  #tvcw-root .tvcw-weak__stat i { font-style: normal; background: var(--tvc-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #tvcw-root .tvcw-weak p { font-size: 15px; line-height: 23px; color: var(--tvc-ink-soft); }
+  #tvcw-root .tvcw-weak p b { color: var(--tvc-ink); }
+  #tvcw-root .tvcw-fixes__h { font-family: var(--tvc-display); font-weight: 800; font-size: 12px; letter-spacing: .14em; color: var(--tvc-plum); margin-top: 4px; }
+  #tvcw-root .tvcw-fix { display: flex; gap: 12px; align-items: flex-start; border-radius: 14px; background: #F6F2F5; padding: 14px; }
+  #tvcw-root .tvcw-fix__n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--tvc-gradient); color: #FFFFFF; font-family: var(--tvc-display); font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+  #tvcw-root .tvcw-fix b { display: block; font-family: var(--tvc-display); font-weight: 800; font-size: 15px; line-height: 1.3; color: var(--tvc-ink); }
+  #tvcw-root .tvcw-fix div span { display: block; font-size: 14px; line-height: 21px; color: var(--tvc-ink-soft); margin-top: 2px; }
+  #tvcw-root .tvcw-locked { position: relative; display: flex; flex-direction: column; gap: 10px; }
+  #tvcw-root .tvcw-locked .tvcw-fix { filter: blur(5px); user-select: none; pointer-events: none; }
+  #tvcw-root .tvcw-locked__cta { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+  #tvcw-root .tvcw-locked__cta small { font-size: 13px; font-weight: 600; color: var(--tvc-ink); background: rgba(255,255,255,.85); border-radius: 30px; padding: 4px 12px; }
+  #tvcw-root button.tvcw-unlock { display: inline-flex; align-items: center; gap: 8px; background: var(--tvc-ink); color: #FFFFFF; border-radius: 30px; padding: 12px 20px; font-family: var(--tvc-display); font-weight: 800; font-size: 14px; }
+  #tvcw-root button.tvcw-unlock:hover { background: var(--tvc-plum); }
+  #tvcw-root .tvcw-weak__note { font-size: 13px !important; line-height: 19px !important; color: var(--tvc-muted) !important; border-left: 3px solid var(--tvc-pink); padding-left: 10px; }
+  #tvcw-root .is-static, #tvcw-root .is-static * { animation: none !important; }
   @media (max-width: 520px) {
+    #tvcw-root .tvcw-weak__stat { font-size: 25px; }
+    #tvcw-root .tvcw-funnel b { font-size: 20px; }
     #tvcw-root .tvcw-intro h1 { font-size: 31px; }
     #tvcw-root .tvcw-res__num { font-size: 50px; }
     #tvcw-root .tvcw-tile b { font-size: 22px; }
@@ -377,12 +403,24 @@
      LEAD_WEBHOOK_URL       GHL Inbound Webhook: every input and result is sent
                             as a field when they ask for the report, so the
                             workflow can send the report and the closer sees it.
-     LANDING_URL            the bridge button at the end. */
+     LANDING_URL            the bridge button at the end (200+ samples a month).
+     CREATOR_READY_URL      the bridge button for brands under 200 samples a
+                            month ("Run the Creator-Ready Check"). Points at the
+                            assessment until the check has its own page.
+     ACTIVATION_FLOOR       % who post below this = weakest number is activation.
+     RETURN_FLOOR           % who post again below this = weakest number is
+                            repeat posting. Above both = value per video.
+     SMALL_BRAND_SAMPLES    under this many samples a month gets the
+                            Creator-Ready Check bridge. */
   var DEFAULT_GMV_PER_VIDEO = 31;
   var COMMUNITY_TARGET      = 0.30;
   var VIDEOS_PER_MONTH      = 4;
   var LEAD_WEBHOOK_URL      = 'https://services.leadconnectorhq.com/hooks/U6iljIZCcQuUJGSNypWA/webhook-trigger/85c19506-823f-494d-bb13-7dabfba9c5ec';
   var LANDING_URL           = 'https://theviralcircle.io/creatorcommunity';
+  var CREATOR_READY_URL     = 'https://theviralcircle.io/booking-page';
+  var ACTIVATION_FLOOR      = 30;
+  var RETURN_FLOOR          = 30;
+  var SMALL_BRAND_SAMPLES   = 200;
   var LEAD_MAGNET           = 'Sample Waste Calculator';
   /* ======================================================== */
 
@@ -411,16 +449,50 @@
       var G = a.gmv_per_video != null && a.gmv_per_video !== '' ? +a.gmv_per_video : DEFAULT_GMV_PER_VIDEO;
       var T = a.target != null ? +a.target / 100 : COMMUNITY_TARGET, V = a.videos != null ? +a.videos : VIDEOS_PER_MONTH;
       var spend = S * C;
-      var neverCreators = S * (1 - p1);
+      var posters = S * p1;                       /* post at least once */
+      var neverCreators = S - posters;
       var wasted = spend * (1 - p1);
-      var repeatRate = p1 * p2;
-      var repeaters = S * repeatRate;
-      var targetPosters = S * T;
-      var extraPosters = Math.max(0, targetPosters - repeaters);
-      var extraVideos = extraPosters * V;
+      var repeaters = posters * p2;               /* post twice or more */
+      var oneTime = posters - repeaters;
+      var repeatRate = S ? repeaters / S : 0;     /* of everyone sampled */
+      var videosNow = oneTime + repeaters * V;    /* one-time posters make 1 video, repeat posters make V a month */
+      var targetVideos = S * T * V;
+      var extraVideos = Math.max(0, targetVideos - videosNow);
       var revenueLeft = extraVideos * G;
-      return { S: S, C: C, p1: p1, p2: p2, G: G, T: T, V: V, spend: spend, neverCreators: neverCreators, wasted: wasted, repeatRate: repeatRate,
-               repeaters: repeaters, targetPosters: targetPosters, extraPosters: extraPosters, extraVideos: extraVideos, revenueLeft: revenueLeft };
+      var cpv = videosNow > 0 ? spend / videosNow : null;
+      var block = p1 * 100 < ACTIVATION_FLOOR ? 'A' : p2 * 100 < RETURN_FLOOR ? 'B' : 'C';
+      return { S: S, C: C, p1: p1, p2: p2, G: G, T: T, V: V, spend: spend, posters: posters, neverCreators: neverCreators, wasted: wasted,
+               repeaters: repeaters, oneTime: oneTime, repeatRate: repeatRate, videosNow: videosNow, targetVideos: targetVideos,
+               extraVideos: extraVideos, revenueLeft: revenueLeft, cpv: cpv, block: block };
+    }
+
+    /* the weakest number and its 3 fixes, word for word from the report */
+    var BLOCK_NAME = { A: 'Activation', B: 'Repeat posting', C: 'Value per video' };
+    function weak(c) {
+      var pc = function (x) { return Math.round(x * 100) + '%'; };
+      if (c.block === 'A') return {
+        stat: '<i>' + pc(c.p1) + '</i> of sampled creators post',
+        lines: ['<b>' + fmt(c.neverCreators) + ' creators a month</b> receive your product and never film it. That costs you <b>' + money(c.wasted) + ' a month</b>.',
+                'This is an activation problem. It\'s decided in the first 48 hours after the sample lands, when most brands say nothing.'],
+        fixes: [['The 48-hour message', 'Message every creator within 48 hours of delivery. End on a question, so they reply.'],
+                ['The one-page brief', 'The 3 angles that sell your product, with example hooks, so they don\'t have to guess.'],
+                ['The day 3 follow-up', 'No reply after 3 days? Send the brief anyway and name the easiest angle to film.']] };
+      if (c.block === 'B') return {
+        stat: '<i>' + pc(c.p2) + '</i> of your posters come back',
+        lines: ['<b>' + fmt(c.oneTime) + ' creators a month</b> post once and vanish.',
+                'A creator\'s first video earns about $7. Their tenth is worth about $55 (Deren Baker, Flywheel). Most of your creators never get past the first.',
+                'This is a feedback and incentive problem. Nobody told them the first video was noticed, and the second one pays the same as the first.'],
+        fixes: [['First-video feedback', 'Within 3 days of their first post, tell them one thing that worked and one thing to try next.'],
+                ['A reason to post again', 'Set a reward for the 2nd, 3rd and 5th video, and tell them before they film.'],
+                ['Somewhere to belong', 'Put your first 10 posters in one group and share a win every week.']] };
+      return {
+        stat: '<i>' + money(c.G) + '</i> GMV per video',
+        lines: ['Your creators post, and they come back. But each video earns <b>' + money(c.G) + '</b>, and each posted video costs you about <b>' + (c.cpv != null ? money(c.cpv) : '$0') + '</b> in samples.',
+                'This is a brief, product or listing problem. Creators are filming, but not the angles that sell.'],
+        fixes: [['Rebuild the brief from your best videos', 'Open your five best-selling videos and write down how each one starts. Those are your angles.'],
+                ['Give feedback on the first 3 seconds', 'That\'s where most videos win or lose the sale.'],
+                ['Share the top video every week', 'Show every creator what\'s selling and why.']],
+        note: 'If your videos get views but no sales, check your listing and price before you change the brief.' };
     }
 
     /* ---------------- screens ---------------- */
@@ -546,26 +618,45 @@
       (function step(now) { var f = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - f, 3); node.textContent = (prefix || '') + fmt(to * e); if (f < 1) requestAnimationFrame(step); })(t0);
     }
 
+    function fixHtml(f, n) { return '<div class="tvcw-fix"><span class="tvcw-fix__n">' + n + '</span><div><b>' + esc(f[0]) + '</b><span>' + esc(f[1]) + '</span></div></div>'; }
+    function dynHtml(c, wastedText) {
+      var w = weak(c), t = Math.round(c.T * 100);
+      var upside = c.extraVideos > 0
+        ? 'You get about <b>' + fmt(c.videosNow) + ' videos a month</b> now. If ' + t + '% of the creators you sample posted every week, you\'d get about <b>' + fmt(c.targetVideos) + '</b>. That\'s <b>' + fmt(c.extraVideos) + ' more videos</b>, about <b>' + money(c.revenueLeft) + ' a month</b> left on the table at ' + money(c.G) + ' a video.'
+        : 'You already get about <b>' + fmt(c.videosNow) + ' videos a month</b>, at or above what ' + t + '% of your creators posting every week would give you. Your number to protect is the spend on creators who never post.';
+      return '<div class="tvcw-res__big"><div class="tvcw-res__num" id="tvcwWaste">' + wastedText + '</div><div class="tvcw-res__per">a month</div>' +
+          '<p class="tvcw-res__what">spent on creators who never post a single video.</p>' +
+          '<span class="tvcw-res__year">That\'s ' + money(c.wasted * 12) + ' a year.</span></div>' +
+        '<div class="tvcw-funnel">' +
+          '<div><b>' + fmt(c.S) + '</b><span>sampled</span></div>' +
+          '<div><b>' + fmt(c.posters) + '</b><span>posted</span><em>' + Math.round(c.p1 * 100) + '%</em></div>' +
+          '<div><b>' + fmt(c.repeaters) + '</b><span>posted twice or more</span><em>' + (Math.round(c.repeatRate * 1000) / 10) + '%</em></div>' +
+        '</div>' +
+        '<div class="tvcw-tiles">' +
+          '<div class="tvcw-tile"><b>' + money(c.spend) + '</b><span>monthly sample spend</span></div>' +
+          '<div class="tvcw-tile"><b>' + (c.cpv != null ? '≈ ' + money(c.cpv) : '-') + '</b><span>cost per posted video</span></div>' +
+          '<div class="tvcw-tile"><b>' + fmt(c.neverCreators) + '</b><span>creators a month who never post</span></div>' +
+          '<div class="tvcw-tile is-hot"><b>' + (c.revenueLeft > 0 ? '≈ ' + money(c.revenueLeft) : '$0') + '</b><span>a month left on the table</span></div>' +
+        '</div>' +
+        '<p class="tvcw-upside">' + upside + '<small>' + t + '% posting weekly is what a creator community typically targets, not a promise.</small></p>' +
+        '<div class="tvcw-weak"><span class="tvcw-weak__eye">YOUR WEAKEST NUMBER · ' + BLOCK_NAME[c.block].toUpperCase() + '</span>' +
+          '<div class="tvcw-weak__stat">' + w.stat + '</div>' +
+          w.lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') +
+          '<p class="tvcw-fixes__h">THE 3 FIXES THAT MOVE IT FIRST</p>' + fixHtml(w.fixes[0], 1) +
+          '<div class="tvcw-locked">' + fixHtml(w.fixes[1], 2) + fixHtml(w.fixes[2], 3) +
+            '<div class="tvcw-locked__cta"><button type="button" class="tvcw-unlock" data-unlock>Get the full report <span aria-hidden="true">→</span></button><small>Fixes 2 and 3 are in your report</small></div></div>' +
+        '</div>';
+    }
     function resultHtml(c) {
-      var upside = c.extraPosters > 0
-        ? 'If <b>' + Math.round(c.T * 100) + '%</b> of the creators you sample posted every week, you\'d have about <b>' + fmt(c.extraPosters) + ' more regular posters</b> and <b>' + fmt(c.extraVideos) + ' more videos a month</b>. At ' + money(c.G) + ' a video, that\'s about <b>' + money(c.revenueLeft) + ' a month</b> left on the table.'
-        : 'Your repeat-post rate is already at or above the ' + Math.round(c.T * 100) + '% a community typically targets. Your number to protect is the spend on creators who never post.';
       return '<div class="tvcw-res">' +
         '<span class="tvcw-res__eye">YOUR SAMPLE WASTE</span>' +
-        '<div class="tvcw-res__big"><div class="tvcw-res__num" id="tvcwWaste">$0</div><div class="tvcw-res__per">a month</div>' +
-          '<p class="tvcw-res__what">spent on samples for creators who never post a single video.</p>' +
-          '<span class="tvcw-res__year" id="tvcwYear">That\'s ' + money(c.wasted * 12) + ' a year.</span></div>' +
-        '<div class="tvcw-tiles">' +
-          '<div class="tvcw-tile"><b id="tvcwT1">' + money(c.spend) + '</b><span>monthly sample spend</span></div>' +
-          '<div class="tvcw-tile"><b id="tvcwT2">' + fmt(c.neverCreators) + '</b><span>creators a month who never post</span></div>' +
-          '<div class="tvcw-tile"><b id="tvcwT3">' + (Math.round(c.repeatRate * 1000) / 10) + '%</b><span>repeat-post rate (sampled creators with 2+ videos)</span></div>' +
-          '<div class="tvcw-tile is-hot"><b id="tvcwT4">' + (c.revenueLeft > 0 ? '≈ ' + money(c.revenueLeft) : '$0') + '</b><span>a month left on the table</span></div>' +
-        '</div>' +
-        '<p class="tvcw-upside" id="tvcwUpside">' + upside + '<small>' + Math.round(c.T * 100) + '% is what a creator community typically targets, not a promise.</small></p>' +
+        '<div class="tvcw-res" id="tvcwDyn">' + dynHtml(c, '$0') + '</div>' +
         '<details class="tvcw-how"><summary>How we worked this out, and change any number</summary><div class="tvcw-how__body">' +
           '<p class="tvcw-how__f"><b>Spent on creators who never post</b> = <code>samples × cost per sample × (1 − % who post)</code></p>' +
-          '<p class="tvcw-how__f"><b>Repeat-post rate</b> = <code>% who post × % who post again</code></p>' +
-          '<p class="tvcw-how__f"><b>Left on the table</b> = <code>(samples × target % − creators posting twice+) × videos a month × GMV per video</code></p>' +
+          '<p class="tvcw-how__f"><b>Posted twice or more</b> = <code>samples × % who post × % who post again</code></p>' +
+          '<p class="tvcw-how__f"><b>Videos you get now</b> = <code>one-time posters × 1 + repeat posters × videos a month</code></p>' +
+          '<p class="tvcw-how__f"><b>Cost per posted video</b> = <code>monthly sample spend ÷ videos you get now</code></p>' +
+          '<p class="tvcw-how__f"><b>Left on the table</b> = <code>(samples × target % × videos a month − videos you get now) × GMV per video</code></p>' +
           '<div class="tvcw-assume">' +
             field('samples', 'Samples a month', c.S) + field('cost', 'Cost per sample ($)', c.C) +
             field('post_once', '% who post at least once', Math.round(c.p1 * 100)) + field('post_again', '% who post again', Math.round(c.p2 * 100)) +
@@ -578,9 +669,9 @@
 
     function result() {
       var c = calc(A);
-      var el = mount(resultHtml(c), 1);
+      var el = mount(resultHtml(c), 1), dyn = el.querySelector('#tvcwDyn');
       countUp(el.querySelector('#tvcwWaste'), c.wasted, 1400, '$');
-      dash('CalculatorResult', { wasted: Math.round(c.wasted) });
+      dash('CalculatorResult', { wasted: Math.round(c.wasted), weakest: BLOCK_NAME[c.block] });
       /* edits recalculate in place */
       Array.prototype.forEach.call(el.querySelectorAll('[data-k]'), function (inp) {
         inp.addEventListener('input', function () {
@@ -588,17 +679,11 @@
           if (k === 'post_once' || k === 'post_again' || k === 'target') v = Math.min(100, v);
           A[k] = v; if (k === 'gmv_per_video') delete A.gmv_per_video_default;
           var n = calc(A);
-          el.querySelector('#tvcwWaste').textContent = money(n.wasted);
-          el.querySelector('#tvcwYear').textContent = 'That\'s ' + money(n.wasted * 12) + ' a year.';
-          el.querySelector('#tvcwT1').textContent = money(n.spend);
-          el.querySelector('#tvcwT2').textContent = fmt(n.neverCreators);
-          el.querySelector('#tvcwT3').textContent = (Math.round(n.repeatRate * 1000) / 10) + '%';
-          el.querySelector('#tvcwT4').textContent = n.revenueLeft > 0 ? '≈ ' + money(n.revenueLeft) : '$0';
-          var up = resultHtml(n).match(/<p class="tvcw-upside" id="tvcwUpside">([\s\S]*?)<\/p>/);
-          if (up) el.querySelector('#tvcwUpside').innerHTML = up[1];
+          dyn.classList.add('is-static'); dyn.innerHTML = dynHtml(n, money(n.wasted));
         });
       });
       el.querySelector('#tvcwReport').addEventListener('click', gate);
+      dyn.addEventListener('click', function (e) { if (e.target.closest('[data-unlock]')) { dash('CalculatorUnlock', {}); gate(); } });
     }
 
     /* ---------------- the email gate ---------------- */
@@ -618,8 +703,8 @@
 
     function gate() {
       backBtn.classList.remove('is-off'); backBtn.onclick = function () { backBtn.onclick = null; result(); };
-      var el = mount('<p class="tvcw-step-label">YOUR FULL REPORT</p><h1 class="tvcw-q" id="tvcwG">Where should we send your report?</h1>' +
-        '<p class="tvcw-help">One page: your numbers, your weakest number named plainly, and the 3 fixes that move it first.</p>' +
+      var el = mount('<p class="tvcw-step-label">YOUR SAMPLE WASTE REPORT</p><h1 class="tvcw-q" id="tvcwG">Where should we send your report?</h1>' +
+        '<p class="tvcw-help">One page: your numbers, your weakest number (' + esc(BLOCK_NAME[calc(A).block].toLowerCase()) + ') named plainly, all 3 fixes that move it first, and how we worked it out.</p>' +
         '<form class="tvcw-body tvcw-gate" id="tvcwGate" novalidate>' +
           '<div class="tvcw-field" id="tvcwF1"><label for="tvcwName">First name</label><input class="tvcw-input" id="tvcwName" type="text" autocomplete="given-name" placeholder="First name" /></div>' +
           '<div class="tvcw-field" id="tvcwF2"><label for="tvcwEmail">Email</label><input class="tvcw-input" id="tvcwEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@yourbrand.com" /></div>' +
@@ -647,7 +732,7 @@
         var btn = el.querySelector('#tvcwSend'); btn.classList.add('is-busy'); btn.innerHTML = '<span class="tvcw-cta__spin" aria-hidden="true"></span> Sending';
         hasMx(email.split('@')[1]).then(function (mx) {
           if (mx === false) { sending = false; btn.classList.remove('is-busy'); btn.innerHTML = 'Send my report <span aria-hidden="true">→</span>'; return err('tvcwF2', "That email doesn't look right. Use the one you check every day."); }
-          var c = calc(A), id = 'tvc-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+          var c = calc(A), wk = weak(c), plain = function (h) { return String(h).replace(/<[^>]+>/g, ''); }, id = 'tvc-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
           /* every input and result as its own field, for the report and the closer */
           var data = {
             form_name: LEAD_MAGNET, lead_magnet: LEAD_MAGNET, tags: 'lead-magnet-calculator',
@@ -656,8 +741,22 @@
             calc_gmv_per_video: c.G, calc_gmv_is_default: A.gmv_per_video_default ? 'Yes' : 'No', calc_videos_per_month: c.V, calc_target_pct: Math.round(c.T * 100),
             calc_monthly_spend: Math.round(c.spend), calc_wasted_monthly: Math.round(c.wasted), calc_wasted_yearly: Math.round(c.wasted * 12),
             calc_never_post_creators: Math.round(c.neverCreators), calc_repeat_rate_pct: Math.round(c.repeatRate * 1000) / 10,
-            calc_extra_posters: Math.round(c.extraPosters), calc_extra_videos: Math.round(c.extraVideos), calc_revenue_left_monthly: Math.round(c.revenueLeft),
-            calc_weakest: c.p1 < 0.5 ? 'posting rate' : 'repeat-post rate',
+            calc_extra_videos: Math.round(c.extraVideos), calc_revenue_left_monthly: Math.round(c.revenueLeft),
+            calc_posted: Math.round(c.posters), calc_posted_twice: Math.round(c.repeaters), calc_one_time_posters: Math.round(c.oneTime),
+            calc_videos_now: Math.round(c.videosNow), calc_target_videos: Math.round(c.targetVideos),
+            calc_cost_per_posted_video: c.cpv != null ? Math.round(c.cpv) : '',
+            calc_weakest_block: c.block, calc_weakest: BLOCK_NAME[c.block],
+            calc_bridge: c.S < SMALL_BRAND_SAMPLES ? 'creator-ready-check' : 'see-how-we-do-it',
+            /* ready-to-print text for the email template */
+            calc_wasted_monthly_txt: money(c.wasted), calc_wasted_yearly_txt: money(c.wasted * 12), calc_monthly_spend_txt: money(c.spend),
+            calc_revenue_left_txt: money(c.revenueLeft), calc_cost_per_posted_video_txt: c.cpv != null ? money(c.cpv) : '$0',
+            calc_gmv_per_video_txt: money(c.G), calc_cost_per_sample_txt: money(c.C),
+            calc_weak_stat: plain(wk.stat), calc_weak_detail: plain(wk.lines[0]), calc_weak_why: wk.lines.slice(1).map(plain).join(' '), calc_weak_note: wk.note || '',
+            calc_fix1_title: wk.fixes[0][0], calc_fix1_text: wk.fixes[0][1], calc_fix2_title: wk.fixes[1][0], calc_fix2_text: wk.fixes[1][1],
+            calc_fix3_title: wk.fixes[2][0], calc_fix3_text: wk.fixes[2][1],
+            calc_bridge_text: c.S < SMALL_BRAND_SAMPLES ? 'You\'re sending fewer than ' + SMALL_BRAND_SAMPLES + ' samples a month. Run the check to see what to fix first.' : 'Fixing this for every creator, every month, is a full-time job. That\'s what we do.',
+            calc_bridge_cta: c.S < SMALL_BRAND_SAMPLES ? 'Run the Creator-Ready Check' : 'See How We Do It',
+            calc_bridge_url: c.S < SMALL_BRAND_SAMPLES ? CREATOR_READY_URL : LANDING_URL,
             page_url: location.href.split('#')[0], fbp: cookie('_fbp'), fbc: cookie('_fbc') || (ctx.fbclid ? 'fb.1.' + Date.now() + '.' + ctx.fbclid : ''),
             optin_event_id: id, submitted_at: new Date().toISOString()
           };
@@ -666,7 +765,7 @@
           (function fire() { if (typeof window.fbq === 'function') { try { window.fbq('track', 'CompleteRegistration', { content_name: LEAD_MAGNET }, { eventID: id }); } catch (x) {} return; } if (++tries < 20) setTimeout(fire, 250); })();
           dash('CalculatorOptin', {});
           try { sessionStorage.setItem('tvc_lead_name', name); sessionStorage.setItem('tvc_lead_email', email); } catch (x) {}
-          var finish = function () { done(name.split(' ')[0]); };
+          var finish = function () { done(name.split(' ')[0], c); };
           if (!LEAD_WEBHOOK_URL) return finish();
           fetch(LEAD_WEBHOOK_URL, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
             .then(finish, function () { fetch(LEAD_WEBHOOK_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() }).then(finish, finish); });
@@ -674,12 +773,15 @@
       });
     }
 
-    function done(first) {
+    function done(first, c) {
+      var small = c.S < SMALL_BRAND_SAMPLES;
       backBtn.classList.add('is-off'); backBtn.onclick = null; setProgress(TOTAL);
       mount('<div class="tvcw-done" role="status"><span class="tvcw-done__ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 4.5"/></svg></span>' +
         '<h1 id="tvcwD">Your report is on its way, ' + esc(first) + '.</h1>' +
         '<p>Check your inbox in a few minutes. If it isn\'t there, look in promotions or spam.</p>' +
-        '<div class="tvcw-bridge"><p>Doing this for every creator, every week, is a full-time job. That\'s what we do.</p><a class="tvcw-bridge__btn" href="' + LANDING_URL + '" target="_top">See how it works <span aria-hidden="true">→</span></a></div></div>', 1, 'tvcwD');
+        '<div class="tvcw-bridge">' + (small
+          ? '<p>You\'re sending fewer than ' + SMALL_BRAND_SAMPLES + ' samples a month. Run the check to see what to fix first.</p><a class="tvcw-bridge__btn" href="' + CREATOR_READY_URL + '" target="_top">Run the Creator-Ready Check <span aria-hidden="true">→</span></a>'
+          : '<p>Fixing this for every creator, every month, is a full-time job. That\'s what we do.</p><a class="tvcw-bridge__btn" href="' + LANDING_URL + '" target="_top">See How We Do It <span aria-hidden="true">→</span></a>') + '</div></div>', 1, 'tvcwD');
     }
 
     /* ---------------- top bar + history ---------------- */
