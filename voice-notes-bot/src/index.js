@@ -3,6 +3,7 @@ import { copyLastNotes, postTestMessage } from './copyNotes.js';
 import { generateDependencyReport } from '@discordjs/voice';
 import { checkConfig, config } from './config.js';
 import { MeetingSession } from './recorder.js';
+import { EodReminder } from './eodReminder.js';
 
 const missing = checkConfig();
 if (missing.length) {
@@ -13,9 +14,17 @@ if (missing.length) {
 
 console.log(generateDependencyReport());
 
+// Reading attendance and EOD posts needs the message intents; Message Content
+// must also be switched on in the Developer Portal (Bot tab).
+const eodOn = config.eod.mode !== 'off';
 const client = new Client({
-  intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildVoiceStates],
+  intents: [
+    GatewayIntentBits.Guilds,
+    GatewayIntentBits.GuildVoiceStates,
+    ...(eodOn ? [GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent] : []),
+  ],
 });
+const eod = new EodReminder(client, (m) => console.log(`[${new Date().toISOString()}] ${m}`));
 
 const sessions = new Map(); // guildId -> MeetingSession
 const emptyTimers = new Map(); // guildId -> timeout
@@ -120,6 +129,7 @@ client.once(Events.ClientReady, async (c) => {
     }
     const notes = guild.channels.cache.get(config.notesChannelId);
     if (notes) log(guild.id, `notes channel: #${notes.name}`);
+    eod.describe(guild);
     if (config.copyNotesFrom && notes) {
       await copyLastNotes(c, config.copyNotesFrom, config.notesChannelId, (m) => log(guild.id, m)).catch((err) =>
         log(guild.id, `copy failed: ${err.message}`),
@@ -160,6 +170,10 @@ client.on(Events.VoiceStateUpdate, async (oldState, newState) => {
   if (session && oldState.channelId === session.channel.id && newState.channelId !== session.channel.id) {
     scheduleEndIfEmpty(guildId);
   }
+});
+
+client.on(Events.MessageCreate, (message) => {
+  eod.onMessage(message).catch((err) => console.error('EOD reminder error:', err));
 });
 
 client.on(Events.Error, (err) => console.error('discord client error:', err));

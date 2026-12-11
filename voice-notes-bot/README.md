@@ -36,6 +36,27 @@ The bot records one voice channel per server at a time. If it starts the server 
 | `MIN_MEETING_SECONDS` | no | Default 30. Shorter calls get no minutes. |
 | `ANNOUNCE_TEXT` | no | The recording notice posted when the bot joins. |
 
+## End-of-day report reminder
+
+When a teammate posts their time-out in `#etz-attendance-channel` (for example `time out 3am`) and hasn't posted an EOD report in their own channel since their time-in, the bot waits `EOD_GRACE_MINUTES` (default 2) and, if the report still isn't there, tags them in their own channel:
+
+> Hey @Kashaf, you've timed out but your end-of-day report isn't in yet. Please post today's EOD report here in your channel. Thanks!
+
+- A report is any message from that person, since their time-in, whose text contains `EOD` or `end of day`.
+- Who gets reminded and where is in `src/eodTeam.js` (Hamza, Kashaf, Zara, Coshaar, Arslan). Moazzam, James and Hayfa don't submit EODs; Aqsa isn't on the team.
+- At most one reminder per person per shift.
+
+| Variable | Default | What it is |
+|---|---|---|
+| `EOD_REMINDERS` | off | `on` posts reminders. `dry-run` only writes to the Railway logs what it would post. |
+| `EOD_GRACE_MINUTES` | 2 | Wait after a time-out before checking. |
+| `EOD_REMINDER_TEXT` | above | The reminder. `{user}` tags the person, `{name}` is their name. |
+| `ATTENDANCE_CHANNEL_ID`, `EOD_CHANNELS`, `EOD_EXEMPT_USER_IDS` | from `src/eodTeam.js` | Override the team setup. `EOD_CHANNELS` is `userId:channelId,userId:channelId`. |
+| `EOD_REPORT_CHANNEL_IDS` | none | Extra channels where a report also counts. |
+| `EOD_TIME_OUT_PATTERN`, `EOD_TIME_IN_PATTERN`, `EOD_REPORT_PATTERN` | built in | Regular expressions, if the wording people use changes. |
+
+The reminder needs the **Message Content** intent, which is already on for this bot.
+
 ## Discord setup
 
 - Developer Portal: nothing extra. The bot only uses the `Guilds` and `GuildVoiceStates` intents, which need no switch.

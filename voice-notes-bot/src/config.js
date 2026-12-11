@@ -1,3 +1,4 @@
+import { EOD_TEAM } from './eodTeam.js';
 // All settings come from environment variables (set them in Railway > Variables).
 // Names are matched loosely (a stray ":" or space in a pasted name still works)
 // and values are trimmed, including surrounding quotes.
@@ -14,6 +15,25 @@ function list(name) {
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean);
+}
+
+function pattern(name, fallback) {
+  try {
+    return env[name] ? new RegExp(env[name], 'i') : fallback;
+  } catch {
+    console.error(`${name} is not a valid pattern; using the default`);
+    return fallback;
+  }
+}
+
+// "userId:channelId, userId:channelId" -> { userId: channelId }
+function pairs(name) {
+  const out = {};
+  for (const item of list(name)) {
+    const [user, channel] = item.split(':').map((s) => s.trim());
+    if (user && channel) out[user] = channel;
+  }
+  return out;
 }
 
 function num(name, fallback) {
@@ -68,6 +88,30 @@ export const config = {
     '🔴 This call is being recorded and transcribed for meeting notes. The minutes will be posted when the call ends.',
 
   recordingsDir: env.RECORDINGS_DIR || '/tmp/voice-notes',
+
+  // End-of-day report reminders (see README). Off unless EOD_REMINDERS is set.
+  eod: {
+    // off = do nothing; dry-run = only log what it would post; on = post.
+    mode: /^(on|dry-run)$/i.test(env.EOD_REMINDERS || '') ? env.EOD_REMINDERS.toLowerCase() : 'off',
+    attendanceChannelId: env.ATTENDANCE_CHANNEL_ID || EOD_TEAM.attendanceChannelId,
+    channels: env.EOD_CHANNELS ? pairs('EOD_CHANNELS') : EOD_TEAM.channels,
+    exemptUserIds: env.EOD_EXEMPT_USER_IDS ? list('EOD_EXEMPT_USER_IDS') : EOD_TEAM.exemptUserIds,
+    extraReportChannelIds: list('EOD_REPORT_CHANNEL_IDS'),
+    // Wait this long after a time-out before checking, in case the report comes right after it.
+    graceMinutes: env.EOD_GRACE_MINUTES !== undefined && Number.isFinite(Number(env.EOD_GRACE_MINUTES)) ? Math.max(0, Number(env.EOD_GRACE_MINUTES)) : 2,
+    maxShiftHours: num('EOD_MAX_SHIFT_HOURS', 16),
+    minReportChars: Number(env.EOD_MIN_REPORT_CHARS) || 0,
+    countVoiceNotes: /^(1|true|yes|on)$/i.test(env.EOD_COUNT_VOICE_NOTES || ''),
+    timeOutPattern: pattern(
+      'EOD_TIME_OUT_PATTERN',
+      /\b(time\s*-?\s*out|timing\s*out|timed\s*out|clock(ed|ing)?\s*out|log(ged|ging)?\s*(out|off)|signing\s*off)\b/i,
+    ),
+    timeInPattern: pattern('EOD_TIME_IN_PATTERN', /\b(time\s*-?\s*in|clock(ed|ing)?\s*in|log(ged|ging)?\s*in)\b/i),
+    reportPattern: pattern('EOD_REPORT_PATTERN', /\b(eod|e\.o\.d|end\s*of\s*(the\s*)?day|daily\s*report)\b/i),
+    reminderText:
+      env.EOD_REMINDER_TEXT ||
+      "Hey {user}, you've timed out but your end-of-day report isn't in yet. Please post today's EOD report here in your channel. Thanks!",
+  },
 };
 
 export function checkConfig() {
