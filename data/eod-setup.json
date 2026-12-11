@@ -1,0 +1,257 @@
+{
+  "generated_at_utc": "2026-12-11T02:15Z",
+  "source": "Discord history already fetched by this session (to 2026-12-11 ~01:10Z); bot permissions and app flags read live. Nothing posted or changed in Discord.",
+  "guild_id": "1149443892937244722",
+  "attendance_channel": {
+    "name": "etz-attendance-channel",
+    "id": "1255191617552388107",
+    "format_notes": "Free text, case varies: 'time in 4 pm' / 'Time in 4:26' / 'time in 4.36'; 'break' / 'Break'; 'back' / 'Back'; 'Time out 2:42' / 'time out 3am' / 'Time out at 2:51 am'. Times written are PKT (UTC+5). Coshaar and Arslan post time-in and breaks but never time-out. Hayfa and Aqsa don't use the channel.",
+    "recent_messages": [
+      {
+        "author_username": "muhammadarslanmirza.",
+        "author_display": "muhammadarslanmirza.",
+        "user_id": "1012722423185014834",
+        "timestamp_utc": "2026-12-10T11:09:38Z",
+        "text": "Time in 4:00 pm"
+      },
+      {
+        "author_username": "zaraijaz",
+        "author_display": "Zara",
+        "user_id": "1153631132563288104",
+        "timestamp_utc": "2026-12-10T11:09:57Z",
+        "text": "time in 4 pm"
+      },
+      {
+        "author_username": "kashaf888",
+        "author_display": "kashaf",
+        "user_id": "1441516326513414205",
+        "timestamp_utc": "2026-12-10T11:26:54Z",
+        "text": "Time in 4:26"
+      },
+      {
+        "author_username": "hamzaali03455",
+        "author_display": "Hamza Ali",
+        "user_id": "1519657575740866633",
+        "timestamp_utc": "2026-12-10T11:36:51Z",
+        "text": "time in 4.36"
+      },
+      {
+        "author_username": "coshaartariq",
+        "author_display": "Coshaar Tariq",
+        "user_id": "1197442048496767016",
+        "timestamp_utc": "2026-12-10T12:00:03Z",
+        "text": "Time in 5:00 pm"
+      },
+      {
+        "author_username": "kashaf888",
+        "author_display": "kashaf",
+        "user_id": "1441516326513414205",
+        "timestamp_utc": "2026-12-10T13:35:38Z",
+        "text": "break"
+      },
+      {
+        "author_username": "kashaf888",
+        "author_display": "kashaf",
+        "user_id": "1441516326513414205",
+        "timestamp_utc": "2026-12-10T15:20:44Z",
+        "text": "Back"
+      },
+      {
+        "author_username": "coshaartariq",
+        "author_display": "Coshaar Tariq",
+        "user_id": "1197442048496767016",
+        "timestamp_utc": "2026-12-10T16:08:05Z",
+        "text": "Break"
+      },
+      {
+        "author_username": "coshaartariq",
+        "author_display": "Coshaar Tariq",
+        "user_id": "1197442048496767016",
+        "timestamp_utc": "2026-12-10T17:09:28Z",
+        "text": "Back"
+      },
+      {
+        "author_username": "zaraijaz",
+        "author_display": "Zara",
+        "user_id": "1153631132563288104",
+        "timestamp_utc": "2026-12-10T17:55:15Z",
+        "text": "break"
+      },
+      {
+        "author_username": "hamzaali03455",
+        "author_display": "Hamza Ali",
+        "user_id": "1519657575740866633",
+        "timestamp_utc": "2026-12-10T21:51:40Z",
+        "text": "Time out at 2:51 am"
+      },
+      {
+        "author_username": "kashaf888",
+        "author_display": "kashaf",
+        "user_id": "1441516326513414205",
+        "timestamp_utc": "2026-12-10T22:20:00Z",
+        "text": "time out 3am"
+      },
+      {
+        "author_username": "zaraijaz",
+        "author_display": "Zara",
+        "user_id": "1153631132563288104",
+        "timestamp_utc": "2026-12-11T00:16:38Z",
+        "text": "time out 5:16 am"
+      }
+    ]
+  },
+  "personal_channels": [
+    {
+      "channel": "hayfa-x-etz",
+      "channel_id": "1412879206727160010",
+      "member": {
+        "username": "hayfaahmad.",
+        "display_name": "hayfa.",
+        "user_id": "1408860548858380450"
+      },
+      "uses_attendance": false,
+      "eod_channel": null,
+      "note": "No EOD reports found; doesn't post attendance."
+    },
+    {
+      "channel": "coshaar-etz",
+      "channel_id": "1314202658696859689",
+      "member": {
+        "username": "coshaartariq",
+        "display_name": "Coshaar Tariq",
+        "user_id": "1197442048496767016"
+      },
+      "uses_attendance": true,
+      "eod_channel": null,
+      "note": "No EOD reports found; never posts time-out."
+    },
+    {
+      "channel": "hamza-x-etz",
+      "channel_id": "1519652166216712333",
+      "member": {
+        "username": "hamzaali03455",
+        "display_name": "Hamza Ali",
+        "user_id": "1519657575740866633"
+      },
+      "uses_attendance": true,
+      "eod_channel": "hamza-x-etz",
+      "note": "No EOD found for shift Dec 10 (time-out 21:51Z)."
+    },
+    {
+      "channel": "arslan-x-etz",
+      "channel_id": "1190620436250234930",
+      "member": {
+        "username": "muhammadarslanmirza.",
+        "display_name": null,
+        "user_id": "1012722423185014834"
+      },
+      "uses_attendance": true,
+      "eod_channel": null,
+      "note": "No global display name set. No EOD reports found; never posts time-out."
+    },
+    {
+      "channel": "kashaf-x-etz",
+      "channel_id": "1441518271965827184",
+      "member": {
+        "username": "kashaf888",
+        "display_name": "kashaf",
+        "user_id": "1441516326513414205"
+      },
+      "uses_attendance": true,
+      "eod_channel": "kashaf-x-etz",
+      "note": null
+    },
+    {
+      "channel": "zara-x-etz",
+      "channel_id": "1422302375019806730",
+      "member": {
+        "username": "zaraijaz",
+        "display_name": "Zara",
+        "user_id": "1153631132563288104"
+      },
+      "uses_attendance": true,
+      "eod_channel": "zara-x-etz",
+      "note": null
+    }
+  ],
+  "shared_channels": [
+    {
+      "channel": "shop-mgmt",
+      "channel_id": "1470405363772821670",
+      "note": "Shared ops channel (Hamza, Moazzam, Arslan, Coshaar), not one person's."
+    }
+  ],
+  "eod_reports": {
+    "detection_hint": "Each starts with a line containing 'EOD' (case-insensitive, may be wrapped in ** or #): 'EOD Report:', 'EOD', '**EOD**', 'EOD - 3 Dec', '# EOD Update – December 10, 2026'. Usually posted a few minutes to an hour before time-out, in the person's own channel. Zara's Dec 10 EOD came 11 seconds before her time-out.",
+    "examples": {
+      "zara": [
+        {
+          "timestamp_utc": "2026-12-07T21:15:10Z",
+          "first_lines": "EOD Report:\n- adjusted and played outreach, livestream, discord bots\n- texted creators on WA"
+        },
+        {
+          "timestamp_utc": "2026-12-08T22:38:56Z",
+          "first_lines": "EOD Report:\n- made and sent livestream creators messages on WA\n- searched livestream creators "
+        },
+        {
+          "timestamp_utc": "2026-12-09T22:29:18Z",
+          "first_lines": "EOD Report:\n- made and sent livestream creators messages on WA\n- asked bot questions"
+        },
+        {
+          "timestamp_utc": "2026-12-11T00:16:27Z",
+          "first_lines": "EOD Report:\n- sent livestream creators messages on WA\n- sent product invites to both live creators"
+        }
+      ],
+      "kashaf": [
+        {
+          "timestamp_utc": "2026-12-04T22:08:27Z",
+          "first_lines": "EOD\nmessaged live streamers for ps, nail fungus and BV\nchecked emails"
+        },
+        {
+          "timestamp_utc": "2026-12-07T22:00:55Z",
+          "first_lines": "EOD\nmessaged live streamers for ps, nail fungus and BV\nchecked emails"
+        },
+        {
+          "timestamp_utc": "2026-12-08T22:04:59Z",
+          "first_lines": "EOD\nmessaged live streamers for ps, nail fungus and BV\nchecked emails"
+        },
+        {
+          "timestamp_utc": "2026-12-10T22:19:47Z",
+          "first_lines": "**EOD**\n\n1. messaged livestreamers for psoriasis, nail fungus and BV"
+        }
+      ],
+      "hamza": [
+        {
+          "timestamp_utc": "2026-12-03T22:03:06Z",
+          "first_lines": "EOD - 3 Dec\n\nCustomer Support : Tiktok Shop Pharmlitalia"
+        },
+        {
+          "timestamp_utc": "2026-12-04T22:46:05Z",
+          "first_lines": "Written for: your team or manager, as a daily update.\n\n**EOD – Dec 5, 2026**"
+        },
+        {
+          "timestamp_utc": "2026-12-07T21:55:48Z",
+          "first_lines": "EOD Update – December 7, 2026\n\n1. KREO – Payment Integration & Admin Panel"
+        },
+        {
+          "timestamp_utc": "2026-12-09T22:50:41Z",
+          "first_lines": "# EOD Update – December 10, 2026\n\n## E-commerce Operations"
+        }
+      ]
+    }
+  },
+  "bot": {
+    "user_id": "1563326253874942032",
+    "username": "The Viral Circle",
+    "application_flags": 557056,
+    "message_content_intent": "On: GATEWAY_MESSAGE_CONTENT_LIMITED (1<<19) is set, so it works for a bot in fewer than 100 servers. The running gateway client receives full message text.",
+    "server_members_intent": "On: GATEWAY_GUILD_MEMBERS_LIMITED (1<<15).",
+    "role": {
+      "id": "1563329107230589012",
+      "name": "The Viral Circle",
+      "administrator": true
+    },
+    "can_send_in_personal_channels": true,
+    "note": "The bot role has Administrator, so it can view and send in every channel listed, including the attendance channel."
+  }
+}
