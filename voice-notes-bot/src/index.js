@@ -16,7 +16,7 @@ console.log(generateDependencyReport());
 
 // Reading attendance and EOD posts needs the message intents; Message Content
 // must also be switched on in the Developer Portal (Bot tab).
-const eodOn = config.eod.mode !== 'off';
+const eodOn = config.eod.mode !== 'off' || config.eod.cutoffMode !== 'off';
 const client = new Client({
   intents: [
     GatewayIntentBits.Guilds,
@@ -130,6 +130,7 @@ client.once(Events.ClientReady, async (c) => {
     const notes = guild.channels.cache.get(config.notesChannelId);
     if (notes) log(guild.id, `notes channel: #${notes.name}`);
     eod.describe(guild);
+    eod.scheduleCutoff(guild);
     if (config.copyNotesFrom && notes) {
       await copyLastNotes(c, config.copyNotesFrom, config.notesChannelId, (m) => log(guild.id, m)).catch((err) =>
         log(guild.id, `copy failed: ${err.message}`),

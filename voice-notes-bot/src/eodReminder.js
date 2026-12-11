@@ -96,21 +96,90 @@ export class EodReminder {
     return timeIn ? timeIn.createdTimestamp : fallback;
   }
 
-  async check(timeOut) {
-    const userId = timeOut.author.id;
-    const name = timeOut.member?.displayName ?? timeOut.author.username;
-    const guild = timeOut.guild;
-    const since = await this.shiftStart(timeOut);
-
-    // Look for a report in their own channel, plus any shared EOD channels.
+  // Their EOD report since `since`, in their own channel or a shared EOD channel.
+  async findReport(guild, userId, since) {
     const channelIds = [config.eod.channels[userId], ...config.eod.extraReportChannelIds];
     for (const id of new Set(channelIds)) {
       const ch = guild.channels.cache.get(id) ?? (await guild.channels.fetch(id).catch(() => null));
       if (!ch?.isTextBased?.()) continue;
       const msgs = await messagesSince(ch, since);
       const report = msgs.find((m) => m.author.id === userId && isEodReport(m));
-      if (report) return this.log(`EOD: ${name} posted a report in #${ch.name}; no reminder`);
+      if (report) return report;
     }
+    return null;
+  }
+
+  async post(guild, userId, template, mode, label) {
+    const channelId = config.eod.channels[userId];
+    const target = guild.channels.cache.get(channelId);
+    const member = await guild.members.fetch(userId).catch(() => null);
+    const name = member?.displayName ?? userId;
+    const text = template
+      .replaceAll('{user}', `<@${userId}>`)
+      .replaceAll('{name}', name)
+      .replaceAll('{attendance}', `<#${config.eod.attendanceChannelId}>`);
+    if (mode !== 'on') return this.log(`${label} (dry run): would post in #${target?.name ?? channelId}: ${text}`);
+    if (!target) return this.log(`${label}: channel for ${name} not visible to the bot; no reminder`);
+    await target.send({ content: text, allowedMentions: { users: [userId] } });
+    this.log(`${label}: reminded ${name} in #${target.name}`);
+  }
+
+  // ---- The daily cutoff check (default 5 AM PKT) ----
+  // Anyone who timed in this shift but never posted a time-out gets one message:
+  // a combined one if their EOD report is missing too, a time-out one if not.
+
+  cutoffEnabled() {
+    return config.eod.cutoffMode !== 'off' && !!config.eod.attendanceChannelId;
+  }
+
+  msUntilCutoff(now = Date.now()) {
+    const [h, m] = config.eod.cutoffTime.split(':').map(Number);
+    const utcMinutes = (((h * 60 + (m || 0) - config.eod.utcOffsetMinutes) % 1440) + 1440) % 1440;
+    const next = new Date(now);
+    next.setUTCHours(Math.floor(utcMinutes / 60), utcMinutes % 60, 0, 0);
+    if (next.getTime() <= now) next.setUTCDate(next.getUTCDate() + 1);
+    return next.getTime() - now;
+  }
+
+  scheduleCutoff(guild) {
+    if (!this.cutoffEnabled()) return this.log('EOD cutoff check: off');
+    clearTimeout(this.cutoffTimer);
+    const wait = this.msUntilCutoff();
+    this.log(`EOD cutoff check: ${config.eod.cutoffMode}; next run at ${config.eod.cutoffTime} local, in ${Math.round(wait / 60000)} min`);
+    this.cutoffTimer = setTimeout(async () => {
+      await this.runCutoff(guild).catch((err) => this.log(`EOD cutoff check failed: ${err.message}`));
+      this.scheduleCutoff(guild);
+    }, wait);
+  }
+
+  async runCutoff(guild, now = Date.now()) {
+    const att = guild.channels.cache.get(config.eod.attendanceChannelId);
+    if (!att) return this.log('EOD cutoff: attendance channel not visible to the bot');
+    const since = now - config.eod.maxShiftHours * HOUR;
+    const recent = await messagesSince(att, since); // newest first
+    for (const userId of Object.keys(config.eod.channels)) {
+      if (config.eod.exemptUserIds.includes(userId)) continue;
+      const mine = recent.filter((m) => m.author.id === userId);
+      const timeIn = mine.find((m) => matches(config.eod.timeInPattern, m.content));
+      if (!timeIn) continue; // didn't work this shift
+      const timedOut = mine.some(
+        (m) => m.createdTimestamp > timeIn.createdTimestamp && matches(config.eod.timeOutPattern, m.content),
+      );
+      if (timedOut) continue; // the time-out reminder already covers them
+      const report = await this.findReport(guild, userId, timeIn.createdTimestamp);
+      const template = report ? config.eod.cutoffTimeOutText : config.eod.cutoffBothText;
+      await this.post(guild, userId, template, config.eod.cutoffMode, report ? 'Cutoff (no time-out)' : 'Cutoff (no time-out, no EOD)');
+    }
+  }
+
+  async check(timeOut) {
+    const userId = timeOut.author.id;
+    const name = timeOut.member?.displayName ?? timeOut.author.username;
+    const guild = timeOut.guild;
+    const since = await this.shiftStart(timeOut);
+
+    const report = await this.findReport(guild, userId, since);
+    if (report) return this.log(`EOD: ${name} posted a report in #${report.channel.name}; no reminder`);
 
     // One reminder per shift, even if they post their time-out twice.
     if (Date.now() - (this.remindedAt.get(userId) ?? 0) < 8 * HOUR) {

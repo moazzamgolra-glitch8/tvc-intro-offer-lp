@@ -55,6 +55,22 @@ When a teammate posts their time-out in `#etz-attendance-channel` (for example `
 | `EOD_REPORT_CHANNEL_IDS` | none | Extra channels where a report also counts. |
 | `EOD_TIME_OUT_PATTERN`, `EOD_TIME_IN_PATTERN`, `EOD_REPORT_PATTERN` | built in | Regular expressions, if the wording people use changes. |
 
+### 5 AM check for missing time-outs
+
+Every day at `EOD_CUTOFF_TIME` (default `05:00` Pakistan time) the bot looks at everyone in `src/eodTeam.js` who posted a time-in that shift but no time-out:
+
+- No EOD report either: "Hey @Coshaar, you didn't post your time-out today, and your end-of-day report isn't in either. Please post your time-out in #etz-attendance-channel and today's EOD report here in your channel. Thanks!"
+- EOD report posted: "Hey @Coshaar, you didn't post your time-out today. Please post it in #etz-attendance-channel. Thanks!"
+
+People who did post a time-out are left to the reminder above. Anyone with no time-in that day (a day off) is skipped.
+
+| Variable | Default | What it is |
+|---|---|---|
+| `EOD_CUTOFF_REMINDERS` | off | `on` posts the 5 AM messages. `dry-run` only logs them. |
+| `EOD_CUTOFF_TIME` | 05:00 | When the check runs, in the team's time zone. |
+| `EOD_UTC_OFFSET_MINUTES` | 300 | The team's time zone (Pakistan, UTC+5). |
+| `EOD_CUTOFF_BOTH_TEXT`, `EOD_CUTOFF_TIMEOUT_TEXT` | above | The two messages. `{user}` tags the person, `{attendance}` links the attendance channel. |
+
 The reminder needs the **Message Content** intent, which is already on for this bot.
 
 ## Discord setup

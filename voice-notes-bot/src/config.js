@@ -108,6 +108,17 @@ export const config = {
     ),
     timeInPattern: pattern('EOD_TIME_IN_PATTERN', /\b(time\s*-?\s*in|clock(ed|ing)?\s*in|log(ged|ging)?\s*in)\b/i),
     reportPattern: pattern('EOD_REPORT_PATTERN', /\b(eod|e\.o\.d|end\s*of\s*(the\s*)?day|daily\s*report)\b/i),
+    // Daily cutoff check for people who never posted a time-out (on | dry-run | off).
+    cutoffMode: /^(on|dry-run)$/i.test(env.EOD_CUTOFF_REMINDERS || '') ? env.EOD_CUTOFF_REMINDERS.toLowerCase() : 'off',
+    cutoffTime: /^\d{1,2}(:\d{2})?$/.test(env.EOD_CUTOFF_TIME || '') ? env.EOD_CUTOFF_TIME : '05:00',
+    // The team's time zone as minutes from UTC. Pakistan is UTC+5 all year.
+    utcOffsetMinutes: Number.isFinite(Number(env.EOD_UTC_OFFSET_MINUTES)) && env.EOD_UTC_OFFSET_MINUTES ? Number(env.EOD_UTC_OFFSET_MINUTES) : 300,
+    cutoffBothText:
+      env.EOD_CUTOFF_BOTH_TEXT ||
+      "Hey {user}, you didn't post your time-out today, and your end-of-day report isn't in either. Please post your time-out in {attendance} and today's EOD report here in your channel. Thanks!",
+    cutoffTimeOutText:
+      env.EOD_CUTOFF_TIMEOUT_TEXT ||
+      "Hey {user}, you didn't post your time-out today. Please post it in {attendance}. Thanks!",
     reminderText:
       env.EOD_REMINDER_TEXT ||
       "Hey {user}, you've timed out but your end-of-day report isn't in yet. Please post today's EOD report here in your channel. Thanks!",
