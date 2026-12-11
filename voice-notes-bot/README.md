@@ -28,6 +28,7 @@ The bot records one voice channel per server at a time. If it starts the server 
 | `RECORD_AUDIO` | no | Default on: posts a voice-quality recording (Ogg Opus, about 7 MB an hour) with the minutes. Set `false` to turn it off. |
 | `UPLOAD_LIMIT_MB` | no | The server's Discord upload limit, default `10`. Recordings are split into parts that fit under it. |
 | `COPY_NOTES_FROM` | no | One-off test: an older notes channel id. On startup the bot copies its posts from that channel's last call into the notes channel, once. Remove it afterwards. |
+| `TEST_POST` | no | One-off test: set to `1` and the bot posts a short test message in the notes channel on startup, once. Remove it afterwards. |
 | `VOICE_CHANNEL_IDS` | no | Comma-separated voice channel ids to record. Empty means all. |
 | `IGNORE_VOICE_CHANNEL_IDS` | no | Comma-separated voice channel ids never to record. |
 | `MAX_TURN_SECONDS` | no | Default 90. One speaker's back-to-back clips are joined up to this length before transcription, to keep requests low on free tiers. |

@@ -26,6 +26,8 @@ export const config = {
   notesChannelId: env.NOTES_CHANNEL_ID,
   // Optional one-off test: copy the last call's notes from this older channel.
   copyNotesFrom: env.COPY_NOTES_FROM || '',
+  // Optional one-off test: post a short message in the notes channel on startup.
+  testPost: !!env.TEST_POST,
 
   // Speech to text: any OpenAI-compatible /audio/transcriptions endpoint.
   // OpenAI by default. For Groq set WHISPER_BASE_URL=https://api.groq.com/openai/v1
