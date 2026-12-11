@@ -1,0 +1,964 @@
+{
+  "generated_at": "2026-12-11 06:15 PKT",
+  "source": "Live read of the eComTikZon Virtual Office Discord (all text channels, Nov 26 to Dec 11), voice notes transcribed with Whisper, linked Google Docs and Claude Docs. Not based on earlier reports.",
+  "timezone": "PKT (UTC+5). Attendance uses message posting times; shift date = the day the shift started.",
+  "people": [
+    {
+      "name": "Moazzam Golra",
+      "role": "Founder / CEO (TVC, ETZ)"
+    },
+    {
+      "name": "Hayfa",
+      "role": "Co-founder / COO (proposed): delivery, community, creator strategy, content"
+    },
+    {
+      "name": "James Owens",
+      "role": "Co-founder / Head of Growth (proposed): content, sales calls; not active in the Discord channels read"
+    },
+    {
+      "name": "Hamza Ali",
+      "role": "Developer (KREO/Circl) and ops sheets, customer support"
+    },
+    {
+      "name": "Coshaar Tariq",
+      "role": "TVC funnel, ads and automation; Shopify brand ops"
+    },
+    {
+      "name": "Kashaf",
+      "role": "Creator outreach (PS, nail fungus, BV; LIVE sellers)"
+    },
+    {
+      "name": "Zara",
+      "role": "Livestream creator recruiting, samples, bots"
+    },
+    {
+      "name": "Muhammad Arslan",
+      "role": "Amazon and Shopify order processing, 3PL"
+    },
+    {
+      "name": "Aqsa",
+      "role": "New team member, onboarding under Kashaf"
+    }
+  ],
+  "open_tasks": [
+    {
+      "title": "Final verdict and feedback on the 15 ad creative angles",
+      "owner": "Hayfa",
+      "waits_on": "Hayfa",
+      "status": "in progress: Moazzam chased it at 05:58 PKT Dec 11; Hayfa started giving feedback at 06:07 (wants a specific situation, not the '9am' hook)",
+      "date_asked": "2026-12-11 00:56 PKT",
+      "source_channel": "hayfa-x-etz",
+      "source_message_time": "2026-12-11 05:58 PKT",
+      "due": null,
+      "detail": "Moazzam sent the 15-angle map on Dec 10 02:22 PKT and needs Hayfa's verdict before drafting scripts."
+    },
+    {
+      "title": "Answer the ad brief's open questions before scripts are written",
+      "owner": "Moazzam",
+      "waits_on": "Moazzam / James",
+      "status": "open",
+      "date_asked": "2026-12-11 00:00 PKT",
+      "source_channel": "hayfa-x-etz",
+      "source_message_time": "2026-12-11 00:00 PKT",
+      "due": null,
+      "detail": "From the 'TVC Intro Offer: Ad Strategy + Script Brief' doc: are James's stories in angles #1 and #9 true; real community/dashboard footage for #2 and #14; any client cleared for ads; can 2-3 creators be filmed. Wajdan still owes the unaware-stage lead magnet answer."
+    },
+    {
+      "title": "LinkedIn scripts for James",
+      "owner": "Hayfa",
+      "waits_on": "Hayfa",
+      "status": "in progress: Hayfa said she would do them right away",
+      "date_asked": "2026-12-11 00:55 PKT",
+      "source_channel": "hayfa-x-etz",
+      "source_message_time": "2026-12-11 00:55 PKT",
+      "due": null,
+      "detail": "Requested by Moazzam."
+    },
+    {
+      "title": "Moazzam's own LinkedIn/Instagram content for launch plan Stage 1 (Dec 10-22)",
+      "owner": "Moazzam",
+      "waits_on": "Moazzam",
+      "status": "not started as of Dec 11 01:03 PKT; he declined Hayfa's offer to write it",
+      "date_asked": "2026-12-10 05:22 PKT",
+      "source_channel": "hayfa-x-etz",
+      "source_message_time": "2026-12-11 01:03 PKT",
+      "due": "Stage 1 window ends 2026-12-22 (from the plan doc)",
+      "detail": "Per Hayfa's 'linkedin plan' doc, Stage 1 problem seeding runs Thu 10 Dec to Tue 22 Dec 2026 with all three founders posting."
+    },
+    {
+      "title": "Confirm whether Coshaar's suggestions were added to the content plan",
+      "owner": "Moazzam",
+      "waits_on": "Moazzam",
+      "status": "open: no reply visible",
+      "date_asked": "2026-12-11 05:53 PKT",
+      "source_channel": "hayfa-x-etz",
+      "source_message_time": "2026-12-11 05:53 PKT",
+      "due": null,
+      "detail": "Hayfa asked whether 'his suggestions' (Coshaar's pain-point points) were incorporated."
+    },
+    {
+      "title": "Train the Circl bot to finalize standard rules and tone",
+      "owner": "Hayfa",
+      "waits_on": "Hayfa",
+      "status": "in progress",
+      "date_asked": "2026-12-11 02:13 PKT",
+      "source_channel": "hayfa-x-etz",
+      "source_message_time": "2026-12-11 02:13 PKT",
+      "due": null,
+      "detail": "Moazzam asked Hayfa to keep texting the bot in the testing channels to finalise the rules and tone."
+    },
+    {
+      "title": "Bots join Discord event/coaching calls, record, take notes and send to mods",
+      "owner": "Moazzam",
+      "waits_on": "Moazzam",
+      "status": "idea, started: a bot test post appeared in #meeting-notes at 05:40 PKT Dec 11",
+      "date_asked": "2026-12-11 04:20 PKT",
+      "source_channel": "hayfa-x-etz",
+      "source_message_time": "2026-12-11 04:20 PKT",
+      "due": null,
+      "detail": "Moazzam's idea."
+    },
+    {
+      "title": "Internal team bot in every channel for task assignment and EOD reports",
+      "owner": "Moazzam",
+      "waits_on": "Moazzam",
+      "status": "idea",
+      "date_asked": "2026-12-09 07:46 PKT",
+      "source_channel": "hayfa-x-etz",
+      "source_message_time": "2026-12-09 07:46 PKT",
+      "due": null,
+      "detail": "From Moazzam's voice note to Hayfa."
+    },
+    {
+      "title": "Deliver the 3 bot files (model, rules, personality) to Hamza",
+      "owner": "Moazzam",
+      "waits_on": "Moazzam",
+      "status": "open: promised 'by tonight' Dec 9, no delivery visible",
+      "date_asked": "2026-12-09 21:40 PKT",
+      "source_channel": "hamza-x-etz",
+      "source_message_time": "2026-12-09 21:40 PKT",
+      "due": null,
+      "detail": "From Moazzam's voice note."
+    },
+    {
+      "title": "Rebuild KREO bot as a 'Circl' application on the developer account",
+      "owner": "Hamza",
+      "waits_on": "Moazzam",
+      "status": "blocked: Hamza asked for the credentials at 02:48 PKT Dec 11",
+      "date_asked": "2026-12-10 20:13 PKT",
+      "source_channel": "hamza-x-etz",
+      "source_message_time": "2026-12-11 02:48 PKT",
+      "due": null,
+      "detail": "From Moazzam's voice note; target server has about 1,300 creators."
+    },
+    {
+      "title": "Deploy KREO custom automations",
+      "owner": "Hamza",
+      "waits_on": "Hamza",
+      "status": "features done; deployment pending the per-user connected-bot swap",
+      "date_asked": "2026-12-10 16:50 PKT",
+      "source_channel": "hamza-x-etz",
+      "source_message_time": "2026-12-10 17:59 PKT",
+      "due": null,
+      "detail": "Hamza's status update."
+    },
+    {
+      "title": "Sample Waste Calculator page",
+      "owner": "Hamza",
+      "waits_on": "Moazzam / Hayfa",
+      "status": "waiting on inputs",
+      "date_asked": "2026-12-04 05:00 PKT",
+      "source_channel": "hayfa-x-etz",
+      "source_message_time": "2026-12-04 03:30 PKT",
+      "due": null,
+      "detail": "Build Briefs doc: Moazzam and the creator lead supply the formula sheet, copy, report template and default values; Hamza builds the page."
+    },
+    {
+      "title": "Repeat Poster Playbook and Community Starter Kit content",
+      "owner": "Hayfa",
+      "waits_on": "Moazzam (review)",
+      "status": "drafts sent; opt-in pages built; awaiting review",
+      "date_asked": "2026-12-04 03:30 PKT",
+      "source_channel": "hayfa-x-etz",
+      "source_message_time": "2026-12-08 02:02 PKT",
+      "due": null,
+      "detail": "Drafts posted Dec 8 02:02 PKT."
+    },
+    {
+      "title": "'You're early' playbook Moves 01 and 02",
+      "owner": "Hayfa",
+      "waits_on": "Moazzam",
+      "status": "blocked on Moazzam's TikTok Shop launch detail",
+      "date_asked": "2026-12-03 09:40 PKT",
+      "source_channel": "hayfa-x-etz",
+      "source_message_time": "2026-12-03 09:40 PKT",
+      "due": null,
+      "detail": "Build Briefs doc: shop setup, listings, commission and sample settings must come from Moazzam."
+    },
+    {
+      "title": "Meta pixel + CAPI + UTMs live before any ad spend; move hosting to Vercel + Railway",
+      "owner": "Hamza",
+      "waits_on": "Hamza",
+      "status": "open",
+      "date_asked": "2026-12-11 00:00 PKT",
+      "source_channel": "hayfa-x-etz",
+      "source_message_time": "2026-12-11 00:00 PKT",
+      "due": null,
+      "detail": "From the Ad Strategy brief."
+    },
+    {
+      "title": "Founder equity agreement (50/25/25 proposal)",
+      "owner": "Moazzam",
+      "waits_on": "Moazzam / James",
+      "status": "open: Hayfa agreed; 3-way call and signed agreement pending",
+      "date_asked": "2026-12-09 06:56 PKT",
+      "source_channel": "hayfa-x-etz",
+      "source_message_time": "2026-12-09 06:56 PKT",
+      "due": null,
+      "detail": "Founder Equity Proposal doc."
+    },
+    {
+      "title": "Find a US Primary Representative for the US TikTok Shop Partner application",
+      "owner": "Moazzam",
+      "waits_on": "Moazzam",
+      "status": "open",
+      "date_asked": "2026-12-07 20:19 PKT",
+      "source_channel": "hayfa-x-etz",
+      "source_message_time": "2026-12-07 20:19 PKT",
+      "due": null,
+      "detail": "US Primary Representative requirements doc."
+    },
+    {
+      "title": "Post the live-stream host job in the E-commerce Job Hub Facebook group",
+      "owner": "Moazzam",
+      "waits_on": "Moazzam",
+      "status": "open: replied 'will do'",
+      "date_asked": "2026-12-11 00:37 PKT",
+      "source_channel": "coshaar-etz",
+      "source_message_time": "2026-12-11 00:37 PKT",
+      "due": null,
+      "detail": "Group rules say employers must use the group's own job form."
+    },
+    {
+      "title": "Approve revised live-stream host hiring ad (Bahria Enclave only, static creative)",
+      "owner": "Coshaar",
+      "waits_on": "Moazzam",
+      "status": "open",
+      "date_asked": "2026-12-09 18:00 PKT",
+      "source_channel": "coshaar-etz",
+      "source_message_time": "2026-12-09 18:00 PKT",
+      "due": null,
+      "detail": "First ad stopped after $7.91 with no responses."
+    },
+    {
+      "title": "Link US WhatsApp to Meta / GHL",
+      "owner": "Coshaar",
+      "waits_on": "Moazzam",
+      "status": "blocked: number is on a SIM Moazzam doesn't have; verification code never arrives",
+      "date_asked": "2026-12-09 22:28 PKT",
+      "source_channel": "coshaar-etz",
+      "source_message_time": "2026-12-09 22:28 PKT",
+      "due": null,
+      "detail": "Also needs approval of the GHL WhatsApp subscription ($29.99/month, asked Dec 9 02:18 PKT)."
+    },
+    {
+      "title": "Send Coshaar screenshots of Wajdan's WhatsApp automation messages and timing",
+      "owner": "Moazzam",
+      "waits_on": "Moazzam",
+      "status": "open: no reply visible",
+      "date_asked": "2026-12-09 02:11 PKT",
+      "source_channel": "coshaar-etz",
+      "source_message_time": "2026-12-09 02:11 PKT",
+      "due": null,
+      "detail": "From Coshaar's voice note; email automations also change with the new qualification form."
+    },
+    {
+      "title": "Curl and Psoriasis landing pages",
+      "owner": "Coshaar",
+      "waits_on": "Moazzam",
+      "status": "waiting on the bundling strategy and OK to reuse Amazon images",
+      "date_asked": "2026-12-08 23:00 PKT",
+      "source_channel": "coshaar-etz",
+      "source_message_time": "2026-12-08 23:00 PKT",
+      "due": null,
+      "detail": "Inventory: Curl mask 242, Curl shampoo+conditioner set 78."
+    },
+    {
+      "title": "Review Coshaar's creator-ghosting / sample-waste pain points for the angles",
+      "owner": "Moazzam",
+      "waits_on": "Moazzam",
+      "status": "open: 'I'll look into it'",
+      "date_asked": "2026-12-10 02:37 PKT",
+      "source_channel": "tvc-offer-team",
+      "source_message_time": "2026-12-10 02:37 PKT",
+      "due": null,
+      "detail": "Partly covered by the Dec 10 ad brief."
+    },
+    {
+      "title": "Buy shipping labels for the processed Amazon orders",
+      "owner": "Arslan",
+      "waits_on": "Moazzam",
+      "status": "blocked: bank/payment issue when buying labels; Moazzam asked which bank",
+      "date_asked": "2026-12-11 04:14 PKT",
+      "source_channel": "arslan-x-etz",
+      "source_message_time": "2026-12-11 04:14 PKT",
+      "due": null,
+      "detail": "From Arslan's voice note: sheet data is complete."
+    },
+    {
+      "title": "Approve replacement-order plan for the 43 wrong shipments (softgels instead of gummies)",
+      "owner": "Arslan",
+      "waits_on": "Moazzam",
+      "status": "open: no reply visible",
+      "date_asked": "2026-12-07 23:42 PKT",
+      "source_channel": "arslan-x-etz",
+      "source_message_time": "2026-12-07 23:42 PKT",
+      "due": null,
+      "detail": "From Arslan's voice note: contact each customer, create replacement orders, no refund."
+    },
+    {
+      "title": "Relist the genital-care product on Amazon",
+      "owner": "Arslan",
+      "waits_on": "Moazzam",
+      "status": "open: only the out-of-stock part was answered",
+      "date_asked": "2026-12-04 21:19 PKT",
+      "source_channel": "arslan-x-etz",
+      "source_message_time": "2026-12-04 21:19 PKT",
+      "due": null,
+      "detail": "From Arslan's voice note."
+    },
+    {
+      "title": "Hand over Amazon order processing to Yousaf bhai's team",
+      "owner": "Arslan",
+      "waits_on": "Moazzam",
+      "status": "waiting to hear when the team takes over",
+      "date_asked": "2026-12-04 02:05 PKT",
+      "source_channel": "arslan-x-etz",
+      "source_message_time": "2026-12-04 02:05 PKT",
+      "due": null,
+      "detail": "From Arslan's voice note."
+    },
+    {
+      "title": "Exclude app-fulfilled orders from the Welledgeness TikTok sheets (Terramed and Pharmlitalia)",
+      "owner": "Hamza",
+      "waits_on": "Hamza",
+      "status": "open",
+      "date_asked": "2026-12-11 01:51 PKT",
+      "source_channel": "hamza-x-etz",
+      "source_message_time": "2026-12-11 01:51 PKT",
+      "due": null,
+      "detail": "From Moazzam's voice note."
+    },
+    {
+      "title": "Decide Hamza's priority: sheets reconciliation vs software",
+      "owner": "Moazzam",
+      "waits_on": "Moazzam",
+      "status": "open: no reply visible",
+      "date_asked": "2026-12-10 01:09 PKT",
+      "source_channel": "hamza-x-etz",
+      "source_message_time": "2026-12-10 01:09 PKT",
+      "due": null,
+      "detail": "From Hamza's voice note."
+    },
+    {
+      "title": "Cross-check removal orders and finalise the Temu November P&L",
+      "owner": "Hamza",
+      "waits_on": "Hamza",
+      "status": "open: two P&L versions with different totals exist",
+      "date_asked": "2026-12-10 00:58 PKT",
+      "source_channel": "hamza-x-etz",
+      "source_message_time": "2026-12-10 00:58 PKT",
+      "due": null,
+      "detail": "Temu Nov 2026 WELLEDGENESS P&L sheets."
+    },
+    {
+      "title": "Resolve 7 chargebacks on the Pharmlitalia Shopify store",
+      "owner": "Hamza",
+      "waits_on": "Hamza",
+      "status": "no resolution posted",
+      "date_asked": "2026-12-03 17:36 PKT",
+      "source_channel": "order-fulillment",
+      "source_message_time": "2026-12-03 17:36 PKT",
+      "due": null,
+      "detail": ""
+    },
+    {
+      "title": "Restart Welledgeness in the creator outreach tool (paused by mistake)",
+      "owner": "Moazzam",
+      "waits_on": "Moazzam",
+      "status": "waiting out a 7-day lock",
+      "date_asked": "2026-12-08 19:58 PKT",
+      "source_channel": "kashaf-x-etz",
+      "source_message_time": "2026-12-08 19:58 PKT",
+      "due": null,
+      "detail": "Moazzam said it shows 7 days until it can restart."
+    },
+    {
+      "title": "Should the BV 10-pack be sent to creators?",
+      "owner": "Kashaf",
+      "waits_on": "Moazzam",
+      "status": "open: no answer; BV listing shows out of stock with samples paused",
+      "date_asked": "2026-12-04 21:54 PKT",
+      "source_channel": "kashaf-x-etz",
+      "source_message_time": "2026-12-04 21:54 PKT",
+      "due": null,
+      "detail": ""
+    },
+    {
+      "title": "GMV Max explanation for the mod bot",
+      "owner": "Kashaf",
+      "waits_on": "Hayfa",
+      "status": "in review",
+      "date_asked": "2026-12-11 02:45 PKT",
+      "source_channel": "kashaf-x-etz",
+      "source_message_time": "2026-12-11 02:45 PKT",
+      "due": null,
+      "detail": ""
+    },
+    {
+      "title": "Convert LIVE creator leads (@yohafavorita, @sandralopez7708, @yenisleydis.valde, @kxssedcherries)",
+      "owner": "Kashaf",
+      "waits_on": "Kashaf",
+      "status": "ongoing",
+      "date_asked": "2026-12-10 23:54 PKT",
+      "source_channel": "kashaf-x-etz",
+      "source_message_time": "2026-12-10 23:54 PKT",
+      "due": null,
+      "detail": ""
+    },
+    {
+      "title": "Onboard Aqsa",
+      "owner": "Kashaf",
+      "waits_on": "Kashaf",
+      "status": "ongoing",
+      "date_asked": "2026-12-09 22:25 PKT",
+      "source_channel": "aqsa-tvc",
+      "source_message_time": "2026-12-09 22:25 PKT",
+      "due": null,
+      "detail": ""
+    },
+    {
+      "title": "Logins and one-time codes (Shopify, Klaviyo, GHL) all route through Moazzam",
+      "owner": "Moazzam",
+      "waits_on": "Moazzam",
+      "status": "structural bottleneck",
+      "date_asked": "2026-12-04 17:03 PKT",
+      "source_channel": "arslan-x-etz",
+      "source_message_time": "2026-12-04 17:03 PKT",
+      "due": null,
+      "detail": "Recurring daily across Arslan, Coshaar and Hamza."
+    }
+  ],
+  "done_last_7_days": [
+    {
+      "item": "Aqsa added to #get-otps",
+      "by": "Moazzam",
+      "when": "confirmed 2026-12-11 from channel permissions",
+      "channel": "aqsa-tvc"
+    },
+    {
+      "item": "Research doc feedback given by voice",
+      "by": "Coshaar",
+      "when": "2026-12-08 02:20 PKT",
+      "channel": "coshaar-etz"
+    },
+    {
+      "item": "Instagram and Facebook comment-to-DM automations working",
+      "by": "Coshaar",
+      "when": "2026-12-09 01:56 PKT",
+      "channel": "coshaar-etz"
+    },
+    {
+      "item": "Amazon orders completed",
+      "by": "Arslan",
+      "when": "2026-12-04 22:25 PKT",
+      "channel": "shop-mgmt"
+    },
+    {
+      "item": "KREO custom automations implemented (6-step builder, personas, AI preview, review and deploy)",
+      "by": "Hamza",
+      "when": "2026-12-10 17:59 PKT",
+      "channel": "hamza-x-etz"
+    },
+    {
+      "item": "COGS and MCF sheets updated for all Temu and TikTok Shop stores",
+      "by": "Hamza",
+      "when": "2026-12-10 03:50 PKT",
+      "channel": "hamza-x-etz"
+    },
+    {
+      "item": "Repeat Poster Playbook and Community Starter Kit drafts",
+      "by": "Hayfa",
+      "when": "2026-12-08 02:02 PKT",
+      "channel": "hayfa-x-etz"
+    },
+    {
+      "item": "LinkedIn launch plan doc (6 stages)",
+      "by": "Hayfa",
+      "when": "2026-12-10 05:22 PKT",
+      "channel": "hayfa-x-etz"
+    },
+    {
+      "item": "Guarantee definition decided (30-35 of every 100 creators post by day 30)",
+      "by": "Moazzam",
+      "when": "recorded in Ad Strategy brief, 2026-12-10",
+      "channel": "hayfa-x-etz"
+    },
+    {
+      "item": "Assessment and booking page done",
+      "by": "Moazzam / Hamza",
+      "when": "per Ad Strategy brief, 2026-12-10",
+      "channel": "hayfa-x-etz"
+    },
+    {
+      "item": "Product invites sent to both live creators; bot-training video sent",
+      "by": "Zara",
+      "when": "2026-12-11 05:16 PKT",
+      "channel": "zara-x-etz"
+    },
+    {
+      "item": "Discord bot reconnected on the new token",
+      "by": "Claude",
+      "when": "2026-12-11 05:38 PKT",
+      "channel": "n/a"
+    }
+  ],
+  "moazzam_bottlenecks": [
+    "Answer the ad brief's open questions before scripts are written",
+    "Moazzam's own LinkedIn/Instagram content for launch plan Stage 1 (Dec 10-22)",
+    "Confirm whether Coshaar's suggestions were added to the content plan",
+    "Bots join Discord event/coaching calls, record, take notes and send to mods",
+    "Internal team bot in every channel for task assignment and EOD reports",
+    "Deliver the 3 bot files (model, rules, personality) to Hamza",
+    "Rebuild KREO bot as a 'Circl' application on the developer account",
+    "Sample Waste Calculator page",
+    "Repeat Poster Playbook and Community Starter Kit content",
+    "'You're early' playbook Moves 01 and 02",
+    "Founder equity agreement (50/25/25 proposal)",
+    "Find a US Primary Representative for the US TikTok Shop Partner application",
+    "Post the live-stream host job in the E-commerce Job Hub Facebook group",
+    "Approve revised live-stream host hiring ad (Bahria Enclave only, static creative)",
+    "Link US WhatsApp to Meta / GHL",
+    "Send Coshaar screenshots of Wajdan's WhatsApp automation messages and timing",
+    "Curl and Psoriasis landing pages",
+    "Review Coshaar's creator-ghosting / sample-waste pain points for the angles",
+    "Buy shipping labels for the processed Amazon orders",
+    "Approve replacement-order plan for the 43 wrong shipments (softgels instead of gummies)",
+    "Relist the genital-care product on Amazon",
+    "Hand over Amazon order processing to Yousaf bhai's team",
+    "Decide Hamza's priority: sheets reconciliation vs software",
+    "Restart Welledgeness in the creator outreach tool (paused by mistake)",
+    "Should the BV 10-pack be sent to creators?",
+    "Logins and one-time codes (Shopify, Klaviyo, GHL) all route through Moazzam"
+  ],
+  "meetings": [
+    {
+      "date": "2026-12-07 19:47 PKT",
+      "who": [
+        "Moazzam",
+        "Coshaar"
+      ],
+      "channel": "coshaar-etz",
+      "minutes": null,
+      "note": "Google Meet; no minutes posted"
+    },
+    {
+      "date": "2026-12-07 23:37 PKT",
+      "who": [
+        "Moazzam",
+        "Hamza"
+      ],
+      "channel": "hamza-x-etz",
+      "minutes": "Hamza's Dec 7 EOD: discussed KREO application functionality and future development",
+      "note": null
+    },
+    {
+      "date": "2026-12-10 00:36 PKT",
+      "who": [
+        "shop-mgmt team"
+      ],
+      "channel": "shop-mgmt",
+      "minutes": null,
+      "note": "VC called after a shared tool/login outage"
+    },
+    {
+      "date": "2026-12-10 06:10 PKT",
+      "who": [
+        "Moazzam",
+        "Hayfa"
+      ],
+      "channel": "hayfa-x-etz",
+      "minutes": null,
+      "note": "Walkthrough of the LinkedIn launch plan"
+    },
+    {
+      "date": "2026-12-10 23:37 PKT",
+      "who": [
+        "Moazzam",
+        "Hamza"
+      ],
+      "channel": "hamza-x-etz",
+      "minutes": null,
+      "note": "Google Meet; Hamza's internet was unstable"
+    },
+    {
+      "date": "2026-12-11 01:02 PKT",
+      "who": [
+        "Moazzam",
+        "Arslan"
+      ],
+      "channel": "arslan-x-etz",
+      "minutes": null,
+      "note": "Google Meet; 3PL address shared afterwards"
+    },
+    {
+      "date": "2026-12-11 04:45 PKT",
+      "who": [
+        "Moazzam",
+        "Hayfa"
+      ],
+      "channel": "hayfa-x-etz",
+      "minutes": null,
+      "note": "VC"
+    }
+  ],
+  "meeting_notes_channel": "Only one bot test post so far (2026-12-11 05:40 PKT); no minutes yet.",
+  "attendance": [
+    {
+      "person": "Arslan",
+      "shift_date": "2026-12-03",
+      "time_in": "16:36",
+      "time_out": null,
+      "break_total": "1h29",
+      "open_break_since": null,
+      "total_logged": null,
+      "net_working": null,
+      "notes": "no time-out posted"
+    },
+    {
+      "person": "Coshaar",
+      "shift_date": "2026-12-03",
+      "time_in": "16:00",
+      "time_out": null,
+      "break_total": "1h10",
+      "open_break_since": null,
+      "total_logged": null,
+      "net_working": null,
+      "notes": "no time-out posted"
+    },
+    {
+      "person": "Hamza",
+      "shift_date": "2026-12-03",
+      "time_in": "17:01",
+      "time_out": "03:03",
+      "break_total": "0h48",
+      "open_break_since": null,
+      "total_logged": "10h01",
+      "net_working": "9h13",
+      "notes": null
+    },
+    {
+      "person": "Kashaf",
+      "shift_date": "2026-12-03",
+      "time_in": "16:00",
+      "time_out": "02:22",
+      "break_total": "0h00",
+      "open_break_since": null,
+      "total_logged": "10h21",
+      "net_working": "10h21",
+      "notes": null
+    },
+    {
+      "person": "Zara",
+      "shift_date": "2026-12-03",
+      "time_in": "16:17",
+      "time_out": "04:17",
+      "break_total": "1h55",
+      "open_break_since": null,
+      "total_logged": "11h59",
+      "net_working": "10h04",
+      "notes": null
+    },
+    {
+      "person": "Arslan",
+      "shift_date": "2026-12-04",
+      "time_in": "16:23",
+      "time_out": null,
+      "break_total": "1h09",
+      "open_break_since": null,
+      "total_logged": null,
+      "net_working": null,
+      "notes": "no time-out posted"
+    },
+    {
+      "person": "Coshaar",
+      "shift_date": "2026-12-04",
+      "time_in": "16:00",
+      "time_out": null,
+      "break_total": "0h27",
+      "open_break_since": null,
+      "total_logged": null,
+      "net_working": null,
+      "notes": "no time-out posted"
+    },
+    {
+      "person": "Hamza",
+      "shift_date": "2026-12-04",
+      "time_in": "16:00",
+      "time_out": "03:46",
+      "break_total": "1h09",
+      "open_break_since": null,
+      "total_logged": "11h46",
+      "net_working": "10h37",
+      "notes": null
+    },
+    {
+      "person": "Kashaf",
+      "shift_date": "2026-12-04",
+      "time_in": "16:23",
+      "time_out": "03:08",
+      "break_total": "1h10",
+      "open_break_since": null,
+      "total_logged": "10h45",
+      "net_working": "9h34",
+      "notes": null
+    },
+    {
+      "person": "Zara",
+      "shift_date": "2026-12-04",
+      "time_in": "16:02",
+      "time_out": "03:57",
+      "break_total": "1h35",
+      "open_break_since": null,
+      "total_logged": "11h55",
+      "net_working": "10h20",
+      "notes": null
+    },
+    {
+      "person": "Arslan",
+      "shift_date": "2026-12-07",
+      "time_in": "16:32",
+      "time_out": null,
+      "break_total": "1h51",
+      "open_break_since": null,
+      "total_logged": null,
+      "net_working": null,
+      "notes": "no time-out posted"
+    },
+    {
+      "person": "Coshaar",
+      "shift_date": "2026-12-07",
+      "time_in": "16:00",
+      "time_out": null,
+      "break_total": "1h03",
+      "open_break_since": null,
+      "total_logged": null,
+      "net_working": null,
+      "notes": "no time-out posted"
+    },
+    {
+      "person": "Hamza",
+      "shift_date": "2026-12-07",
+      "time_in": "16:17",
+      "time_out": "02:57",
+      "break_total": "1h11",
+      "open_break_since": null,
+      "total_logged": "10h40",
+      "net_working": "9h28",
+      "notes": null
+    },
+    {
+      "person": "Kashaf",
+      "shift_date": "2026-12-07",
+      "time_in": "16:02",
+      "time_out": "03:01",
+      "break_total": "1h35",
+      "open_break_since": null,
+      "total_logged": "10h58",
+      "net_working": "9h23",
+      "notes": null
+    },
+    {
+      "person": "Zara",
+      "shift_date": "2026-12-07",
+      "time_in": "16:01",
+      "time_out": "02:15",
+      "break_total": "1h38",
+      "open_break_since": null,
+      "total_logged": "10h14",
+      "net_working": "8h35",
+      "notes": null
+    },
+    {
+      "person": "Arslan",
+      "shift_date": "2026-12-08",
+      "time_in": "16:01",
+      "time_out": null,
+      "break_total": "0h00",
+      "open_break_since": "00:21",
+      "total_logged": null,
+      "net_working": null,
+      "notes": "no time-out posted; break posted at 00:21 with no \"back\"; excluded from break total"
+    },
+    {
+      "person": "Coshaar",
+      "shift_date": "2026-12-08",
+      "time_in": "18:38",
+      "time_out": null,
+      "break_total": "0h00",
+      "open_break_since": null,
+      "total_logged": null,
+      "net_working": null,
+      "notes": "no time-out posted"
+    },
+    {
+      "person": "Hamza",
+      "shift_date": "2026-12-08",
+      "time_in": "16:02",
+      "time_out": "03:07",
+      "break_total": "1h05",
+      "open_break_since": null,
+      "total_logged": "11h04",
+      "net_working": "9h59",
+      "notes": null
+    },
+    {
+      "person": "Kashaf",
+      "shift_date": "2026-12-08",
+      "time_in": "16:09",
+      "time_out": "03:05",
+      "break_total": "1h07",
+      "open_break_since": null,
+      "total_logged": "10h55",
+      "net_working": "9h48",
+      "notes": null
+    },
+    {
+      "person": "Zara",
+      "shift_date": "2026-12-08",
+      "time_in": "16:01",
+      "time_out": "03:39",
+      "break_total": "1h37",
+      "open_break_since": null,
+      "total_logged": "11h37",
+      "net_working": "10h00",
+      "notes": null
+    },
+    {
+      "person": "Arslan",
+      "shift_date": "2026-12-09",
+      "time_in": "16:03",
+      "time_out": null,
+      "break_total": "0h00",
+      "open_break_since": null,
+      "total_logged": null,
+      "net_working": null,
+      "notes": "no time-out posted"
+    },
+    {
+      "person": "Coshaar",
+      "shift_date": "2026-12-09",
+      "time_in": "16:00",
+      "time_out": null,
+      "break_total": "0h37",
+      "open_break_since": null,
+      "total_logged": null,
+      "net_working": null,
+      "notes": "no time-out posted"
+    },
+    {
+      "person": "Hamza",
+      "shift_date": "2026-12-09",
+      "time_in": "16:31",
+      "time_out": "03:51",
+      "break_total": "1h08",
+      "open_break_since": null,
+      "total_logged": "11h20",
+      "net_working": "10h11",
+      "notes": null
+    },
+    {
+      "person": "Kashaf",
+      "shift_date": "2026-12-09",
+      "time_in": "16:02",
+      "time_out": "02:42",
+      "break_total": "0h00",
+      "open_break_since": null,
+      "total_logged": "10h40",
+      "net_working": "10h40",
+      "notes": null
+    },
+    {
+      "person": "Zara",
+      "shift_date": "2026-12-09",
+      "time_in": "16:02",
+      "time_out": "03:29",
+      "break_total": "2h06",
+      "open_break_since": null,
+      "total_logged": "11h26",
+      "net_working": "9h20",
+      "notes": null
+    },
+    {
+      "person": "Arslan",
+      "shift_date": "2026-12-10",
+      "time_in": "16:09",
+      "time_out": null,
+      "break_total": "0h00",
+      "open_break_since": null,
+      "total_logged": null,
+      "net_working": null,
+      "notes": "no time-out posted"
+    },
+    {
+      "person": "Coshaar",
+      "shift_date": "2026-12-10",
+      "time_in": "17:00",
+      "time_out": null,
+      "break_total": "1h01",
+      "open_break_since": null,
+      "total_logged": null,
+      "net_working": null,
+      "notes": "no time-out posted"
+    },
+    {
+      "person": "Hamza",
+      "shift_date": "2026-12-10",
+      "time_in": "16:36",
+      "time_out": "02:51",
+      "break_total": "0h00",
+      "open_break_since": null,
+      "total_logged": "10h14",
+      "net_working": "10h14",
+      "notes": null
+    },
+    {
+      "person": "Kashaf",
+      "shift_date": "2026-12-10",
+      "time_in": "16:26",
+      "time_out": "03:20",
+      "break_total": "1h45",
+      "open_break_since": null,
+      "total_logged": "10h53",
+      "net_working": "9h08",
+      "notes": null
+    },
+    {
+      "person": "Zara",
+      "shift_date": "2026-12-10",
+      "time_in": "16:09",
+      "time_out": "05:16",
+      "break_total": "0h00",
+      "open_break_since": "22:55",
+      "total_logged": "13h06",
+      "net_working": null,
+      "notes": "break posted at 22:55 with no \"back\"; excluded from break total; net hours not computed"
+    }
+  ],
+  "gaps": [
+    "Coshaar and Arslan don't post time-out, so their hours can't be computed",
+    "No attendance posts on Dec 5-6 (weekend)",
+    "Voice-note summaries come from Whisper on Urdu/English audio and give the gist only",
+    "Two image-only Notion PDFs from Zara have no readable text"
+  ]
+}
