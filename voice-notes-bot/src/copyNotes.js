@@ -41,3 +41,18 @@ export async function copyLastNotes(client, fromId, toId, log) {
   }
   log(`copy: posted ${batch.length} message(s) from #${from.name} to #${to.name}`);
 }
+
+// One-off test: posts a short message in the notes channel to show the bot can
+// post there. Skips it if the same message is among the channel's newest
+// posts, so a restart doesn't post it twice. Remove TEST_POST afterwards.
+const TEST_TEXT = '✅ Test message from the voice notes bot: it can post in this channel. Meeting minutes and call recordings will appear here.';
+
+export async function postTestMessage(client, toId, log) {
+  const to = await client.channels.fetch(toId);
+  const existing = await to.messages.fetch({ limit: 20 });
+  if ([...existing.values()].some((m) => m.author.id === client.user.id && m.content === TEST_TEXT)) {
+    return log(`test post: already in #${to.name}; remove TEST_POST`);
+  }
+  await to.send({ content: TEST_TEXT, allowedMentions: { parse: [] } });
+  log(`test post: posted in #${to.name}`);
+}
