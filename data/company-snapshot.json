@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-11 06:15 PKT",
-  "source": "Live read of the eComTikZon Virtual Office Discord (all text channels, Nov 26 to Dec 11), voice notes transcribed with Whisper, linked Google Docs and Claude Docs. Not based on earlier reports.",
+  "generated_at": "2026-12-12 00:35 PKT",
+  "source": "Fresh live read of the eComTikZon Virtual Office Discord up to 2026-12-12 00:20 PKT (all work channels, from Nov 26), plus earlier voice-note transcripts and linked docs. Aqsa, Sehrish and mike_io_ugc are left out. No logins or codes included.",
   "timezone": "PKT (UTC+5). Attendance uses message posting times; shift date = the day the shift started.",
   "people": [
     {
@@ -34,10 +34,6 @@
     {
       "name": "Muhammad Arslan",
       "role": "Amazon and Shopify order processing, 3PL"
-    },
-    {
-      "name": "Aqsa",
-      "role": "New team member, onboarding under Kashaf"
     }
   ],
   "open_tasks": [
@@ -45,10 +41,10 @@
       "title": "Final verdict and feedback on the 15 ad creative angles",
       "owner": "Hayfa",
       "waits_on": "Hayfa",
-      "status": "in progress: Moazzam chased it at 05:58 PKT Dec 11; Hayfa started giving feedback at 06:07 (wants a specific situation, not the '9am' hook)",
+      "status": "waiting on Hayfa: Moazzam moved it to 'first thing tomorrow' (Dec 11 06:09 PKT) and chased it again with 'lmk when this is done' at 23:42 PKT Dec 11",
       "date_asked": "2026-12-11 00:56 PKT",
       "source_channel": "hayfa-x-etz",
-      "source_message_time": "2026-12-11 05:58 PKT",
+      "source_message_time": "2026-12-11 23:42 PKT",
       "due": null,
       "detail": "Moazzam sent the 15-angle map on Dec 10 02:22 PKT and needs Hayfa's verdict before drafting scripts."
     },
@@ -64,15 +60,15 @@
       "detail": "From the 'TVC Intro Offer: Ad Strategy + Script Brief' doc: are James's stories in angles #1 and #9 true; real community/dashboard footage for #2 and #14; any client cleared for ads; can 2-3 creators be filmed. Wajdan still owes the unaware-stage lead magnet answer."
     },
     {
-      "title": "LinkedIn scripts for James",
+      "title": "James: Stage 1 scripts (Mon 14 to Fri 18 Dec)",
       "owner": "Hayfa",
-      "waits_on": "Hayfa",
-      "status": "in progress: Hayfa said she would do them right away",
+      "waits_on": "Moazzam (review)",
+      "status": "draft doc shared Dec 11 06:15 PKT; Moazzam: 'don't assign, I'll review and give feedback'; Hayfa will also double-check it",
       "date_asked": "2026-12-11 00:55 PKT",
       "source_channel": "hayfa-x-etz",
-      "source_message_time": "2026-12-11 00:55 PKT",
+      "source_message_time": "2026-12-11 06:22 PKT",
       "due": null,
-      "detail": "Requested by Moazzam."
+      "detail": "Google Doc 'James: stage 1 scripts': five scripts with LinkedIn and Instagram cuts, plus five filler Reels."
     },
     {
       "title": "Moazzam's own LinkedIn/Instagram content for launch plan Stage 1 (Dec 10-22)",
@@ -297,11 +293,11 @@
     {
       "title": "Buy shipping labels for the processed Amazon orders",
       "owner": "Arslan",
-      "waits_on": "Moazzam",
-      "status": "blocked: bank/payment issue when buying labels; Moazzam asked which bank",
+      "waits_on": "Arslan",
+      "status": "unblocked: Moazzam added a card at 23:56 PKT Dec 11; labels still to be bought",
       "date_asked": "2026-12-11 04:14 PKT",
       "source_channel": "arslan-x-etz",
-      "source_message_time": "2026-12-11 04:14 PKT",
+      "source_message_time": "2026-12-11 23:56 PKT",
       "due": null,
       "detail": "From Arslan's voice note: sheet data is complete."
     },
@@ -394,24 +390,13 @@
       "detail": "Moazzam said it shows 7 days until it can restart."
     },
     {
-      "title": "Should the BV 10-pack be sent to creators?",
+      "title": "BV samples to creators",
       "owner": "Kashaf",
-      "waits_on": "Moazzam",
-      "status": "open: no answer; BV listing shows out of stock with samples paused",
+      "waits_on": "stock",
+      "status": "on hold: BV gel is out of stock (only suppositories available); Moazzam: wait for BV to be back in stock",
       "date_asked": "2026-12-04 21:54 PKT",
       "source_channel": "kashaf-x-etz",
-      "source_message_time": "2026-12-04 21:54 PKT",
-      "due": null,
-      "detail": ""
-    },
-    {
-      "title": "GMV Max explanation for the mod bot",
-      "owner": "Kashaf",
-      "waits_on": "Hayfa",
-      "status": "in review",
-      "date_asked": "2026-12-11 02:45 PKT",
-      "source_channel": "kashaf-x-etz",
-      "source_message_time": "2026-12-11 02:45 PKT",
+      "source_message_time": "2026-12-11 23:20 PKT",
       "due": null,
       "detail": ""
     },
@@ -427,17 +412,6 @@
       "detail": ""
     },
     {
-      "title": "Onboard Aqsa",
-      "owner": "Kashaf",
-      "waits_on": "Kashaf",
-      "status": "ongoing",
-      "date_asked": "2026-12-09 22:25 PKT",
-      "source_channel": "aqsa-tvc",
-      "source_message_time": "2026-12-09 22:25 PKT",
-      "due": null,
-      "detail": ""
-    },
-    {
       "title": "Logins and one-time codes (Shopify, Klaviyo, GHL) all route through Moazzam",
       "owner": "Moazzam",
       "waits_on": "Moazzam",
@@ -447,15 +421,42 @@
       "source_message_time": "2026-12-04 17:03 PKT",
       "due": null,
       "detail": "Recurring daily across Arslan, Coshaar and Hamza."
+    },
+    {
+      "title": "Set the hourly rate for LIVE creator Ruby (Aracely Castro, @aracelyy1981)",
+      "owner": "Kashaf",
+      "waits_on": "Kashaf / Hayfa",
+      "status": "open: she asks $100/hr guaranteed + 15% commission for nail fungus LIVE; Hayfa: ask her what her rates are",
+      "date_asked": "2026-12-11 18:20 PKT",
+      "source_channel": "kashaf-x-etz",
+      "source_message_time": "2026-12-11 21:10 PKT",
+      "due": null,
+      "detail": "30-day GMV $10,604; LIVE GMV $9,396."
+    },
+    {
+      "title": "Give the Circl bot the answers it flagged in testing",
+      "owner": "Hayfa",
+      "waits_on": "Hayfa / Moazzam",
+      "status": "open",
+      "date_asked": "2026-12-11 18:42 PKT",
+      "source_channel": "circl-mod-testing",
+      "source_message_time": "2026-12-11 23:25 PKT",
+      "due": null,
+      "detail": "Open flags: how retainer payments work; how creators request samples (which products, how many, where); whether flash sales run on creators' lives; the weekly community call link (Wednesdays 5pm EST); feedback on Hayfa's shared test video."
+    },
+    {
+      "title": "Collect creator questions the Circl bot hasn't been asked yet",
+      "owner": "Hayfa",
+      "waits_on": "team (@here in #recruiter-trainings)",
+      "status": "asked",
+      "date_asked": "2026-12-11 23:18 PKT",
+      "source_channel": "recruiter-trainings",
+      "source_message_time": "2026-12-11 23:18 PKT",
+      "due": null,
+      "detail": ""
     }
   ],
   "done_last_7_days": [
-    {
-      "item": "Aqsa added to #get-otps",
-      "by": "Moazzam",
-      "when": "confirmed 2026-12-11 from channel permissions",
-      "channel": "aqsa-tvc"
-    },
     {
       "item": "Research doc feedback given by voice",
       "by": "Coshaar",
@@ -517,14 +518,27 @@
       "channel": "zara-x-etz"
     },
     {
-      "item": "Discord bot reconnected on the new token",
-      "by": "Claude",
-      "when": "2026-12-11 05:38 PKT",
-      "channel": "n/a"
+      "item": "Payment card added so Arslan can buy shipping labels",
+      "by": "Moazzam",
+      "when": "2026-12-11 23:56 PKT",
+      "channel": "arslan-x-etz"
+    },
+    {
+      "item": "GMV Max answer for creators approved and sent by the Circl bot in testing",
+      "by": "Hayfa",
+      "when": "2026-12-11 21:05 PKT",
+      "channel": "circl-mod-testing"
+    },
+    {
+      "item": "James: Stage 1 scripts drafted",
+      "by": "Hayfa",
+      "when": "2026-12-11 06:15 PKT",
+      "channel": "hayfa-x-etz"
     }
   ],
   "moazzam_bottlenecks": [
     "Answer the ad brief's open questions before scripts are written",
+    "James: Stage 1 scripts (Mon 14 to Fri 18 Dec)",
     "Moazzam's own LinkedIn/Instagram content for launch plan Stage 1 (Dec 10-22)",
     "Confirm whether Coshaar's suggestions were added to the content plan",
     "Bots join Discord event/coaching calls, record, take notes and send to mods",
@@ -542,14 +556,13 @@
     "Send Coshaar screenshots of Wajdan's WhatsApp automation messages and timing",
     "Curl and Psoriasis landing pages",
     "Review Coshaar's creator-ghosting / sample-waste pain points for the angles",
-    "Buy shipping labels for the processed Amazon orders",
     "Approve replacement-order plan for the 43 wrong shipments (softgels instead of gummies)",
     "Relist the genital-care product on Amazon",
     "Hand over Amazon order processing to Yousaf bhai's team",
     "Decide Hamza's priority: sheets reconciliation vs software",
     "Restart Welledgeness in the creator outreach tool (paused by mistake)",
-    "Should the BV 10-pack be sent to creators?",
-    "Logins and one-time codes (Shopify, Klaviyo, GHL) all route through Moazzam"
+    "Logins and one-time codes (Shopify, Klaviyo, GHL) all route through Moazzam",
+    "Give the Circl bot the answers it flagged in testing"
   ],
   "meetings": [
     {
@@ -620,339 +633,1035 @@
       "channel": "hayfa-x-etz",
       "minutes": null,
       "note": "VC"
+    },
+    {
+      "date": "2026-12-11 21:00 PKT (planned)",
+      "who": [
+        "Moazzam",
+        "unclear: 'with them'"
+      ],
+      "channel": "hayfa-x-etz",
+      "minutes": null,
+      "note": "Moazzam: 'call is at 9 pm with them'; no minutes posted"
     }
   ],
-  "meeting_notes_channel": "Only one bot test post so far (2026-12-11 05:40 PKT); no minutes yet.",
+  "meeting_notes_channel": "#meeting-notes still holds only the bot's test post from 2026-12-11 05:40 PKT; no minutes.",
   "attendance": [
     {
-      "person": "Arslan",
-      "shift_date": "2026-12-03",
-      "time_in": "16:36",
+      "person": "Coshaar Tariq",
+      "user_id": "1197442048496767016",
+      "shift_date": "2026-11-26",
+      "time_in": "2026-11-26 16:00",
       "time_out": null,
-      "break_total": "1h29",
-      "open_break_since": null,
+      "breaks": [
+        "21:05-22:00"
+      ],
+      "break_total": "0h54",
       "total_logged": null,
       "net_working": null,
+      "as_written": [
+        "Time in 4:00 pm"
+      ],
       "notes": "no time-out posted"
     },
     {
-      "person": "Coshaar",
-      "shift_date": "2026-12-03",
-      "time_in": "16:00",
+      "person": "Hamza Ali",
+      "user_id": "1519657575740866633",
+      "shift_date": "2026-11-26",
+      "time_in": "2026-11-26 16:01",
+      "time_out": "2026-11-27 02:30",
+      "breaks": [
+        "19:09-20:13"
+      ],
+      "break_total": "1h04",
+      "total_logged": "10h29",
+      "net_working": "9h24",
+      "as_written": [
+        "time in 4 pm",
+        "Time out 2:30 am"
+      ],
+      "notes": null
+    },
+    {
+      "person": "Zara",
+      "user_id": "1153631132563288104",
+      "shift_date": "2026-11-26",
+      "time_in": "2026-11-26 16:01",
+      "time_out": "2026-11-27 04:25",
+      "breaks": [
+        "20:53-22:40"
+      ],
+      "break_total": "1h47",
+      "total_logged": "12h23",
+      "net_working": "10h36",
+      "as_written": [
+        "time in 4pm",
+        "time out 4:25 am"
+      ],
+      "notes": null
+    },
+    {
+      "person": "kashaf",
+      "user_id": "1441516326513414205",
+      "shift_date": "2026-11-26",
+      "time_in": "2026-11-26 16:11",
+      "time_out": "2026-11-27 04:20",
+      "breaks": [],
+      "break_total": "0h00",
+      "total_logged": "12h09",
+      "net_working": "12h09",
+      "as_written": [
+        "time in 4pm",
+        "time out 4:20am"
+      ],
+      "notes": null
+    },
+    {
+      "person": "muhammadarslanmirza.",
+      "user_id": "1012722423185014834",
+      "shift_date": "2026-11-26",
+      "time_in": "2026-11-26 16:33",
       "time_out": null,
+      "breaks": [],
+      "break_total": "0h00",
+      "total_logged": null,
+      "net_working": null,
+      "as_written": [
+        "Time in 4:30 pm"
+      ],
+      "notes": "no time-out posted"
+    },
+    {
+      "person": "Coshaar Tariq",
+      "user_id": "1197442048496767016",
+      "shift_date": "2026-11-27",
+      "time_in": "2026-11-27 17:14",
+      "time_out": null,
+      "breaks": [],
+      "break_total": "0h00",
+      "total_logged": null,
+      "net_working": null,
+      "as_written": [
+        "time in 5:14 pm"
+      ],
+      "notes": "no time-out posted"
+    },
+    {
+      "person": "Hamza Ali",
+      "user_id": "1519657575740866633",
+      "shift_date": "2026-11-27",
+      "time_in": "2026-11-27 16:06",
+      "time_out": "2026-11-28 02:14",
+      "breaks": [
+        "21:13-22:22"
+      ],
+      "break_total": "1h08",
+      "total_logged": "10h07",
+      "net_working": "8h58",
+      "as_written": [
+        "time in 4:06 pm",
+        "time out at 2:14 am"
+      ],
+      "notes": null
+    },
+    {
+      "person": "Zara",
+      "user_id": "1153631132563288104",
+      "shift_date": "2026-11-27",
+      "time_in": "2026-11-27 16:13",
+      "time_out": "2026-11-28 02:56",
+      "breaks": [
+        "18:51-20:13"
+      ],
+      "break_total": "1h21",
+      "total_logged": "10h43",
+      "net_working": "9h22",
+      "as_written": [
+        "time in 4pm",
+        "time out 2:56 am"
+      ],
+      "notes": null
+    },
+    {
+      "person": "kashaf",
+      "user_id": "1441516326513414205",
+      "shift_date": "2026-11-27",
+      "time_in": "2026-11-27 17:22",
+      "time_out": "2026-11-28 02:55",
+      "breaks": [],
+      "break_total": "0h00",
+      "total_logged": "9h33",
+      "net_working": "9h33",
+      "as_written": [
+        "Time in 5:22",
+        "time out 2:55am"
+      ],
+      "notes": null
+    },
+    {
+      "person": "muhammadarslanmirza.",
+      "user_id": "1012722423185014834",
+      "shift_date": "2026-11-27",
+      "time_in": "2026-11-27 16:09",
+      "time_out": null,
+      "breaks": [],
+      "break_total": "0h00",
+      "total_logged": null,
+      "net_working": null,
+      "as_written": [
+        "Time in 4:00 pm"
+      ],
+      "notes": "no time-out posted"
+    },
+    {
+      "person": "Coshaar Tariq",
+      "user_id": "1197442048496767016",
+      "shift_date": "2026-11-30",
+      "time_in": "2026-11-30 16:01",
+      "time_out": null,
+      "breaks": [
+        "21:32-22:51"
+      ],
+      "break_total": "1h18",
+      "total_logged": null,
+      "net_working": null,
+      "as_written": [
+        "Time in 4:00 pm"
+      ],
+      "notes": "no time-out posted"
+    },
+    {
+      "person": "Hamza Ali",
+      "user_id": "1519657575740866633",
+      "shift_date": "2026-11-30",
+      "time_in": "2026-11-30 16:34",
+      "time_out": null,
+      "breaks": [
+        "20:30-23:17"
+      ],
+      "break_total": "2h47",
+      "total_logged": null,
+      "net_working": null,
+      "as_written": [
+        "time in 4.30 pm"
+      ],
+      "notes": "no time-out posted"
+    },
+    {
+      "person": "Zara",
+      "user_id": "1153631132563288104",
+      "shift_date": "2026-11-30",
+      "time_in": "2026-11-30 16:01",
+      "time_out": "2026-12-01 02:04",
+      "breaks": [
+        "20:07-21:45"
+      ],
+      "break_total": "1h38",
+      "total_logged": "10h03",
+      "net_working": "8h24",
+      "as_written": [
+        "time in 4 pm",
+        "time out 2:04 am"
+      ],
+      "notes": null
+    },
+    {
+      "person": "kashaf",
+      "user_id": "1441516326513414205",
+      "shift_date": "2026-11-30",
+      "time_in": "2026-11-30 16:10",
+      "time_out": "2026-12-01 03:48",
+      "breaks": [
+        "20:09-21:35"
+      ],
+      "break_total": "1h26",
+      "total_logged": "11h37",
+      "net_working": "10h11",
+      "as_written": [
+        "Time in 4pm",
+        "time out 3:48 am"
+      ],
+      "notes": null
+    },
+    {
+      "person": "muhammadarslanmirza.",
+      "user_id": "1012722423185014834",
+      "shift_date": "2026-11-30",
+      "time_in": "2026-11-30 16:28",
+      "time_out": null,
+      "breaks": [],
+      "break_total": "0h00",
+      "total_logged": null,
+      "net_working": null,
+      "as_written": [
+        "Time in 4;330 pm"
+      ],
+      "notes": "break posted 00:12 with no 'back'; no time-out posted"
+    },
+    {
+      "person": "Coshaar Tariq",
+      "user_id": "1197442048496767016",
+      "shift_date": "2026-12-01",
+      "time_in": "2026-12-01 16:41",
+      "time_out": null,
+      "breaks": [
+        "21:06-22:09"
+      ],
+      "break_total": "1h02",
+      "total_logged": null,
+      "net_working": null,
+      "as_written": [
+        "time in 4:41 pm"
+      ],
+      "notes": "no time-out posted"
+    },
+    {
+      "person": "Hamza Ali",
+      "user_id": "1519657575740866633",
+      "shift_date": "2026-12-01",
+      "time_in": "2026-12-01 16:14",
+      "time_out": "2026-12-02 03:05",
+      "breaks": [
+        "21:31-22:58"
+      ],
+      "break_total": "1h26",
+      "total_logged": "10h51",
+      "net_working": "9h24",
+      "as_written": [
+        "time in 4:14 pm",
+        "timeout at 3:05 am"
+      ],
+      "notes": null
+    },
+    {
+      "person": "Zara",
+      "user_id": "1153631132563288104",
+      "shift_date": "2026-12-01",
+      "time_in": "2026-12-01 16:02",
+      "time_out": "2026-12-02 03:23",
+      "breaks": [
+        "18:59-20:40"
+      ],
+      "break_total": "1h41",
+      "total_logged": "11h21",
+      "net_working": "9h39",
+      "as_written": [
+        "time in 4:00 pm",
+        "time out 3:23 am"
+      ],
+      "notes": null
+    },
+    {
+      "person": "kashaf",
+      "user_id": "1441516326513414205",
+      "shift_date": "2026-12-01",
+      "time_in": "2026-12-01 16:36",
+      "time_out": "2026-12-02 03:23",
+      "breaks": [
+        "18:36-21:30"
+      ],
+      "break_total": "2h53",
+      "total_logged": "10h47",
+      "net_working": "7h53",
+      "as_written": [
+        "time in 4:36",
+        "time out 3:23am"
+      ],
+      "notes": null
+    },
+    {
+      "person": "muhammadarslanmirza.",
+      "user_id": "1012722423185014834",
+      "shift_date": "2026-12-01",
+      "time_in": "2026-12-01 16:03",
+      "time_out": null,
+      "breaks": [
+        "22:59-01:01"
+      ],
+      "break_total": "2h01",
+      "total_logged": null,
+      "net_working": null,
+      "as_written": [
+        "Time in 4:00 pm"
+      ],
+      "notes": "no time-out posted"
+    },
+    {
+      "person": "Coshaar Tariq",
+      "user_id": "1197442048496767016",
+      "shift_date": "2026-12-02",
+      "time_in": "2026-12-02 16:57",
+      "time_out": null,
+      "breaks": [
+        "21:21-22:19"
+      ],
+      "break_total": "0h57",
+      "total_logged": null,
+      "net_working": null,
+      "as_written": [
+        "Time in 4:57 pm"
+      ],
+      "notes": "no time-out posted"
+    },
+    {
+      "person": "Hamza Ali",
+      "user_id": "1519657575740866633",
+      "shift_date": "2026-12-02",
+      "time_in": "2026-12-02 16:00",
+      "time_out": "2026-12-03 04:03",
+      "breaks": [
+        "20:47-21:50"
+      ],
+      "break_total": "1h03",
+      "total_logged": "12h02",
+      "net_working": "10h59",
+      "as_written": [
+        "time in 4 pm",
+        "time out 4:03 am"
+      ],
+      "notes": null
+    },
+    {
+      "person": "Zara",
+      "user_id": "1153631132563288104",
+      "shift_date": "2026-12-02",
+      "time_in": "2026-12-02 16:00",
+      "time_out": "2026-12-03 02:41",
+      "breaks": [
+        "20:20-21:45"
+      ],
+      "break_total": "1h25",
+      "total_logged": "10h41",
+      "net_working": "9h16",
+      "as_written": [
+        "Time in 4 pm",
+        "time out 2:41am"
+      ],
+      "notes": null
+    },
+    {
+      "person": "kashaf",
+      "user_id": "1441516326513414205",
+      "shift_date": "2026-12-02",
+      "time_in": "2026-12-02 16:05",
+      "time_out": "2026-12-03 03:37",
+      "breaks": [
+        "20:27-21:22"
+      ],
+      "break_total": "0h54",
+      "total_logged": "11h31",
+      "net_working": "10h36",
+      "as_written": [
+        "Time in 4 pm",
+        "time out 3:37 am"
+      ],
+      "notes": null
+    },
+    {
+      "person": "muhammadarslanmirza.",
+      "user_id": "1012722423185014834",
+      "shift_date": "2026-12-02",
+      "time_in": "2026-12-02 16:04",
+      "time_out": null,
+      "breaks": [],
+      "break_total": "0h00",
+      "total_logged": null,
+      "net_working": null,
+      "as_written": [
+        "Time in 4:00 pm"
+      ],
+      "notes": "no time-out posted"
+    },
+    {
+      "person": "Coshaar Tariq",
+      "user_id": "1197442048496767016",
+      "shift_date": "2026-12-03",
+      "time_in": "2026-12-03 16:00",
+      "time_out": null,
+      "breaks": [
+        "20:58-22:09"
+      ],
       "break_total": "1h10",
-      "open_break_since": null,
       "total_logged": null,
       "net_working": null,
+      "as_written": [
+        "Time in 4 pm"
+      ],
       "notes": "no time-out posted"
     },
     {
-      "person": "Hamza",
+      "person": "Hamza Ali",
+      "user_id": "1519657575740866633",
       "shift_date": "2026-12-03",
-      "time_in": "17:01",
-      "time_out": "03:03",
+      "time_in": "2026-12-03 17:01",
+      "time_out": "2026-12-04 03:03",
+      "breaks": [
+        "19:17-20:05"
+      ],
       "break_total": "0h48",
-      "open_break_since": null,
       "total_logged": "10h01",
       "net_working": "9h13",
-      "notes": null
-    },
-    {
-      "person": "Kashaf",
-      "shift_date": "2026-12-03",
-      "time_in": "16:00",
-      "time_out": "02:22",
-      "break_total": "0h00",
-      "open_break_since": null,
-      "total_logged": "10h21",
-      "net_working": "10h21",
+      "as_written": [
+        "time in 5 pm",
+        "time out 3:03 am"
+      ],
       "notes": null
     },
     {
       "person": "Zara",
+      "user_id": "1153631132563288104",
       "shift_date": "2026-12-03",
-      "time_in": "16:17",
-      "time_out": "04:17",
+      "time_in": "2026-12-03 16:17",
+      "time_out": "2026-12-04 04:17",
+      "breaks": [
+        "19:59-21:54"
+      ],
       "break_total": "1h55",
-      "open_break_since": null,
       "total_logged": "11h59",
       "net_working": "10h04",
+      "as_written": [
+        "time in 4pm",
+        "time out 4:17 am"
+      ],
       "notes": null
     },
     {
-      "person": "Arslan",
-      "shift_date": "2026-12-04",
-      "time_in": "16:23",
+      "person": "kashaf",
+      "user_id": "1441516326513414205",
+      "shift_date": "2026-12-03",
+      "time_in": "2026-12-03 16:00",
+      "time_out": "2026-12-04 02:22",
+      "breaks": [],
+      "break_total": "0h00",
+      "total_logged": "10h21",
+      "net_working": "10h21",
+      "as_written": [
+        "Time in 4 pm",
+        "time out 2:22"
+      ],
+      "notes": null
+    },
+    {
+      "person": "muhammadarslanmirza.",
+      "user_id": "1012722423185014834",
+      "shift_date": "2026-12-03",
+      "time_in": "2026-12-03 16:36",
       "time_out": null,
-      "break_total": "1h09",
-      "open_break_since": null,
+      "breaks": [
+        "22:14-23:44"
+      ],
+      "break_total": "1h29",
       "total_logged": null,
       "net_working": null,
+      "as_written": [
+        "Time in 4:30 pm"
+      ],
       "notes": "no time-out posted"
     },
     {
-      "person": "Coshaar",
+      "person": "Coshaar Tariq",
+      "user_id": "1197442048496767016",
       "shift_date": "2026-12-04",
-      "time_in": "16:00",
+      "time_in": "2026-12-04 16:00",
       "time_out": null,
+      "breaks": [
+        "21:08-21:35"
+      ],
       "break_total": "0h27",
-      "open_break_since": null,
       "total_logged": null,
       "net_working": null,
+      "as_written": [
+        "Time in 4 pm"
+      ],
       "notes": "no time-out posted"
     },
     {
-      "person": "Hamza",
+      "person": "Hamza Ali",
+      "user_id": "1519657575740866633",
       "shift_date": "2026-12-04",
-      "time_in": "16:00",
-      "time_out": "03:46",
+      "time_in": "2026-12-04 16:00",
+      "time_out": "2026-12-05 03:46",
+      "breaks": [
+        "21:29-22:38"
+      ],
       "break_total": "1h09",
-      "open_break_since": null,
       "total_logged": "11h46",
       "net_working": "10h37",
-      "notes": null
-    },
-    {
-      "person": "Kashaf",
-      "shift_date": "2026-12-04",
-      "time_in": "16:23",
-      "time_out": "03:08",
-      "break_total": "1h10",
-      "open_break_since": null,
-      "total_logged": "10h45",
-      "net_working": "9h34",
+      "as_written": [
+        "Time in 4 pm",
+        "Time out 3:46 am"
+      ],
       "notes": null
     },
     {
       "person": "Zara",
+      "user_id": "1153631132563288104",
       "shift_date": "2026-12-04",
-      "time_in": "16:02",
-      "time_out": "03:57",
+      "time_in": "2026-12-04 16:02",
+      "time_out": "2026-12-05 03:57",
+      "breaks": [
+        "20:13-21:49"
+      ],
       "break_total": "1h35",
-      "open_break_since": null,
       "total_logged": "11h55",
       "net_working": "10h20",
+      "as_written": [
+        "time in 4pm",
+        "time out 3:57 am"
+      ],
       "notes": null
     },
     {
-      "person": "Arslan",
-      "shift_date": "2026-12-07",
-      "time_in": "16:32",
+      "person": "kashaf",
+      "user_id": "1441516326513414205",
+      "shift_date": "2026-12-04",
+      "time_in": "2026-12-04 16:23",
+      "time_out": "2026-12-05 03:08",
+      "breaks": [
+        "22:08-23:19"
+      ],
+      "break_total": "1h10",
+      "total_logged": "10h45",
+      "net_working": "9h34",
+      "as_written": [
+        "Time in 4:22pm",
+        "time out 3am"
+      ],
+      "notes": null
+    },
+    {
+      "person": "muhammadarslanmirza.",
+      "user_id": "1012722423185014834",
+      "shift_date": "2026-12-04",
+      "time_in": "2026-12-04 16:23",
       "time_out": null,
-      "break_total": "1h51",
-      "open_break_since": null,
+      "breaks": [
+        "23:29-00:39"
+      ],
+      "break_total": "1h09",
       "total_logged": null,
       "net_working": null,
+      "as_written": [
+        "Time in 4:20 pm"
+      ],
       "notes": "no time-out posted"
     },
     {
-      "person": "Coshaar",
+      "person": "Coshaar Tariq",
+      "user_id": "1197442048496767016",
       "shift_date": "2026-12-07",
-      "time_in": "16:00",
+      "time_in": "2026-12-07 16:00",
       "time_out": null,
+      "breaks": [
+        "20:58-22:02"
+      ],
       "break_total": "1h03",
-      "open_break_since": null,
       "total_logged": null,
       "net_working": null,
+      "as_written": [
+        "time in 4pm"
+      ],
       "notes": "no time-out posted"
     },
     {
-      "person": "Hamza",
+      "person": "Hamza Ali",
+      "user_id": "1519657575740866633",
       "shift_date": "2026-12-07",
-      "time_in": "16:17",
-      "time_out": "02:57",
+      "time_in": "2026-12-07 16:17",
+      "time_out": "2026-12-08 02:57",
+      "breaks": [
+        "22:13-23:25"
+      ],
       "break_total": "1h11",
-      "open_break_since": null,
       "total_logged": "10h40",
       "net_working": "9h28",
-      "notes": null
-    },
-    {
-      "person": "Kashaf",
-      "shift_date": "2026-12-07",
-      "time_in": "16:02",
-      "time_out": "03:01",
-      "break_total": "1h35",
-      "open_break_since": null,
-      "total_logged": "10h58",
-      "net_working": "9h23",
+      "as_written": [
+        "time in 4:17 pm",
+        "time out 2.57 am"
+      ],
       "notes": null
     },
     {
       "person": "Zara",
+      "user_id": "1153631132563288104",
       "shift_date": "2026-12-07",
-      "time_in": "16:01",
-      "time_out": "02:15",
+      "time_in": "2026-12-07 16:01",
+      "time_out": "2026-12-08 02:15",
+      "breaks": [
+        "18:32-20:11"
+      ],
       "break_total": "1h38",
-      "open_break_since": null,
       "total_logged": "10h14",
       "net_working": "8h35",
+      "as_written": [
+        "time in 4 pm",
+        "time out 2:15 am"
+      ],
       "notes": null
     },
     {
-      "person": "Arslan",
-      "shift_date": "2026-12-08",
-      "time_in": "16:01",
-      "time_out": null,
-      "break_total": "0h00",
-      "open_break_since": "00:21",
-      "total_logged": null,
-      "net_working": null,
-      "notes": "no time-out posted; break posted at 00:21 with no \"back\"; excluded from break total"
+      "person": "kashaf",
+      "user_id": "1441516326513414205",
+      "shift_date": "2026-12-07",
+      "time_in": "2026-12-07 16:02",
+      "time_out": "2026-12-08 03:01",
+      "breaks": [
+        "20:49-22:24"
+      ],
+      "break_total": "1h35",
+      "total_logged": "10h58",
+      "net_working": "9h23",
+      "as_written": [
+        "Time in 4 pm",
+        "time out 3am"
+      ],
+      "notes": null
     },
     {
-      "person": "Coshaar",
-      "shift_date": "2026-12-08",
-      "time_in": "18:38",
+      "person": "muhammadarslanmirza.",
+      "user_id": "1012722423185014834",
+      "shift_date": "2026-12-07",
+      "time_in": "2026-12-07 16:32",
       "time_out": null,
-      "break_total": "0h00",
-      "open_break_since": null,
+      "breaks": [
+        "00:47-02:39"
+      ],
+      "break_total": "1h51",
       "total_logged": null,
       "net_working": null,
+      "as_written": [
+        "Time in 4:30 pm"
+      ],
       "notes": "no time-out posted"
     },
     {
-      "person": "Hamza",
+      "person": "Coshaar Tariq",
+      "user_id": "1197442048496767016",
       "shift_date": "2026-12-08",
-      "time_in": "16:02",
-      "time_out": "03:07",
+      "time_in": "2026-12-08 18:38",
+      "time_out": null,
+      "breaks": [],
+      "break_total": "0h00",
+      "total_logged": null,
+      "net_working": null,
+      "as_written": [
+        "Time in 6:38 pm"
+      ],
+      "notes": "no time-out posted"
+    },
+    {
+      "person": "Hamza Ali",
+      "user_id": "1519657575740866633",
+      "shift_date": "2026-12-08",
+      "time_in": "2026-12-08 16:02",
+      "time_out": "2026-12-09 03:07",
+      "breaks": [
+        "21:33-22:38"
+      ],
       "break_total": "1h05",
-      "open_break_since": null,
       "total_logged": "11h04",
       "net_working": "9h59",
-      "notes": null
-    },
-    {
-      "person": "Kashaf",
-      "shift_date": "2026-12-08",
-      "time_in": "16:09",
-      "time_out": "03:05",
-      "break_total": "1h07",
-      "open_break_since": null,
-      "total_logged": "10h55",
-      "net_working": "9h48",
+      "as_written": [
+        "time in 4 pm",
+        "time out 3:06 am"
+      ],
       "notes": null
     },
     {
       "person": "Zara",
+      "user_id": "1153631132563288104",
       "shift_date": "2026-12-08",
-      "time_in": "16:01",
-      "time_out": "03:39",
+      "time_in": "2026-12-08 16:01",
+      "time_out": "2026-12-09 03:39",
+      "breaks": [
+        "18:37-20:15"
+      ],
       "break_total": "1h37",
-      "open_break_since": null,
       "total_logged": "11h37",
       "net_working": "10h00",
+      "as_written": [
+        "time in 4pm",
+        "time out 3:39 am"
+      ],
       "notes": null
     },
     {
-      "person": "Arslan",
-      "shift_date": "2026-12-09",
-      "time_in": "16:03",
+      "person": "kashaf",
+      "user_id": "1441516326513414205",
+      "shift_date": "2026-12-08",
+      "time_in": "2026-12-08 16:09",
+      "time_out": "2026-12-09 03:05",
+      "breaks": [
+        "22:38-23:45"
+      ],
+      "break_total": "1h07",
+      "total_logged": "10h55",
+      "net_working": "9h48",
+      "as_written": [
+        "Time in 4 pm",
+        "time out 3am"
+      ],
+      "notes": null
+    },
+    {
+      "person": "muhammadarslanmirza.",
+      "user_id": "1012722423185014834",
+      "shift_date": "2026-12-08",
+      "time_in": "2026-12-08 16:01",
       "time_out": null,
+      "breaks": [],
       "break_total": "0h00",
-      "open_break_since": null,
       "total_logged": null,
       "net_working": null,
-      "notes": "no time-out posted"
+      "as_written": [
+        "Time in 4:00 pm"
+      ],
+      "notes": "break posted 00:21 with no 'back'; no time-out posted"
     },
     {
-      "person": "Coshaar",
+      "person": "Coshaar Tariq",
+      "user_id": "1197442048496767016",
       "shift_date": "2026-12-09",
-      "time_in": "16:00",
+      "time_in": "2026-12-09 16:00",
       "time_out": null,
+      "breaks": [
+        "21:09-21:46"
+      ],
       "break_total": "0h37",
-      "open_break_since": null,
       "total_logged": null,
       "net_working": null,
+      "as_written": [
+        "Time in 4 pm"
+      ],
       "notes": "no time-out posted"
     },
     {
-      "person": "Hamza",
+      "person": "Hamza Ali",
+      "user_id": "1519657575740866633",
       "shift_date": "2026-12-09",
-      "time_in": "16:31",
-      "time_out": "03:51",
+      "time_in": "2026-12-09 16:31",
+      "time_out": "2026-12-10 03:51",
+      "breaks": [
+        "21:58-23:06"
+      ],
       "break_total": "1h08",
-      "open_break_since": null,
       "total_logged": "11h20",
       "net_working": "10h11",
-      "notes": null
-    },
-    {
-      "person": "Kashaf",
-      "shift_date": "2026-12-09",
-      "time_in": "16:02",
-      "time_out": "02:42",
-      "break_total": "0h00",
-      "open_break_since": null,
-      "total_logged": "10h40",
-      "net_working": "10h40",
+      "as_written": [
+        "time in 4.30 pm",
+        "Time out 3:51 am"
+      ],
       "notes": null
     },
     {
       "person": "Zara",
+      "user_id": "1153631132563288104",
       "shift_date": "2026-12-09",
-      "time_in": "16:02",
-      "time_out": "03:29",
+      "time_in": "2026-12-09 16:02",
+      "time_out": "2026-12-10 03:29",
+      "breaks": [
+        "19:16-21:22"
+      ],
       "break_total": "2h06",
-      "open_break_since": null,
       "total_logged": "11h26",
       "net_working": "9h20",
+      "as_written": [
+        "time in 4 pm",
+        "time out 3:29 am"
+      ],
       "notes": null
     },
     {
-      "person": "Arslan",
-      "shift_date": "2026-12-10",
-      "time_in": "16:09",
-      "time_out": null,
+      "person": "kashaf",
+      "user_id": "1441516326513414205",
+      "shift_date": "2026-12-09",
+      "time_in": "2026-12-09 16:02",
+      "time_out": "2026-12-10 02:42",
+      "breaks": [],
       "break_total": "0h00",
-      "open_break_since": null,
+      "total_logged": "10h40",
+      "net_working": "10h40",
+      "as_written": [
+        "Time in 4 pm",
+        "Time out 2:42"
+      ],
+      "notes": null
+    },
+    {
+      "person": "muhammadarslanmirza.",
+      "user_id": "1012722423185014834",
+      "shift_date": "2026-12-09",
+      "time_in": "2026-12-09 16:03",
+      "time_out": null,
+      "breaks": [],
+      "break_total": "0h00",
       "total_logged": null,
       "net_working": null,
+      "as_written": [
+        "Time in 4:00 pm"
+      ],
       "notes": "no time-out posted"
     },
     {
-      "person": "Coshaar",
+      "person": "Coshaar Tariq",
+      "user_id": "1197442048496767016",
       "shift_date": "2026-12-10",
-      "time_in": "17:00",
+      "time_in": "2026-12-10 17:00",
       "time_out": null,
+      "breaks": [
+        "21:08-22:09"
+      ],
       "break_total": "1h01",
-      "open_break_since": null,
       "total_logged": null,
       "net_working": null,
+      "as_written": [
+        "Time in 5:00 pm"
+      ],
       "notes": "no time-out posted"
     },
     {
-      "person": "Hamza",
+      "person": "Hamza Ali",
+      "user_id": "1519657575740866633",
       "shift_date": "2026-12-10",
-      "time_in": "16:36",
-      "time_out": "02:51",
+      "time_in": "2026-12-10 16:36",
+      "time_out": "2026-12-11 02:51",
+      "breaks": [],
       "break_total": "0h00",
-      "open_break_since": null,
       "total_logged": "10h14",
       "net_working": "10h14",
-      "notes": null
-    },
-    {
-      "person": "Kashaf",
-      "shift_date": "2026-12-10",
-      "time_in": "16:26",
-      "time_out": "03:20",
-      "break_total": "1h45",
-      "open_break_since": null,
-      "total_logged": "10h53",
-      "net_working": "9h08",
+      "as_written": [
+        "time in 4.36",
+        "Time out at 2:51 am"
+      ],
       "notes": null
     },
     {
       "person": "Zara",
+      "user_id": "1153631132563288104",
       "shift_date": "2026-12-10",
-      "time_in": "16:09",
-      "time_out": "05:16",
+      "time_in": "2026-12-10 16:09",
+      "time_out": "2026-12-11 05:16",
+      "breaks": [],
       "break_total": "0h00",
-      "open_break_since": "22:55",
       "total_logged": "13h06",
       "net_working": null,
-      "notes": "break posted at 22:55 with no \"back\"; excluded from break total; net hours not computed"
+      "as_written": [
+        "time in 4 pm",
+        "time out 5:16 am"
+      ],
+      "notes": "break posted 22:55 with no 'back'"
+    },
+    {
+      "person": "kashaf",
+      "user_id": "1441516326513414205",
+      "shift_date": "2026-12-10",
+      "time_in": "2026-12-10 16:26",
+      "time_out": "2026-12-11 03:20",
+      "breaks": [
+        "18:35-20:20"
+      ],
+      "break_total": "1h45",
+      "total_logged": "10h53",
+      "net_working": "9h08",
+      "as_written": [
+        "Time in 4:26",
+        "time out 3am"
+      ],
+      "notes": null
+    },
+    {
+      "person": "muhammadarslanmirza.",
+      "user_id": "1012722423185014834",
+      "shift_date": "2026-12-10",
+      "time_in": "2026-12-10 16:09",
+      "time_out": null,
+      "breaks": [],
+      "break_total": "0h00",
+      "total_logged": null,
+      "net_working": null,
+      "as_written": [
+        "Time in 4:00 pm"
+      ],
+      "notes": "no time-out posted"
+    },
+    {
+      "person": "Coshaar Tariq",
+      "user_id": "1197442048496767016",
+      "shift_date": "2026-12-11",
+      "time_in": "2026-12-11 16:00",
+      "time_out": null,
+      "breaks": [
+        "21:03-21:59"
+      ],
+      "break_total": "0h56",
+      "total_logged": null,
+      "net_working": null,
+      "as_written": [
+        "Time in 4:00 pm"
+      ],
+      "notes": "no time-out posted"
+    },
+    {
+      "person": "Hamza Ali",
+      "user_id": "1519657575740866633",
+      "shift_date": "2026-12-11",
+      "time_in": "2026-12-11 16:30",
+      "time_out": null,
+      "breaks": [],
+      "break_total": "0h00",
+      "total_logged": null,
+      "net_working": null,
+      "as_written": [
+        "time in 4.30 pm"
+      ],
+      "notes": "no time-out posted"
+    },
+    {
+      "person": "Zara",
+      "user_id": "1153631132563288104",
+      "shift_date": "2026-12-11",
+      "time_in": "2026-12-11 16:02",
+      "time_out": null,
+      "breaks": [
+        "21:25-23:15"
+      ],
+      "break_total": "1h49",
+      "total_logged": null,
+      "net_working": null,
+      "as_written": [
+        "time in 4 pm"
+      ],
+      "notes": "no time-out posted"
+    },
+    {
+      "person": "kashaf",
+      "user_id": "1441516326513414205",
+      "shift_date": "2026-12-11",
+      "time_in": "2026-12-11 16:15",
+      "time_out": null,
+      "breaks": [],
+      "break_total": "0h00",
+      "total_logged": null,
+      "net_working": null,
+      "as_written": [
+        "time in 4 pm"
+      ],
+      "notes": "break posted 23:06 with no 'back'; no time-out posted"
+    },
+    {
+      "person": "muhammadarslanmirza.",
+      "user_id": "1012722423185014834",
+      "shift_date": "2026-12-11",
+      "time_in": "2026-12-11 16:00",
+      "time_out": null,
+      "breaks": [],
+      "break_total": "0h00",
+      "total_logged": null,
+      "net_working": null,
+      "as_written": [
+        "Time in 4:00 pm"
+      ],
+      "notes": "break posted 22:40 with no 'back'; no time-out posted"
     }
   ],
   "gaps": [
@@ -960,5 +1669,540 @@
     "No attendance posts on Dec 5-6 (weekend)",
     "Voice-note summaries come from Whisper on Urdu/English audio and give the gist only",
     "Two image-only Notion PDFs from Zara have no readable text"
-  ]
+  ],
+  "eod_reports": [
+    {
+      "person": "Hamza Ali",
+      "channel": "hamza-x-etz",
+      "shift_date": "2026-11-26",
+      "posted": "2026-11-27 02:25 PKT",
+      "heading": "EOD - (26 / Nov / 2026)",
+      "items": [
+        "Customer Support - Shopify Pharmlitalia",
+        "Meeting with Arsalan - Discussed Azelaic Acid listing and order merging",
+        "Order Analysis - Reviewed and analyzed orders",
+        "Software Installation - Downloaded and installed NordVPN and Lark",
+        "Inventory Management - Updated product quantities on Temu – Welledgeness",
+        "Product Relisting - Relisted products on Temu – Welledgeness",
+        "Price Management - Updated product prices on Temu – Welledgeness",
+        "Promotional Management - Added products to the GMV 15% OFF promotion on Temu – Welledgeness",
+        "Category Authorization - Emailed the TikTok Shop Manager regarding category authorization for the new Azelaic Acid listing – Pharmlitalia",
+        "Listing Management - Updated inventory quantities and reactivated inactive eBay listings through relisting",
+        "Meeting with Moazzam Bhai - Discussed the KREO application, official KREO bot, approvals, creator marketplace, and future development plans",
+        "Discord Configuration - Created the official KREO Discord application and obtained the required credentials",
+        "Backend Configuration - Configured KREO environment variables on Railway in preparation for deployment and live testing"
+      ],
+      "link": "https://discord.com/channels/1149443892937244722/1519652166216712333/1575623632149815467"
+    },
+    {
+      "person": "Zara",
+      "channel": "zara-x-etz",
+      "shift_date": "2026-11-26",
+      "posted": "2026-11-27 04:25 PKT",
+      "heading": "EOD Report:",
+      "items": [
+        "checked and responded to emails for livestream",
+        "followed up with creators",
+        "made christys message and texted her",
+        "started ps outreach bot",
+        "went through ps sample requests",
+        "responded on coop chat"
+      ],
+      "link": "https://discord.com/channels/1149443892937244722/1422302375019806730/1575653650074706042"
+    },
+    {
+      "person": "kashaf",
+      "channel": "kashaf-x-etz",
+      "shift_date": "2026-11-26",
+      "posted": "2026-11-27 04:20 PKT",
+      "heading": "EOD",
+      "items": [
+        "messaged live streamers for ps, nail fungus and BV",
+        "checked emails",
+        "Followed up w creators",
+        "Reached out to creators on WhatsApp",
+        "Followed up with creators",
+        "Replied to creators and sent campaign texts",
+        "set up bots for nail fungus and BV"
+      ],
+      "link": "https://discord.com/channels/1149443892937244722/1441518271965827184/1575652440894738445"
+    },
+    {
+      "person": "Hamza Ali",
+      "channel": "hamza-x-etz",
+      "shift_date": "2026-11-27",
+      "posted": "2026-11-28 02:12 PKT",
+      "heading": "**EOD Report – November 27, 2026**",
+      "items": [
+        "Temu – Welledgeness",
+        "Handled customer support regarding delayed shipments.",
+        "Shopify – Pharmlitalia",
+        "Sent follow-up emails regarding chargebacks, including tracking details and Proof of Delivery (POD).",
+        "TikTok Shop – Pharmlitalia",
+        "Published the Azelaic Acid listing.",
+        "Updated stock quantities according to the manager's suggestions.",
+        "Added the Farhan warehouse to the Azelaic Acid listing.",
+        "Handled customer support and inquiries.",
+        "eBay",
+        "Created new product listings.",
+        "General Tasks",
+        "Reviewed and analyzed orders."
+      ],
+      "link": "https://discord.com/channels/1149443892937244722/1519652166216712333/1575982718498508894"
+    },
+    {
+      "person": "Zara",
+      "channel": "zara-x-etz",
+      "shift_date": "2026-11-27",
+      "posted": "2026-11-28 02:56 PKT",
+      "heading": "EOD Report:",
+      "items": [
+        "checked and responded to emails for livestream",
+        "followed up with creators",
+        "accepted samples for PS",
+        "responded on coop chat"
+      ],
+      "link": "https://discord.com/channels/1149443892937244722/1422302375019806730/1575993804597764198"
+    },
+    {
+      "person": "Hamza Ali",
+      "channel": "hamza-x-etz",
+      "shift_date": "2026-11-30",
+      "posted": "2026-12-01 03:29 PKT",
+      "heading": "EOD: Nov 30, 2026",
+      "items": [
+        "Customer Support – Temu",
+        "Responded to customer inquiries and resolved order-related concerns.",
+        "Customer Support – Shopify (Pharmalitalia)",
+        "Handled customer inquiries and order-related issues.",
+        "Processed subscription cancellation requests.",
+        "Chargeback Management",
+        "Reviewed disputed orders, analyzed tracking details, checked previous email communications, and coordinated with customers",
+        "Order Analysis",
+        "Reviewed orders, shipment statuses, and delivery-related issues.",
+        "Temu Price Updates",
+        "Updated product pricing on Temu listings.",
+        "Temu Listing Optimization – Welledgeness",
+        "Added active ingredient information to product listings."
+      ],
+      "link": "https://discord.com/channels/1149443892937244722/1519652166216712333/1577089177357385751"
+    },
+    {
+      "person": "Zara",
+      "channel": "zara-x-etz",
+      "shift_date": "2026-11-30",
+      "posted": "2026-12-01 02:04 PKT",
+      "heading": "EOD Report:",
+      "items": [
+        "made lists and started outreach bots for this week",
+        "sent out dicord community invites",
+        "checked and responded to emails for livestream",
+        "followed up with creators",
+        "accepted samples for PS",
+        "responded on coop chat",
+        "texted creators on WA"
+      ],
+      "link": "https://discord.com/channels/1149443892937244722/1422302375019806730/1577067863850885183"
+    },
+    {
+      "person": "kashaf",
+      "channel": "kashaf-x-etz",
+      "shift_date": "2026-11-30",
+      "posted": "2026-12-01 03:48 PKT",
+      "heading": "EOD",
+      "items": [
+        "messaged live streamers for ps, nail fungus and BV",
+        "checked emails",
+        "Followed up w creators",
+        "Reached out to creators on WhatsApp",
+        "Followed up with creators",
+        "Replied to creators and sent campaign texts",
+        "set up bots for nail fungus and BV"
+      ],
+      "link": "https://discord.com/channels/1149443892937244722/1441518271965827184/1577093976974954600"
+    },
+    {
+      "person": "Zara",
+      "channel": "zara-x-etz",
+      "shift_date": "2026-12-01",
+      "posted": "2026-12-02 03:22 PKT",
+      "heading": "EOD Report:",
+      "items": [
+        "booked creator call with hayfa",
+        "sent creator product links",
+        "checked and responded to emails for livestream",
+        "followed up with creators",
+        "accepted samples for PS",
+        "responded on coop chat",
+        "texted creators on WA"
+      ],
+      "link": "https://discord.com/channels/1149443892937244722/1422302375019806730/1577449916366852249"
+    },
+    {
+      "person": "kashaf",
+      "channel": "kashaf-x-etz",
+      "shift_date": "2026-12-01",
+      "posted": "2026-12-02 03:23 PKT",
+      "heading": "EOD",
+      "items": [
+        "messaged live streamers for ps, nail fungus and BV",
+        "checked emails",
+        "Followed up w creators",
+        "Reached out to creators on WhatsApp",
+        "Followed up with creators",
+        "Replied to creators and sent campaign texts",
+        "set up bots for nail fungus and BV"
+      ],
+      "link": "https://discord.com/channels/1149443892937244722/1441518271965827184/1577450126128193678"
+    },
+    {
+      "person": "Hamza Ali",
+      "channel": "hamza-x-etz",
+      "shift_date": "2026-12-02",
+      "posted": "2026-12-03 04:02 PKT",
+      "heading": "## EOD Update – December 2, 2026",
+      "items": [
+        "Customer Support & E-commerce Operations",
+        "Handled customer support for Temu Welledgeness.",
+        "Handled customer support for TikTok Welledgeness.",
+        "Managed returns and refunds for Temu Welledgeness.",
+        "Created the COGS and MCF sheet for Pharmlitalia TikTok Shop.",
+        "Handled customer support for Shopify Pharmlitalia.",
+        "Reviewed Shopify chargebacks, composed emails for new chargeback cases, and prepared follow-up messages for existing cases with tracking details and proof of delivery (PODs).",
+        "Downloaded the last three days of orders from WebBee and cross-checked them against Amazon.",
+        "Worked on cancelling the WebBee subscription.",
+        "Meetings",
+        "Meeting with Coshar regarding Shopify Pharmlitalia.",
+        "Meeting with Moazzam regarding the KREO application and additional functionalities.",
+        "Meeting with Coshar and Moazzam regarding the new application deployment.",
+        "KREO Application Development",
+        "Worked on implementing brand-specific attributes during the user sign-in and onboarding process."
+      ],
+      "link": "https://discord.com/channels/1149443892937244722/1519652166216712333/1577822381928357889"
+    },
+    {
+      "person": "Zara",
+      "channel": "zara-x-etz",
+      "shift_date": "2026-12-02",
+      "posted": "2026-12-03 02:41 PKT",
+      "heading": "EOD Report:",
+      "items": [
+        "setup bots",
+        "texted creators on WA",
+        "checked and responded to emails for livestream",
+        "followed up with creators",
+        "accepted samples for PS",
+        "responded on coop chat",
+        "sent profile to hayfa"
+      ],
+      "link": "https://discord.com/channels/1149443892937244722/1422302375019806730/1577801941356904561"
+    },
+    {
+      "person": "kashaf",
+      "channel": "kashaf-x-etz",
+      "shift_date": "2026-12-02",
+      "posted": "2026-12-03 03:35 PKT",
+      "heading": "EOD",
+      "items": [
+        "messaged live streamers for ps, nail fungus and BV",
+        "checked emails",
+        "Followed up w creators",
+        "Reached out to creators on WhatsApp",
+        "Followed up with creators",
+        "Replied to creators and sent campaign texts",
+        "set up bots for nail fungus and BV"
+      ],
+      "link": "https://discord.com/channels/1149443892937244722/1441518271965827184/1577815442150658180"
+    },
+    {
+      "person": "Hamza Ali",
+      "channel": "hamza-x-etz",
+      "shift_date": "2026-12-03",
+      "posted": "2026-12-04 03:03 PKT",
+      "heading": "EOD - 3 Dec",
+      "items": [
+        "Customer Support : Tiktok Shop Pharmlitalia",
+        "Add Tracking id : eBay",
+        "Customer Support : Temu Welledgeness",
+        "TikTok Shop Welledgeness",
+        "Terramed :",
+        "https://docs.google.com/spreadsheets/d/1nasWcUqKhgmE0mpeVzzwzxxQDvB0CPZOreEck55ycKU/edit?gid=0#gid=0",
+        "Pharmlitalia :",
+        "https://docs.google.com/spreadsheets/d/15dONGlNnBn0W0IQgpXyQ87nP6NMgSJj8p9EsM0FYv20/edit?gid=0#gid=0",
+        "TikTok Shop Pharmlitalia",
+        "https://docs.google.com/spreadsheets/d/1jgiHAlUpTXM8tDk4WvV1V75ZrUiyGjHDUXB9xv42jxg/edit?gid=0#gid=0",
+        "Temu Welledgeness (Working)",
+        "https://docs.google.com/spreadsheets/d/16OvQxKU7ApDUpoVv7DslOdQVK8cQdmMqhrhtBSsTRLI/edit?gid=0#gid=0"
+      ],
+      "link": "https://discord.com/channels/1149443892937244722/1519652166216712333/1578169738432094318"
+    },
+    {
+      "person": "Zara",
+      "channel": "zara-x-etz",
+      "shift_date": "2026-12-03",
+      "posted": "2026-12-04 04:17 PKT",
+      "heading": "EOD Report:",
+      "items": [
+        "booked calls, sent product links to creators",
+        "texted creators on WA",
+        "shortlisted livestream creators",
+        "followed up with creators",
+        "accepted samples for PS",
+        "responded on coop chat",
+        "sent profiles to hayfa"
+      ],
+      "link": "https://discord.com/channels/1149443892937244722/1422302375019806730/1578188358230999163"
+    },
+    {
+      "person": "kashaf",
+      "channel": "kashaf-x-etz",
+      "shift_date": "2026-12-03",
+      "posted": "2026-12-04 02:22 PKT",
+      "heading": "EOD",
+      "items": [
+        "messaged live streamers for ps, nail fungus and BV",
+        "checked emails",
+        "Followed up w creators",
+        "Reached out to creators on WhatsApp",
+        "Followed up with creators",
+        "Replied to creators and sent campaign texts",
+        "set up bots for nail fungus and BV"
+      ],
+      "link": "https://discord.com/channels/1149443892937244722/1441518271965827184/1578159430560649237"
+    },
+    {
+      "person": "Hamza Ali",
+      "channel": "hamza-x-etz",
+      "shift_date": "2026-12-04",
+      "posted": "2026-12-05 03:46 PKT",
+      "heading": "Written for: your team or manager, as a daily update.",
+      "items": [
+        "EOD – Dec 5, 2026",
+        "Create Temu P&L Sheet : https://docs.google.com/spreadsheets/d/1Ok7xBecBnjRi8aNeaqTc5EG53qbZJkVG2tkQapIsL_E/edit?gid=0#gid=0",
+        "Euka and Reacher integration (Settings → CRM & data):** brands can now connect Euka or Reacher as their data source, alongside Cruva.",
+        "Euka:** the brand signs in on Euka's own page; no key to copy. Sign-in details are stored encrypted on the server and renew automatically. If Euka stops accepting them, the brand is asked to sign in again. Euka also powers TikTok Shop DMs: KREO sends creator DMs through the brand's Euka inbox, and replies come back into KREO.",
+        "Reacher:** connected with an API key. KREO checks the key before saving it and stores it encrypted.",
+        "The connected provider feeds the CRM data in KREO. Brands can switch or disconnect it anytime."
+      ],
+      "link": "https://discord.com/channels/1149443892937244722/1519652166216712333/1578542943843782696"
+    },
+    {
+      "person": "Zara",
+      "channel": "zara-x-etz",
+      "shift_date": "2026-12-04",
+      "posted": "2026-12-05 03:57 PKT",
+      "heading": "EOD Report:",
+      "items": [
+        "adjusted bots",
+        "sent cinnimon invites",
+        "texted creators on WA",
+        "checked emails for livestream creators",
+        "followed up with creators on WA",
+        "accepted samples for PS",
+        "responded on coop chat"
+      ],
+      "link": "https://discord.com/channels/1149443892937244722/1422302375019806730/1578545820243066942"
+    },
+    {
+      "person": "kashaf",
+      "channel": "kashaf-x-etz",
+      "shift_date": "2026-12-04",
+      "posted": "2026-12-05 03:08 PKT",
+      "heading": "EOD",
+      "items": [
+        "messaged live streamers for ps, nail fungus and BV",
+        "checked emails",
+        "Followed up w creators",
+        "Reached out to creators on WhatsApp",
+        "Followed up with creators",
+        "Replied to creators and sent campaign texts",
+        "set up bots for nail fungus and BV"
+      ],
+      "link": "https://discord.com/channels/1149443892937244722/1441518271965827184/1578533473453473998"
+    },
+    {
+      "person": "Hamza Ali",
+      "channel": "hamza-x-etz",
+      "shift_date": "2026-12-07",
+      "posted": "2026-12-08 02:55 PKT",
+      "heading": "EOD Update – December 7, 2026",
+      "items": [
+        "1. KREO – Payment Integration & Admin Panel",
+        "Worked on payment integration Both Demo and Live and evaluated Stripe and Whop payment solutions.",
+        "Reviewed subscription management, customer payments, and transaction monitoring requirements.",
+        "Worked on removing unnecessary demo testing controls, test card options, and promotional code sections without affecting existing functionalities.",
+        "Reviewed Whop developer payment testing requirements.",
+        "2. KREO – Codebase Audit & Optimization",
+        "Conducted a comprehensive audit of the frontend and backend codebase, containing",
+        "Identified the largest application files:",
+        "Identified excessively long code lines of up to 650 characters, contributing to increased AI token consumption.",
+        "Audited backend dependencies and confirmed that all installed packages are in use.",
+        "Identified duplicated error-handling helpers across nine backend files for future cleanup.",
+        "Established a lint baseline to detect potential errors during refactoring.",
+        "Planned code modularization to improve maintainability, development efficiency, and reduce AI token consumption."
+      ],
+      "link": "https://discord.com/channels/1149443892937244722/1519652166216712333/1579617451413344379"
+    },
+    {
+      "person": "Zara",
+      "channel": "zara-x-etz",
+      "shift_date": "2026-12-07",
+      "posted": "2026-12-08 02:15 PKT",
+      "heading": "EOD Report:",
+      "items": [
+        "adjusted and played outreach, livestream, discord bots",
+        "texted creators on WA",
+        "checked and responded to emails for livestream creators",
+        "followed up with creators on WA",
+        "accepted samples for PS",
+        "responded on coop chat",
+        "reviewed content posted"
+      ],
+      "link": "https://discord.com/channels/1149443892937244722/1422302375019806730/1579607225197011077"
+    },
+    {
+      "person": "kashaf",
+      "channel": "kashaf-x-etz",
+      "shift_date": "2026-12-07",
+      "posted": "2026-12-08 03:00 PKT",
+      "heading": "EOD",
+      "items": [
+        "messaged live streamers for ps, nail fungus and BV",
+        "checked emails",
+        "Followed up w creators",
+        "Reached out to creators on WhatsApp",
+        "Followed up with creators",
+        "Replied to creators and sent campaign texts",
+        "set up bots for nail fungus and BV"
+      ],
+      "link": "https://discord.com/channels/1149443892937244722/1441518271965827184/1579618738838310913"
+    },
+    {
+      "person": "Zara",
+      "channel": "zara-x-etz",
+      "shift_date": "2026-12-08",
+      "posted": "2026-12-09 03:38 PKT",
+      "heading": "EOD Report:",
+      "items": [
+        "made and sent livestream creators messages on WA",
+        "searched livestream creators",
+        "checked and responded to emails for livestream creators",
+        "followed up with creators on WA",
+        "accepted samples for PS",
+        "responded on coop chat",
+        "reviewed content posted"
+      ],
+      "link": "https://discord.com/channels/1149443892937244722/1422302375019806730/1579990694464987219"
+    },
+    {
+      "person": "kashaf",
+      "channel": "kashaf-x-etz",
+      "shift_date": "2026-12-08",
+      "posted": "2026-12-09 03:04 PKT",
+      "heading": "EOD",
+      "items": [
+        "messaged live streamers for ps, nail fungus and BV",
+        "checked emails",
+        "Followed up w creators",
+        "Reached out to creators on WhatsApp",
+        "Followed up with creators",
+        "Replied to creators and sent campaign texts",
+        "set up bots for nail fungus and BV"
+      ],
+      "link": "https://discord.com/channels/1149443892937244722/1441518271965827184/1579982152697905323"
+    },
+    {
+      "person": "Hamza Ali",
+      "channel": "hamza-x-etz",
+      "shift_date": "2026-12-09",
+      "posted": "2026-12-10 03:50 PKT",
+      "heading": "# EOD Update – December 10, 2026",
+      "items": [
+        "E-commerce Operations",
+        "Updated COGS and MCF sheets across all Temu and TikTok Shop stores, including landed costs and MCF fulfillment costs.",
+        "Updated the stock and inventory tracking sheet.",
+        "Attended a meeting with Moazzam Golra regarding stock and inventory management.",
+        "Stock sheet: https://docs.google.com/spreadsheets/d/1qM19jlz28OpnFHvDQF3LqMXhgYowJbAjZX5SgwnSNSI/edit?gid=133480315#gid=133480315",
+        "KREO Application Development",
+        "General Chat Automation Builder",
+        "Worked on developing and connecting the complete six-step frontend automation setup:",
+        "Automation Type Selection",
+        "Discord Channel Selection",
+        "Persona & Custom Rules",
+        "Interactive AI Preview",
+        "Flagging & Moderator Handoff",
+        "Review & Deploy",
+        "Improved page navigation, progress indicators, connection lines, layouts and overall UI consistency."
+      ],
+      "link": "https://discord.com/channels/1149443892937244722/1519652166216712333/1580356040266874920"
+    },
+    {
+      "person": "Zara",
+      "channel": "zara-x-etz",
+      "shift_date": "2026-12-09",
+      "posted": "2026-12-10 03:29 PKT",
+      "heading": "EOD Report:",
+      "items": [
+        "made and sent livestream creators messages on WA",
+        "asked bot questions",
+        "sent product invites to both live creators",
+        "checked and responded to live emails",
+        "followed up with creators on WA",
+        "accepted PS samples",
+        "responded on coop chat",
+        "reviewed content posted"
+      ],
+      "link": "https://discord.com/channels/1149443892937244722/1422302375019806730/1580350660178608289"
+    },
+    {
+      "person": "Zara",
+      "channel": "zara-x-etz",
+      "shift_date": "2026-12-10",
+      "posted": "2026-12-11 05:16 PKT",
+      "heading": "EOD Report:",
+      "items": [
+        "sent livestream creators messages on WA",
+        "sent product invites to both live creators",
+        "checked and responded to live emails",
+        "followed up with creators on WA",
+        "accepted PS samples",
+        "responded on coop chat",
+        "reviewed content posted"
+      ],
+      "link": "https://discord.com/channels/1149443892937244722/1422302375019806730/1580740013656776757"
+    },
+    {
+      "person": "kashaf",
+      "channel": "kashaf-x-etz",
+      "shift_date": "2026-12-10",
+      "posted": "2026-12-11 03:19 PKT",
+      "heading": "**EOD**",
+      "items": [
+        "1. messaged livestreamers for psoriasis, nail fungus and BV",
+        "2. checked and replied to emails",
+        "3. followed up with creators across platforms",
+        "4. reached out to new creators on WhatsApp",
+        "5. responded to creator queries and followed up on WhatsApp",
+        "6. sent campaign messages to creators",
+        "7. coordinated with moderators regarding creator follow-ups and WhatsApp responses",
+        "8. set up bots for nail fungus and BV"
+      ],
+      "link": "https://discord.com/channels/1149443892937244722/1441518271965827184/1580710651469369368"
+    }
+  ],
+  "eod_missing": [
+    {
+      "person": "Hamza Ali",
+      "shift_date": "2026-12-08"
+    },
+    {
+      "person": "kashaf",
+      "shift_date": "2026-12-09"
+    },
+    {
+      "person": "Hamza Ali",
+      "shift_date": "2026-12-10"
+    }
+  ],
+  "shift_in_progress": "Shift Dec 11 is still running: everyone has timed in, nobody has timed out or posted an EOD yet."
 }
