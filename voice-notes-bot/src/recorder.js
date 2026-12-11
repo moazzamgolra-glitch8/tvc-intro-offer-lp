@@ -13,6 +13,7 @@ import { AttachmentBuilder } from 'discord.js';
 import { config } from './config.js';
 import { mapLimit, transcribeClip } from './transcribe.js';
 import { writeMinutes } from './minutes.js';
+import { mixRecording } from './mixdown.js';
 
 const PCM_BYTES_PER_SECOND = 48000 * 2 * 2; // 48 kHz, stereo, 16-bit
 
@@ -163,6 +164,14 @@ export class MeetingSession {
   }
 
   async processAndPost(client, durationSec) {
+    const fileStamp = this.startedAt.toISOString().slice(0, 16).replace(/[:T]/g, '-');
+    // Mix the call into one small audio file while the transcription runs.
+    const recording = config.recordAudio
+      ? mixRecording(this.clips, this.dir, `call-${fileStamp}`, config.uploadLimitMb).catch((err) => {
+          this.log(`could not make the call recording: ${err.message}`);
+          return [];
+        })
+      : Promise.resolve([]);
     // Drop clips that are too short to hold words.
     const usable = [];
     for (const clip of this.clips.sort((a, b) => a.startMs - b.startMs)) {
@@ -214,6 +223,7 @@ export class MeetingSession {
 
     const durationMin = Math.max(1, Math.round(durationSec / 60));
     if (!lines.length) {
+      await recording; // finish (and discard) the mix before the folder is removed
       await this.postNote(
         client,
         `🎙️ Call in #${this.channel.name} (${durationMin} min) ended, but no speech was captured, so there are no minutes.`,
@@ -237,13 +247,28 @@ export class MeetingSession {
     const header = `## 📝 Meeting notes: #${this.channel.name}\n${when} · ${durationMin} min · ${speakers.join(', ')}\n\n`;
     const parts = chunk(header + minutes);
     const file = new AttachmentBuilder(Buffer.from(transcript, 'utf8'), {
-      name: `transcript-${this.startedAt.toISOString().slice(0, 16).replace(/[:T]/g, '-')}.txt`,
+      name: `transcript-${fileStamp}.txt`,
     });
     for (let i = 0; i < parts.length; i++) {
       const last = i === parts.length - 1;
       await notes.send({ content: parts[i], files: last ? [file] : [], allowedMentions: { parse: [] } });
     }
     this.log(`posted minutes to #${notes.name}`);
+
+    const audio = await recording;
+    for (const [i, f] of audio.entries()) {
+      const label = audio.length > 1 ? `🎧 Call recording, part ${i + 1} of ${audio.length}` : '🎧 Call recording';
+      try {
+        await notes.send({
+          content: label,
+          files: [new AttachmentBuilder(f, { name: path.basename(f) })],
+          allowedMentions: { parse: [] },
+        });
+      } catch (err) {
+        this.log(`could not post recording part ${i + 1}: ${err.message}`);
+      }
+    }
+    if (audio.length) this.log(`posted ${audio.length} recording file(s)`);
   }
 
   async postNote(client, text) {
