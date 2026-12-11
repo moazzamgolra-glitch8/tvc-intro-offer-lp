@@ -125,8 +125,8 @@ export class EodReminder {
   }
 
   // ---- The daily cutoff check (default 5 AM PKT) ----
-  // Anyone who timed in this shift but never posted a time-out gets one message:
-  // a combined one if their EOD report is missing too, a time-out one if not.
+  // Anyone who timed in this shift but posted neither a time-out nor an EOD
+  // report gets one message about both.
 
   cutoffEnabled() {
     return config.eod.cutoffMode !== 'off' && !!config.eod.attendanceChannelId;
@@ -167,8 +167,8 @@ export class EodReminder {
       );
       if (timedOut) continue; // the time-out reminder already covers them
       const report = await this.findReport(guild, userId, timeIn.createdTimestamp);
-      const template = report ? config.eod.cutoffTimeOutText : config.eod.cutoffBothText;
-      await this.post(guild, userId, template, config.eod.cutoffMode, report ? 'Cutoff (no time-out)' : 'Cutoff (no time-out, no EOD)');
+      if (report) continue; // only people missing both get the 5 AM message
+      await this.post(guild, userId, config.eod.cutoffBothText, config.eod.cutoffMode, 'Cutoff (no time-out, no EOD)');
     }
   }
 

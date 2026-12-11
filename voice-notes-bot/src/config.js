@@ -116,9 +116,6 @@ export const config = {
     cutoffBothText:
       env.EOD_CUTOFF_BOTH_TEXT ||
       "Hey {user}, you didn't post your time-out today, and your end-of-day report isn't in either. Please post your time-out in {attendance} and today's EOD report here in your channel. Thanks!",
-    cutoffTimeOutText:
-      env.EOD_CUTOFF_TIMEOUT_TEXT ||
-      "Hey {user}, you didn't post your time-out today. Please post it in {attendance}. Thanks!",
     reminderText:
       env.EOD_REMINDER_TEXT ||
       "Hey {user}, you've timed out but your end-of-day report isn't in yet. Please post today's EOD report here in your channel. Thanks!",
