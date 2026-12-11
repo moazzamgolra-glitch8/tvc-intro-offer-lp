@@ -1,4 +1,5 @@
 import { ChannelType, Client, Events, GatewayIntentBits, PermissionFlagsBits } from 'discord.js';
+import { copyLastNotes } from './copyNotes.js';
 import { generateDependencyReport } from '@discordjs/voice';
 import { checkConfig, config } from './config.js';
 import { MeetingSession } from './recorder.js';
@@ -119,6 +120,11 @@ client.once(Events.ClientReady, async (c) => {
     }
     const notes = guild.channels.cache.get(config.notesChannelId);
     if (notes) log(guild.id, `notes channel: #${notes.name}`);
+    if (config.copyNotesFrom && notes) {
+      await copyLastNotes(c, config.copyNotesFrom, config.notesChannelId, (m) => log(guild.id, m)).catch((err) =>
+        log(guild.id, `copy failed: ${err.message}`),
+      );
+    }
     await joinBusiestChannel(guild).catch((err) => log(guild.id, err.message));
   }
 });
