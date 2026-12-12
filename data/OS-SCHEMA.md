@@ -91,6 +91,31 @@ The voice-notes bot posts minutes in #meeting-notes. On each sync run:
 3. Never create a second task for an action that already has a `task` link.
 4. Leave out anything on the leave-out list below.
 
+## End-of-day reports close tasks (his ask, Dec 12)
+
+On each sync run, after saving a shift's `eod`, read each report item against
+the open tasks (`status` not "done") assigned to that person.
+
+1. Mark a task done only when an item clearly says that task is finished
+   ("done", "completed", "sent", "published", "live"). "Worked on", "started",
+   "following up" or "in progress" is not finished.
+   - Set `status` "done", `doneAt` the shift date, `updatedAt` and `syncAt` now,
+     and add to the end of `desc`:
+     `Marked done from <name>'s end-of-day report, <date>: <the item>`.
+   - This is the one case where the sync may change `status`.
+2. If an item finishes only one subtask, tick that subtask (`d: true`) and leave
+   the task open.
+3. If an item shows progress but not the finish, add
+   `From <name>'s end-of-day report, <date>: <the item>` to `desc` and leave
+   `status` alone.
+4. Leave a task alone when:
+   - it has other assignees and the report covers only that person's part;
+   - someone changed it in the OS after the report was posted (`updatedAt`
+     later than the report's `posted` time), since they may have reopened it;
+   - it waits on someone else (`waitingOn`) and the item doesn't say that
+     wait is over.
+5. When unsure, don't mark it done. Note it in `desc` instead.
+
 ## Who sees what (set in the page, not by the sync)
 
 - Moazzam (owner): everything.
