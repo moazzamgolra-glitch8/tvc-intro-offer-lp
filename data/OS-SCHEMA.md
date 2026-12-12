@@ -73,6 +73,34 @@ OS. Then update only `source`, `discordStatus`, `syncAt`, `srcKey` (and `desc`
 if unchanged by hand). Never overwrite `status`, `assignees`, `subtasks`, `due`,
 `priority` or comments there. Don't delete docs the snapshot no longer lists.
 
+## Meeting minutes become tasks (his ask, Dec 12)
+
+The voice-notes bot posts minutes in #meeting-notes. On each sync run:
+
+1. Save or update the meeting under `meetings/` (summary, decisions, minutes,
+   attendees who joined, `actions: [{t, who}]`).
+2. For each action item, look for an existing open task that is about the same
+   thing (same owner and same subject; titles need not match).
+   - If one exists: add the new context to the end of its `desc` as
+     `From the <meeting title> call, <date>: <what was said>`, set `syncAt`, and
+     link it with `task: <taskId>` on that action. Don't change its status,
+     assignees, due or priority.
+   - If none exists: create a task (`dc_` id from `minutes|<date>|<action text>`),
+     assigned to the action's owner, `source` naming the meeting, and link it the
+     same way.
+3. Never create a second task for an action that already has a `task` link.
+4. Leave out anything on the leave-out list below.
+
+## Who sees what (set in the page, not by the sync)
+
+- Moazzam (owner): everything.
+- Hayfa (co-founder): every task except Moazzam's own, all meetings in full, all
+  shifts; Games.
+- James: every teammate's task except Moazzam's and Hayfa's, his own meetings;
+  Games.
+- Everyone else: their own tasks, calls they joined (summary and their own items),
+  no shifts, no Games.
+
 ## Leave out
 
 - The founder equity agreement item, and anything about pay or payroll.
