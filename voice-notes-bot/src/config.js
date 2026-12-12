@@ -112,6 +112,11 @@ export const config = {
     cutoffMode: /^(on|dry-run)$/i.test(env.EOD_CUTOFF_REMINDERS || '') ? env.EOD_CUTOFF_REMINDERS.toLowerCase() : 'off',
     cutoffTime: /^\d{1,2}(:\d{2})?$/.test(env.EOD_CUTOFF_TIME || '') ? env.EOD_CUTOFF_TIME : '05:00',
     // The team's time zone as minutes from UTC. Pakistan is UTC+5 all year.
+    // Working days by the day the shift started (0 = Sunday ... 6 = Saturday).
+    // Default Monday to Friday: a Friday shift that ends after midnight still counts.
+    workDays: (env.EOD_WORK_DAYS || '1,2,3,4,5').split(',').map((d) => Number(d.trim())).filter((d) => d >= 0 && d <= 6),
+    // After a restart, run a cutoff check that was missed within this many hours.
+    cutoffCatchUpHours: num('EOD_CUTOFF_CATCHUP_HOURS', 12),
     utcOffsetMinutes: Number.isFinite(Number(env.EOD_UTC_OFFSET_MINUTES)) && env.EOD_UTC_OFFSET_MINUTES ? Number(env.EOD_UTC_OFFSET_MINUTES) : 300,
     cutoffBothText:
       env.EOD_CUTOFF_BOTH_TEXT ||

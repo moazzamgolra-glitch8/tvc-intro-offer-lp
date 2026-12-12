@@ -131,6 +131,7 @@ client.once(Events.ClientReady, async (c) => {
     if (notes) log(guild.id, `notes channel: #${notes.name}`);
     eod.describe(guild);
     eod.scheduleCutoff(guild);
+    eod.catchUpCutoff(guild).catch((err) => console.error('EOD cutoff catch-up failed:', err));
     if (config.copyNotesFrom && notes) {
       await copyLastNotes(c, config.copyNotesFrom, config.notesChannelId, (m) => log(guild.id, m)).catch((err) =>
         log(guild.id, `copy failed: ${err.message}`),

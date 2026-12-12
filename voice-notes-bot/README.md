@@ -99,3 +99,14 @@ Needs Node 22.12+ and ffmpeg on the PATH.
 
 - Discord doesn't officially support bots receiving voice. The `@discordjs/voice` library makes it work, including Discord's newer end-to-end voice encryption (DAVE), but a Discord change can break it until the library updates.
 - Only one bot can be in a server's voice at a time per bot account, so one call per server is recorded at once.
+
+### Working days only
+
+Both reminders go out only for shifts that start Monday to Friday (by the time-in, on the
+team's clock). A Friday shift that ends after midnight still counts, so the Saturday 5 AM
+check covers Friday. Change the days with `EOD_WORK_DAYS` (0 = Sunday ... 6 = Saturday,
+default `1,2,3,4,5`).
+
+When the bot starts up within `EOD_CUTOFF_CATCHUP_HOURS` (default 12) after a cutoff it
+missed, it runs that check then. The bot looks in each person's channel for its own earlier
+reminder, so a restart never sends the same reminder twice.

@@ -38,6 +38,19 @@ export function isEodReport(message) {
   return false;
 }
 
+// The weekday (0 = Sunday) of `ts` on the team's local clock.
+export function localWeekday(ts) {
+  return new Date(ts + config.eod.utcOffsetMinutes * 60000).getUTCDay();
+}
+
+// Shifts run from the afternoon past midnight, so a shift belongs to the day it
+// started on: the time-in, or a few hours before a late-night time-out.
+export function isWorkShift(shiftStartTs) {
+  return config.eod.workDays.includes(localWeekday(shiftStartTs));
+}
+
+const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
 export class EodReminder {
   constructor(client, log) {
     this.client = client;
@@ -109,6 +122,18 @@ export class EodReminder {
     return null;
   }
 
+  // True when the bot already posted a reminder (text starting like `template`)
+  // tagging this person in their channel since `since`. Survives restarts.
+  async alreadySent(guild, userId, template, since) {
+    const ch = guild.channels.cache.get(config.eod.channels[userId]);
+    if (!ch?.isTextBased?.()) return false;
+    const marker = template.split('{user}').pop().slice(0, 40).trim();
+    const msgs = await messagesSince(ch, since);
+    return msgs.some(
+      (m) => m.author.id === this.client.user?.id && m.content.includes(`<@${userId}>`) && m.content.includes(marker),
+    );
+  }
+
   async post(guild, userId, template, mode, label) {
     const channelId = config.eod.channels[userId];
     const target = guild.channels.cache.get(channelId);
@@ -141,6 +166,21 @@ export class EodReminder {
     return next.getTime() - now;
   }
 
+  // The most recent cutoff time at or before `now`.
+  lastCutoff(now = Date.now()) {
+    return now + this.msUntilCutoff(now) - 24 * HOUR;
+  }
+
+  // On start-up, run a cutoff check that was missed (the bot was off or not
+  // yet deployed at the cutoff). People already messaged are not messaged again.
+  async catchUpCutoff(guild, now = Date.now()) {
+    if (!this.cutoffEnabled()) return;
+    const last = this.lastCutoff(now);
+    if (now - last > config.eod.cutoffCatchUpHours * HOUR) return;
+    this.log(`EOD cutoff check: catching up the ${config.eod.cutoffTime} check from ${Math.round((now - last) / 60000)} min ago`);
+    await this.runCutoff(guild, last);
+  }
+
   scheduleCutoff(guild) {
     if (!this.cutoffEnabled()) return this.log('EOD cutoff check: off');
     clearTimeout(this.cutoffTimer);
@@ -152,22 +192,28 @@ export class EodReminder {
     }, wait);
   }
 
-  async runCutoff(guild, now = Date.now()) {
+  // `cutoff` is the cutoff moment being checked (now, or an earlier missed one).
+  async runCutoff(guild, cutoff = Date.now()) {
     const att = guild.channels.cache.get(config.eod.attendanceChannelId);
     if (!att) return this.log('EOD cutoff: attendance channel not visible to the bot');
-    const since = now - config.eod.maxShiftHours * HOUR;
-    const recent = await messagesSince(att, since); // newest first
+    const since = cutoff - config.eod.maxShiftHours * HOUR;
+    const recent = await messagesSince(att, since); // newest first, up to now
     for (const userId of Object.keys(config.eod.channels)) {
       if (config.eod.exemptUserIds.includes(userId)) continue;
       const mine = recent.filter((m) => m.author.id === userId);
-      const timeIn = mine.find((m) => matches(config.eod.timeInPattern, m.content));
+      const timeIn = mine.find((m) => m.createdTimestamp <= cutoff && matches(config.eod.timeInPattern, m.content));
       if (!timeIn) continue; // didn't work this shift
+      if (!isWorkShift(timeIn.createdTimestamp)) {
+        this.log(`Cutoff: ${userId} worked a ${DAY_NAMES[localWeekday(timeIn.createdTimestamp)]} shift; weekends are skipped`);
+        continue;
+      }
       const timedOut = mine.some(
         (m) => m.createdTimestamp > timeIn.createdTimestamp && matches(config.eod.timeOutPattern, m.content),
       );
       if (timedOut) continue; // the time-out reminder already covers them
       const report = await this.findReport(guild, userId, timeIn.createdTimestamp);
       if (report) continue; // only people missing both get the 5 AM message
+      if (await this.alreadySent(guild, userId, config.eod.cutoffBothText, timeIn.createdTimestamp)) continue;
       await this.post(guild, userId, config.eod.cutoffBothText, config.eod.cutoffMode, 'Cutoff (no time-out, no EOD)');
     }
   }
@@ -177,12 +223,18 @@ export class EodReminder {
     const name = timeOut.member?.displayName ?? timeOut.author.username;
     const guild = timeOut.guild;
     const since = await this.shiftStart(timeOut);
+    if (!isWorkShift(since)) {
+      return this.log(`EOD: ${name} timed out of a ${DAY_NAMES[localWeekday(since)]} shift; weekends are skipped`);
+    }
 
     const report = await this.findReport(guild, userId, since);
     if (report) return this.log(`EOD: ${name} posted a report in #${report.channel.name}; no reminder`);
 
     // One reminder per shift, even if they post their time-out twice.
-    if (Date.now() - (this.remindedAt.get(userId) ?? 0) < 8 * HOUR) {
+    if (
+      Date.now() - (this.remindedAt.get(userId) ?? 0) < 8 * HOUR ||
+      (await this.alreadySent(guild, userId, config.eod.reminderText, since))
+    ) {
       return this.log(`EOD: ${name} was already reminded this shift`);
     }
     const target = guild.channels.cache.get(config.eod.channels[userId]);
