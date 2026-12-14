@@ -74,34 +74,35 @@
   #tvct-root.is-locked .tvct-nav__dot { background: #7AD9A6; animation: none; }
 
   /* ---------- hero + the ticket ---------- */
-  #tvct-root .tvct-hero { padding: 120px 0 70px; text-align: center; }
-  #tvct-root .tvct-h1 { font-family: var(--tvc-display); font-weight: 900; font-size: 62px; line-height: 1; letter-spacing: -.025em; text-transform: uppercase; margin-top: 22px; text-wrap: balance; }
-  #tvct-root .tvct-hero__sub { max-width: 560px; margin: 18px auto 0; font-size: 17px; line-height: 27px; color: var(--tvc-ink-soft); }
+  #tvct-root .tvct-hero { padding: 100px 0 36px; }
+  #tvct-root .tvct-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) 560px; gap: 36px; align-items: center; }
+  #tvct-root .tvct-h1 { font-family: var(--tvc-display); font-weight: 900; font-size: 44px; line-height: 1; letter-spacing: -.025em; text-transform: uppercase; margin-top: 16px; text-wrap: balance; }
+  #tvct-root .tvct-hero__sub { max-width: 440px; margin: 14px 0 0; font-size: 16px; line-height: 25px; color: var(--tvc-ink-soft); }
   #tvct-root .tvct-hero__sub b { color: var(--tvc-ink); }
 
-  #tvct-root .tvct-ticket { position: relative; display: grid; grid-template-columns: 1fr 230px; max-width: 760px; margin: 44px auto 0; text-align: left; filter: drop-shadow(0 10px 24px rgba(76,52,129,.16)); animation: tvct-print 1s var(--tvc-ease) .35s both; }
+  #tvct-root .tvct-ticket { position: relative; display: grid; grid-template-columns: 1fr 170px; margin: 0; text-align: left; filter: drop-shadow(0 10px 24px rgba(76,52,129,.16)); animation: tvct-print 1s var(--tvc-ease) .35s both; }
   @keyframes tvct-print { from { opacity: 0; transform: translate3d(0, 40px, 0) rotate(2deg); } to { opacity: 1; transform: none; } }
   #tvct-root .tvct-ticket__main, #tvct-root .tvct-ticket__stub { background: #FFFFFF; position: relative; }
-  #tvct-root .tvct-ticket__main { border-radius: 20px 0 0 20px; padding: 26px 30px 24px; -webkit-mask: radial-gradient(circle 14px at 100% 0, transparent 13.5px, #000 14px) top / 100% 51% no-repeat, radial-gradient(circle 14px at 100% 100%, transparent 13.5px, #000 14px) bottom / 100% 51% no-repeat; mask: radial-gradient(circle 14px at 100% 0, transparent 13.5px, #000 14px) top / 100% 51% no-repeat, radial-gradient(circle 14px at 100% 100%, transparent 13.5px, #000 14px) bottom / 100% 51% no-repeat; }
-  #tvct-root .tvct-ticket__stub { border-radius: 0 20px 20px 0; padding: 24px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; border-left: 2px dashed #DCCBD6; -webkit-mask: radial-gradient(circle 14px at 0 0, transparent 13.5px, #000 14px) top / 100% 51% no-repeat, radial-gradient(circle 14px at 0 100%, transparent 13.5px, #000 14px) bottom / 100% 51% no-repeat; mask: radial-gradient(circle 14px at 0 0, transparent 13.5px, #000 14px) top / 100% 51% no-repeat, radial-gradient(circle 14px at 0 100%, transparent 13.5px, #000 14px) bottom / 100% 51% no-repeat; }
+  #tvct-root .tvct-ticket__main { border-radius: 20px 0 0 20px; padding: 22px 26px 20px; -webkit-mask: radial-gradient(circle 14px at 100% 0, transparent 13.5px, #000 14px) top / 100% 51% no-repeat, radial-gradient(circle 14px at 100% 100%, transparent 13.5px, #000 14px) bottom / 100% 51% no-repeat; mask: radial-gradient(circle 14px at 100% 0, transparent 13.5px, #000 14px) top / 100% 51% no-repeat, radial-gradient(circle 14px at 100% 100%, transparent 13.5px, #000 14px) bottom / 100% 51% no-repeat; }
+  #tvct-root .tvct-ticket__stub { border-radius: 0 20px 20px 0; padding: 20px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; border-left: 2px dashed #DCCBD6; -webkit-mask: radial-gradient(circle 14px at 0 0, transparent 13.5px, #000 14px) top / 100% 51% no-repeat, radial-gradient(circle 14px at 0 100%, transparent 13.5px, #000 14px) bottom / 100% 51% no-repeat; mask: radial-gradient(circle 14px at 0 0, transparent 13.5px, #000 14px) top / 100% 51% no-repeat, radial-gradient(circle 14px at 0 100%, transparent 13.5px, #000 14px) bottom / 100% 51% no-repeat; }
   #tvct-root .tvct-ticket__k { font-family: var(--tvc-display); font-weight: 800; font-size: 11px; letter-spacing: .14em; color: var(--tvc-rose); }
-  #tvct-root .tvct-ticket__t { font-family: var(--tvc-display); font-weight: 900; font-size: 30px; line-height: 1.05; text-transform: uppercase; margin-top: 6px; }
-  #tvct-root .tvct-ticket__rows { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 6px 28px; margin-top: 18px; }
+  #tvct-root .tvct-ticket__t { font-family: var(--tvc-display); font-weight: 900; font-size: 26px; line-height: 1.05; text-transform: uppercase; margin-top: 6px; }
+  #tvct-root .tvct-ticket__rows { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 6px 20px; margin-top: 14px; }
   #tvct-root .tvct-ticket__rows dt { font-family: var(--tvc-display); font-weight: 800; font-size: 10.5px; letter-spacing: .12em; color: var(--tvc-neg); text-transform: uppercase; }
-  #tvct-root .tvct-ticket__rows dd { margin: 2px 0 0; font-weight: 600; font-size: 15px; }
-  #tvct-root .tvct-ticket__who { display: flex; align-items: center; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 2px dashed #E8DDE3; font-size: 13.5px; color: var(--tvc-muted); }
+  #tvct-root .tvct-ticket__rows dd { margin: 2px 0 0; font-weight: 600; font-size: 14px; white-space: nowrap; }
+  #tvct-root .tvct-ticket__who { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 2px dashed #E8DDE3; font-size: 13px; color: var(--tvc-muted); }
   #tvct-root .tvct-ticket__who b { color: var(--tvc-ink); }
   #tvct-root .tvct-ticket__av { width: 34px; height: 34px; border-radius: 50%; background: var(--tvc-gradient); color: #FFFFFF; font-family: var(--tvc-display); font-weight: 900; font-size: 13px; display: flex; align-items: center; justify-content: center; flex: none; }
   /* the stamp: rose outline until all three are done, then a black sticker */
-  #tvct-root .tvct-stamp { position: relative; width: 150px; height: 150px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border: 3px dashed var(--tvc-rose); color: var(--tvc-rose); transform: rotate(-8deg); transition: border-color .3s; }
-  #tvct-root .tvct-stamp__n { font-family: var(--tvc-display); font-weight: 900; font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
+  #tvct-root .tvct-stamp { position: relative; width: 122px; height: 122px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border: 3px dashed var(--tvc-rose); color: var(--tvc-rose); transform: rotate(-8deg); transition: border-color .3s; }
+  #tvct-root .tvct-stamp__n { font-family: var(--tvc-display); font-weight: 900; font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
   #tvct-root .tvct-stamp__l { font-family: var(--tvc-display); font-weight: 800; font-size: 11px; line-height: 14px; letter-spacing: .1em; text-transform: uppercase; margin-top: 4px; }
   #tvct-root .tvct-stamp svg.tvct-ring { position: absolute; inset: -9px; width: calc(100% + 18px); height: calc(100% + 18px); transform: rotate(-90deg); }
   #tvct-root .tvct-ring circle { fill: none; stroke-width: 5; stroke-linecap: round; }
   #tvct-root .tvct-ring__track { stroke: transparent; }
   #tvct-root .tvct-ring__fill { stroke: var(--tvc-plum); transition: stroke-dashoffset .8s var(--tvc-ease); }
   #tvct-root .tvct-sealed { position: absolute; inset: 0; border-radius: 50%; background: #000000; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 6px 6px 0 var(--tvc-rose); opacity: 0; transform: scale(2.4) rotate(14deg); pointer-events: none; }
-  #tvct-root .tvct-sealed b { font-family: var(--tvc-display); font-weight: 900; font-size: 20px; line-height: 1.05; text-transform: uppercase; }
+  #tvct-root .tvct-sealed b { font-family: var(--tvc-display); font-weight: 900; font-size: 17px; line-height: 1.05; text-transform: uppercase; }
   #tvct-root .tvct-sealed span { font-family: var(--tvc-display); font-weight: 800; font-size: 11px; letter-spacing: .1em; color: var(--tvc-pink); margin-top: 4px; }
   #tvct-root.is-locked .tvct-stamp { border-color: transparent; }
   #tvct-root.is-locked .tvct-sealed { animation: tvct-stamp .5s cubic-bezier(.5, 0, .75, 0) forwards; }
@@ -109,21 +110,23 @@
   #tvct-root .tvct-stub__note { font-size: 12px; line-height: 17px; color: var(--tvc-muted); text-align: center; }
 
   /* ---------- lock it in: three tickable rows, one open at a time ---------- */
-  #tvct-root .tvct-lock { padding: 90px 0 80px; background: #FFFFFF; }
+  #tvct-root .tvct-lock { padding: 32px 0 80px; background: #FFFFFF; }
+  #tvct-root .tvct-lock .tvct-h2 { font-size: 32px; }
   #tvct-root .tvct-lock__head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; }
-  #tvct-root .tvct-lock__lead { margin-top: 12px; font-size: 16px; line-height: 26px; color: var(--tvc-muted); max-width: 520px; }
+  #tvct-root .tvct-lock__lead { margin-top: 6px; font-size: 15px; line-height: 22px; color: var(--tvc-muted); max-width: 520px; }
   #tvct-root .tvct-meter { min-width: 220px; }
   #tvct-root .tvct-meter__t { display: flex; justify-content: space-between; font-family: var(--tvc-display); font-weight: 800; font-size: 13px; }
   #tvct-root .tvct-meter__t span { color: var(--tvc-plum); font-variant-numeric: tabular-nums; }
   #tvct-root .tvct-meter__bar { margin-top: 8px; height: 10px; border-radius: 10px; background: var(--tvc-cream); overflow: hidden; }
   #tvct-root .tvct-meter__bar i { display: block; height: 100%; width: 0; border-radius: 10px; background: var(--tvc-gradient); transition: width .8s var(--tvc-ease); }
-  #tvct-root .tvct-tasks { margin-top: 34px; display: flex; flex-direction: column; gap: 14px; }
-  #tvct-root .tvct-task { border-radius: 18px; background: var(--tvc-cream); border: 2px solid transparent; transition: border-color .3s, background-color .3s, box-shadow .4s var(--tvc-ease), transform .4s var(--tvc-ease); }
-  #tvct-root .tvct-task.is-open { background: #FFFFFF; border-color: var(--tvc-ink); box-shadow: 6px 6px 0 var(--tvc-ink); transform: translate(-3px, -3px); }
-  #tvct-root .tvct-task.is-done:not(.is-open) { background: #FFFFFF; border-color: var(--tvc-line); }
-  #tvct-root .tvct-task__head { width: 100%; display: flex; align-items: center; gap: 16px; padding: 18px 22px; text-align: left; }
+  #tvct-root .tvct-tasks { margin-top: 20px; display: flex; flex-direction: column; gap: 18px; }
+  #tvct-root .tvct-task { border-radius: 18px; background: #FFFFFF; border: 2px solid var(--tvc-line); transition: border-color .3s, box-shadow .45s var(--tvc-ease), transform .45s var(--tvc-ease); }
+  #tvct-root .tvct-task.is-next { border-color: var(--tvc-ink); box-shadow: 6px 6px 0 var(--tvc-ink); transform: translate(-3px, -3px); }
+  #tvct-root .tvct-task.is-done { background: var(--tvc-cream); }
+  #tvct-root .tvct-task__head { display: flex; align-items: center; gap: 16px; padding: 18px 22px 14px; }
   #tvct-root .tvct-task__n { width: 42px; height: 42px; flex: none; border-radius: 10px; background: #000000; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: var(--tvc-display); font-weight: 900; font-size: 15px; box-shadow: 3px 3px 0 var(--tvc-rose); transform: rotate(-4deg); transition: background .3s, transform .45s var(--tvc-spring); }
-  #tvct-root .tvct-task:hover .tvct-task__n { transform: rotate(-8deg) scale(1.06); }
+  #tvct-root .tvct-task.is-next .tvct-task__n { animation: tvct-nudge 2.4s var(--tvc-ease) infinite; }
+  @keyframes tvct-nudge { 0%, 70%, 100% { transform: rotate(-4deg); } 80% { transform: rotate(-12deg) scale(1.08); } 90% { transform: rotate(3deg); } }
   #tvct-root .tvct-task.is-done .tvct-task__n { background: var(--tvc-rose); box-shadow: 3px 3px 0 #000000; }
   #tvct-root .tvct-task__n svg { width: 20px; height: 20px; }
   #tvct-root .tvct-task__txt { flex: 1; min-width: 0; }
@@ -131,12 +134,8 @@
   #tvct-root .tvct-task.is-done .tvct-task__t { text-decoration: line-through; text-decoration-color: var(--tvc-rose); text-decoration-thickness: 3px; }
   #tvct-root .tvct-task__s { display: block; font-size: 14px; color: var(--tvc-muted); margin-top: 2px; }
   #tvct-root .tvct-task__tag { flex: none; font-family: var(--tvc-display); font-weight: 800; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 6px 11px; border-radius: 30px; background: var(--tvc-blush); color: var(--tvc-indigo); }
+  #tvct-root .tvct-task.is-next .tvct-task__tag { background: var(--tvc-rose); color: #FFFFFF; }
   #tvct-root .tvct-task.is-done .tvct-task__tag { background: #000000; color: #FFFFFF; }
-  #tvct-root .tvct-task__chev { width: 22px; height: 22px; flex: none; color: var(--tvc-muted); transition: transform .4s var(--tvc-ease); }
-  #tvct-root .tvct-task.is-open .tvct-task__chev { transform: rotate(180deg); }
-  #tvct-root .tvct-task__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--tvc-ease); }
-  #tvct-root .tvct-task.is-open .tvct-task__body { grid-template-rows: 1fr; }
-  #tvct-root .tvct-task__body > div { overflow: hidden; }
   #tvct-root .tvct-task__in { padding: 0 22px 22px 80px; display: flex; flex-direction: column; gap: 16px; }
   #tvct-root .tvct-task__in p { font-size: 15.5px; line-height: 25px; color: var(--tvc-ink-soft); }
   #tvct-root .tvct-task__in p b { color: var(--tvc-ink); }
@@ -221,7 +220,13 @@
   #tvct-root .tvct-footer span:last-child { color: rgba(255,255,255,.7); }
   #tvct-root .tvct-confetti { position: fixed; inset: 0; pointer-events: none; z-index: 80; }
 
+  @media (max-width: 1000px) {
+    #tvct-root .tvct-hero__grid { grid-template-columns: minmax(0, 1fr) 520px; gap: 28px; }
+    #tvct-root .tvct-h1 { font-size: 38px; }
+  }
   @media (max-width: 900px) {
+    #tvct-root .tvct-hero__grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    #tvct-root .tvct-ticket { max-width: 620px; }
     #tvct-root .tvct-flips { grid-template-columns: 1fr 1fr; }
     #tvct-root .tvct-know__grid { grid-template-columns: 1fr; }
   }
@@ -230,23 +235,33 @@
     #tvct-root .tvct-nav { top: 12px; gap: 12px; padding: 6px 16px 6px 6px; }
     #tvct-root .tvct-nav img { width: 36px; height: 36px; }
     #tvct-root .tvct-nav__status { font-size: 12px; }
-    #tvct-root .tvct-hero { padding: 96px 0 54px; }
-    #tvct-root .tvct-h1 { font-size: 38px; }
-    #tvct-root .tvct-hero__sub { font-size: 15.5px; line-height: 25px; }
-    #tvct-root .tvct-ticket { grid-template-columns: 1fr; margin-top: 34px; }
-    #tvct-root .tvct-ticket__main { border-radius: 20px 20px 0 0; padding: 22px 20px; -webkit-mask: radial-gradient(circle 14px at 0 100%, transparent 13.5px, #000 14px) left / 51% 100% no-repeat, radial-gradient(circle 14px at 100% 100%, transparent 13.5px, #000 14px) right / 51% 100% no-repeat; mask: radial-gradient(circle 14px at 0 100%, transparent 13.5px, #000 14px) left / 51% 100% no-repeat, radial-gradient(circle 14px at 100% 100%, transparent 13.5px, #000 14px) right / 51% 100% no-repeat; }
-    #tvct-root .tvct-ticket__stub { border-radius: 0 0 20px 20px; border-left: 0; border-top: 2px dashed #DCCBD6; flex-direction: row; justify-content: flex-start; padding: 18px 20px; -webkit-mask: radial-gradient(circle 14px at 0 0, transparent 13.5px, #000 14px) left / 51% 100% no-repeat, radial-gradient(circle 14px at 100% 0, transparent 13.5px, #000 14px) right / 51% 100% no-repeat; mask: radial-gradient(circle 14px at 0 0, transparent 13.5px, #000 14px) left / 51% 100% no-repeat, radial-gradient(circle 14px at 100% 0, transparent 13.5px, #000 14px) right / 51% 100% no-repeat; }
-    #tvct-root .tvct-stamp { width: 104px; height: 104px; flex: none; }
-    #tvct-root .tvct-stamp__n { font-size: 28px; }
-    #tvct-root .tvct-stamp__l { font-size: 9.5px; line-height: 12px; }
-    #tvct-root .tvct-sealed b { font-size: 15px; }
-    #tvct-root .tvct-stub__note { text-align: left; }
-    #tvct-root .tvct-ticket__t { font-size: 24px; }
-    #tvct-root .tvct-ticket__rows { grid-template-columns: 1fr 1fr; }
-    #tvct-root .tvct-lock { padding: 64px 0; }
+    #tvct-root .tvct-hero { padding: 80px 0 26px; }
+    #tvct-root .tvct-chip-eye { font-size: 11px; padding: 6px 12px; }
+    #tvct-root .tvct-h1 { font-size: 29px; margin-top: 12px; }
+    #tvct-root .tvct-hero__sub { font-size: 14.5px; line-height: 22px; margin-top: 10px; }
+    #tvct-root .tvct-hero__grid { gap: 18px; }
+    #tvct-root .tvct-ticket { grid-template-columns: 1fr 100px; }
+    #tvct-root .tvct-ticket__main { padding: 14px 16px; }
+    #tvct-root .tvct-ticket__stub { padding: 12px 8px; }
+    #tvct-root .tvct-ticket__k { font-size: 9px; letter-spacing: .08em; }
+    #tvct-root .tvct-ticket__t { font-size: 16px; margin-top: 4px; }
+    #tvct-root .tvct-ticket__t br { display: none; }
+    #tvct-root .tvct-ticket__rows { grid-template-columns: auto auto; gap: 4px 16px; margin-top: 10px; }
+    #tvct-root .tvct-ticket__rows > div:nth-child(3), #tvct-root .tvct-ticket__who, #tvct-root .tvct-stub__note { display: none; }
+    #tvct-root .tvct-ticket__rows dd { font-size: 13px; }
+    #tvct-root .tvct-stamp { width: 82px; height: 82px; flex: none; border-width: 2px; }
+    #tvct-root .tvct-stamp svg.tvct-ring { inset: -7px; width: calc(100% + 14px); height: calc(100% + 14px); }
+    #tvct-root .tvct-stamp__n { font-size: 22px; }
+    #tvct-root .tvct-stamp__l { font-size: 8px; line-height: 10px; }
+    #tvct-root .tvct-sealed b { font-size: 12px; }
+    #tvct-root .tvct-sealed span { font-size: 7.5px; }
+    #tvct-root .tvct-lock { padding: 28px 0 60px; }
+    #tvct-root .tvct-lock__lead, #tvct-root .tvct-meter { display: none; }
+    #tvct-root .tvct-tasks { margin-top: 16px; gap: 16px; }
     #tvct-root .tvct-lock__head { grid-template-columns: 1fr; }
-    #tvct-root .tvct-h2 { font-size: 30px; }
-    #tvct-root .tvct-task__head { padding: 16px; gap: 12px; }
+    #tvct-root .tvct-h2 { font-size: 26px; }
+    #tvct-root .tvct-lock .tvct-h2 { font-size: 22px; }
+    #tvct-root .tvct-task__head { padding: 14px 16px 12px; gap: 12px; }
     #tvct-root .tvct-task__n { width: 36px; height: 36px; font-size: 13px; }
     #tvct-root .tvct-task__t { font-size: 16.5px; }
     #tvct-root .tvct-task__tag { display: none; }
@@ -280,14 +295,17 @@
   <!-- HERO + TICKET -->
   <section class="tvct-hero tvct-dots">
     <div class="tvct-wrap">
+      <div class="tvct-hero__grid">
+      <div>
       <span class="tvct-chip-eye tvct-rise">Your call is booked</span>
       <h1 class="tvct-h1 tvct-rise" style="--dl:100ms">You're on James's calendar<span id="tvctName"></span>.</h1>
-      <p class="tvct-hero__sub tvct-rise" style="--dl:200ms">Your slot is held, not locked. <b>Three quick things below lock it in</b> and make sure the 30 minutes pay off for your brand.</p>
+      <p class="tvct-hero__sub tvct-rise" style="--dl:200ms">Your slot is held, not locked yet. <b>Start with James's 2-minute video below</b>, then put the call on your calendar.</p>
+      </div>
 
       <div class="tvct-ticket" aria-label="Your call">
         <div class="tvct-ticket__main">
           <p class="tvct-ticket__k">THE VIRAL CIRCLE · ADMIT ONE BRAND</p>
-          <p class="tvct-ticket__t">Creator community<br>mapping call</p>
+          <p class="tvct-ticket__t">Creator community<br> mapping call</p>
           <dl class="tvct-ticket__rows">
             <div><dt>Length</dt><dd>30 minutes</dd></div>
             <div><dt>Format</dt><dd>Video call</dd></div>
@@ -305,6 +323,7 @@
           <p class="tvct-stub__note" id="tvctStubNote">Finish the 3 steps below to lock this in.</p>
         </div>
       </div>
+      </div>
     </div>
   </section>
 
@@ -315,7 +334,7 @@
         <div>
           <p class="tvct-eye">Lock it in</p>
           <h2 class="tvct-h2">Three things. <em>Five minutes.</em></h2>
-          <p class="tvct-lock__lead">Tick each one off as you go. Brands who do all three get a sharper plan on the call.</p>
+          <p class="tvct-lock__lead">Brands who do all three get a sharper plan on the call.</p>
         </div>
         <div class="tvct-meter" aria-hidden="true">
           <p class="tvct-meter__t">Progress <span id="tvctMeterN">0 of 3</span></p>
@@ -325,33 +344,14 @@
 
       <div class="tvct-tasks" id="tvctTasks">
 
-        <!-- 1: the invite -->
-        <div class="tvct-task is-open" data-task="invite" data-rv>
-          <button type="button" class="tvct-task__head" aria-expanded="true" aria-controls="tvctT1" id="tvctH1">
+        <!-- 1: the video -->
+        <div class="tvct-task" data-task="video" data-rv>
+          <div class="tvct-task__head" id="tvctH1">
             <span class="tvct-task__n" aria-hidden="true">01</span>
-            <span class="tvct-task__txt"><span class="tvct-task__t">Say yes to the calendar invite</span><span class="tvct-task__s">This is the click that locks your slot.</span></span>
-            <span class="tvct-task__tag">Do first</span>
-            <svg class="tvct-task__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div class="tvct-task__body" id="tvctT1" role="region" aria-labelledby="tvctH1"><div><div class="tvct-task__in">
-            <p>Look for an email from <b>The Viral Circle</b> with the calendar invite, and click <b>Yes</b> (or Accept). A "maybe" doesn't hold the slot. Not there? Check spam and promotions.</p>
-            <div class="tvct-task__btns">
-              <a class="tvct-btn tvct-btn--line" href="https://mail.google.com/mail/u/0/#search/The+Viral+Circle" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Open Gmail</a>
-              <a class="tvct-btn tvct-btn--line" href="https://outlook.live.com/mail/0/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Open Outlook</a>
-              <button type="button" class="tvct-btn tvct-btn--grad" data-done="invite">I said yes <span aria-hidden="true">✓</span></button>
-            </div>
-          </div></div></div>
-        </div>
-
-        <!-- 2: the video -->
-        <div class="tvct-task" data-task="video" data-rv style="--dl:80ms">
-          <button type="button" class="tvct-task__head" aria-expanded="false" aria-controls="tvctT2" id="tvctH2">
-            <span class="tvct-task__n" aria-hidden="true">02</span>
-            <span class="tvct-task__txt"><span class="tvct-task__t">Watch James's pre-call video</span><span class="tvct-task__s">What the call is, and what he'll look at in your shop.</span></span>
-            <span class="tvct-task__tag">2 min</span>
-            <svg class="tvct-task__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div class="tvct-task__body" id="tvctT2" role="region" aria-labelledby="tvctH2"><div><div class="tvct-task__in">
+            <span class="tvct-task__txt"><span class="tvct-task__t">Watch James's 2-minute video</span><span class="tvct-task__s">What the call is, and what he'll look at in your shop.</span></span>
+            <span class="tvct-task__tag">Start here</span>
+          </div>
+          <div class="tvct-task__in" id="tvctT1" role="group" aria-labelledby="tvctH1">
             <div class="tvct-video" id="tvctVideoBox">
               <video id="tvctVideo" playsinline preload="metadata" hidden></video>
               <button type="button" class="tvct-sound" id="tvctSound" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4Z"/></svg>Tap for sound</button>
@@ -360,18 +360,35 @@
             <div class="tvct-task__btns">
               <button type="button" class="tvct-btn tvct-btn--grad" data-done="video">I've watched it <span aria-hidden="true">✓</span></button>
             </div>
-          </div></div></div>
+          </div>
+        </div>
+
+        <!-- 2: the calendar -->
+        <div class="tvct-task" data-task="invite" data-rv style="--dl:80ms">
+          <div class="tvct-task__head" id="tvctH2">
+            <span class="tvct-task__n" aria-hidden="true">02</span>
+            <span class="tvct-task__txt"><span class="tvct-task__t">Add the call to your Google Calendar</span><span class="tvct-task__s">This is the click that locks your slot.</span></span>
+            <span class="tvct-task__tag">Locks your slot</span>
+          </div>
+          <div class="tvct-task__in" id="tvctT2" role="group" aria-labelledby="tvctH2">
+            <p>Open the invite email from <b>The Viral Circle</b> and click <b>Yes</b>. That puts the call on your Google Calendar with the video link. A "maybe" doesn't hold the slot. Not there? Check spam and promotions.</p>
+            <div class="tvct-task__btns">
+              <a class="tvct-btn tvct-btn--line" href="https://mail.google.com/mail/u/0/#search/The+Viral+Circle" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Open Gmail</a>
+              <a class="tvct-btn tvct-btn--line" href="https://outlook.live.com/mail/0/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Open Outlook</a>
+              <a class="tvct-btn tvct-btn--line" href="https://calendar.google.com/calendar/r" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Open Google Calendar</a>
+              <button type="button" class="tvct-btn tvct-btn--grad" data-done="invite">It's on my calendar <span aria-hidden="true">✓</span></button>
+            </div>
+          </div>
         </div>
 
         <!-- 3: what to bring -->
         <div class="tvct-task" data-task="bring" data-rv style="--dl:160ms">
-          <button type="button" class="tvct-task__head" aria-expanded="false" aria-controls="tvctT3" id="tvctH3">
+          <div class="tvct-task__head" id="tvctH3">
             <span class="tvct-task__n" aria-hidden="true">03</span>
             <span class="tvct-task__txt"><span class="tvct-task__t">Get your numbers ready</span><span class="tvct-task__s">Tick off what you'll have open on the call.</span></span>
             <span class="tvct-task__tag">4 items</span>
-            <svg class="tvct-task__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div class="tvct-task__body" id="tvctT3" role="region" aria-labelledby="tvctH3"><div><div class="tvct-task__in">
+          </div>
+          <div class="tvct-task__in" id="tvctT3" role="group" aria-labelledby="tvctH3">
             <div class="tvct-bring" id="tvctBring">
               <button type="button" aria-pressed="false" data-item="dash"><i><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></i>Your TikTok Shop dashboard, open</button>
               <button type="button" aria-pressed="false" data-item="samples"><i><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></i>Samples sent in the last 2 months</button>
@@ -379,7 +396,7 @@
               <button type="button" aria-pressed="false" data-item="quiet"><i><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></i>A quiet spot, not driving</button>
             </div>
             <p class="tvct-mini">Everything ticked? This step marks itself done.</p>
-          </div></div></div>
+          </div>
         </div>
       </div>
 
@@ -552,28 +569,20 @@
     var done = {};
     try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { done = {}; }
     var tasks = $('.tvct-task');
-    var ORDER = ['invite', 'video', 'bring'];
+    var ORDER = ['video', 'invite', 'bring'];
     var ring = document.getElementById('tvctRing'), stampN = document.getElementById('tvctStampN');
     var meterN = document.getElementById('tvctMeterN'), meterBar = document.getElementById('tvctMeterBar');
     var doneBox = document.getElementById('tvctDone'), navText = document.getElementById('tvctNavText'), stubNote = document.getElementById('tvctStubNote');
     var wasLocked = null;
 
-    function open(task) {
-      tasks.forEach(function (t) {
-        var on = t === task && !t.classList.contains('is-open');
-        if (t === task) on = !t.classList.contains('is-open');
-        else on = false;
-        t.classList.toggle('is-open', on);
-        t.querySelector('.tvct-task__head').setAttribute('aria-expanded', on ? 'true' : 'false');
-      });
-    }
-    function openNext() {
-      for (var i = 0; i < ORDER.length; i++) if (!done[ORDER[i]]) { var t = root.querySelector('[data-task="' + ORDER[i] + '"]'); if (!t.classList.contains('is-open')) open(t); return; }
-      tasks.forEach(function (t) { t.classList.remove('is-open'); t.querySelector('.tvct-task__head').setAttribute('aria-expanded', 'false'); });
+    function nextTask() {
+      for (var i = 0; i < ORDER.length; i++) if (!done[ORDER[i]]) return root.querySelector('[data-task="' + ORDER[i] + '"]');
+      return null;
     }
     function paint() {
       var n = ORDER.filter(function (k) { return done[k]; }).length;
-      tasks.forEach(function (t) { t.classList.toggle('is-done', !!done[t.getAttribute('data-task')]); });
+      var nx = nextTask();
+      tasks.forEach(function (t) { t.classList.toggle('is-done', !!done[t.getAttribute('data-task')]); t.classList.toggle('is-next', t === nx); var tg = t.querySelector('.tvct-task__tag'); if (!tg.getAttribute('data-l')) tg.setAttribute('data-l', tg.textContent); tg.textContent = done[t.getAttribute('data-task')] ? 'Done' : tg.getAttribute('data-l'); });
       ring.setAttribute('stroke-dashoffset', String(502.7 * (1 - n / 3)));
       stampN.textContent = n + '/3';
       meterN.textContent = n + ' of 3';
@@ -591,9 +600,9 @@
       try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
       try { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'TVC_ThankYouStep', step: k }); } catch (e) {}
       paint();
-      if (done[k]) setTimeout(openNext, reduceMotion ? 0 : 450);
+      var nx = nextTask();
+      if (done[k] && nx) setTimeout(function () { var r = nx.getBoundingClientRect(); if (r.top > innerHeight * .7 || r.top < 0) nx.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); }, reduceMotion ? 0 : 450);
     }
-    tasks.forEach(function (t) { t.querySelector('.tvct-task__head').addEventListener('click', function () { open(t); }); });
     $('[data-done]').forEach(function (b) { b.addEventListener('click', function () { mark(b.getAttribute('data-done')); }); });
 
     /* the bring-list ticks itself done when all four are pressed */
@@ -613,7 +622,6 @@
       });
     });
     paint();
-    if (done.invite) openNext();
 
     /* ---------- flip cards ---------- */
     $('.tvct-flip').forEach(function (c) {
@@ -624,7 +632,7 @@
       });
     });
 
-    /* ---------- pre-call video: plays when its step opens; finishing ticks step 2 ---------- */
+    /* ---------- pre-call video: step 1, plays muted in view; finishing ticks it ---------- */
     var video = document.getElementById('tvctVideo'), ph = document.getElementById('tvctVideoPh'), sound = document.getElementById('tvctSound');
     if (video && VIDEO_URL) {
       var onPhone = false; try { onPhone = !!(window.matchMedia && window.matchMedia('(max-width: 767px)').matches); } catch (e) {}
@@ -637,8 +645,11 @@
         video.controls = true; video.play().catch(function () {}); sound.hidden = true;
       });
       video.addEventListener('ended', function () { if (!done.video) mark('video'); });
-      var vt = root.querySelector('[data-task="video"] .tvct-task__head');
-      vt.addEventListener('click', function () { setTimeout(function () { if (root.querySelector('[data-task="video"]').classList.contains('is-open')) video.play().catch(function () {}); else video.pause(); }, 50); });
+      /* muted preview plays while the player is on screen */
+      if ('IntersectionObserver' in window) {
+        var vio = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) video.play().catch(function () {}); else if (video.muted) video.pause(); }); }, { threshold: .35 });
+        vio.observe(video);
+      } else video.play().catch(function () {});
     }
 
     /* ---------- a small burst when everything is ticked ---------- */
