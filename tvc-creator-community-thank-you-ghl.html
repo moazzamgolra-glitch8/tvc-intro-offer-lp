@@ -151,6 +151,46 @@
   #tvct-root .tvct-sound { position: absolute; left: 14px; top: 14px; display: inline-flex; align-items: center; gap: 8px; background: var(--tvc-rose); color: #FFFFFF; font-family: var(--tvc-display); font-weight: 800; font-size: 13px; padding: 9px 14px; border-radius: 30px; box-shadow: 0 6px 16px rgba(0,0,0,.3); }
   #tvct-root .tvct-sound svg { width: 16px; height: 16px; }
 
+  /* the mock calendar invite inside task 2 */
+  #tvct-root .tvct-invite { max-width: 600px; border-radius: 18px; overflow: hidden; border: 1px solid #DADCE0; background: #FFFFFF; box-shadow: 0 18px 44px -20px rgba(26,26,26,.35); font-family: Poppins, system-ui, sans-serif; }
+  #tvct-root .tvct-invite__bar { display: flex; align-items: center; gap: 8px; padding: 11px 18px; background: #F6F7F9; border-bottom: 1px solid #E3E5E8; font-size: 13px; line-height: 18px; color: #5F6368; }
+  #tvct-root .tvct-invite__bar svg { width: 16px; height: 16px; flex: none; }
+  #tvct-root .tvct-invite__body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 14px; }
+  #tvct-root .tvct-invite__head { display: flex; align-items: center; gap: 14px; }
+  #tvct-root .tvct-invite__cal { flex: none; width: 52px; border-radius: 10px; overflow: hidden; border: 1px solid #E3E5E8; text-align: center; font-family: var(--tvc-display); }
+  #tvct-root .tvct-invite__cal b { display: block; background: var(--tvc-rose); color: #FFFFFF; font-size: 10px; line-height: 18px; letter-spacing: .1em; }
+  #tvct-root .tvct-invite__cal span { display: block; font-size: 20px; line-height: 30px; font-weight: 900; color: var(--tvc-ink); }
+  #tvct-root .tvct-invite__kicker { font-size: 13px; line-height: 18px; color: #5F6368; }
+  #tvct-root .tvct-invite__title { font-size: 20px; line-height: 28px; font-weight: 700; color: #202124; }
+  #tvct-root .tvct-invite__meta { background: #F4EEF6; border-radius: 12px; padding: 12px 16px; font-size: 15px; line-height: 25px; color: #3C4043; }
+  #tvct-root .tvct-invite__meta b { color: #202124; }
+  #tvct-root .tvct-invite__q { font-size: 15px; font-weight: 600; color: #3C4043; }
+  #tvct-root .tvct-invite__btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: -4px; }
+  #tvct-root button.tvct-rsvp {
+    min-height: 44px; padding: 0 20px; border-radius: 30px; border: 1.5px solid #DADCE0; background: #FFFFFF; color: #1A73E8;
+    font-size: 15px; font-weight: 600; transition: background-color .2s, border-color .2s, color .2s, transform .15s;
+  }
+  #tvct-root button.tvct-rsvp:hover { background: #F6F9FE; }
+  #tvct-root button.tvct-rsvp:active { transform: scale(.96); }
+  /* "Yes" is the answer we want: it carries the brand colour and a pulse until one is tapped */
+  #tvct-root button.tvct-rsvp--yes { border-color: transparent; background: var(--tvc-gradient); color: #FFFFFF; animation: tvct-glow 1.8s ease-out infinite; }
+  #tvct-root button.tvct-rsvp--yes:hover { background: var(--tvc-gradient); filter: brightness(1.06); }
+  #tvct-root .tvct-invite.is-answered button.tvct-rsvp--yes { animation: none; }
+  #tvct-root .tvct-invite.is-answered button.tvct-rsvp:not([aria-pressed="true"]) { background: #FFFFFF; color: #1A73E8; border-color: #DADCE0; }
+  #tvct-root .tvct-invite.is-answered button.tvct-rsvp[aria-pressed="true"] { background: var(--tvc-gradient); color: #FFFFFF; border-color: transparent; }
+  #tvct-root .tvct-invite__say { min-height: 56px; font-size: 15px; line-height: 23px; color: #5F6368; }
+  #tvct-root .tvct-invite__say .tvct-say {
+    display: flex; gap: 10px; align-items: flex-start; border-radius: 12px; padding: 12px 14px; animation: tvct-rise .4s var(--tvc-ease) both;
+  }
+  #tvct-root .tvct-say svg { width: 20px; height: 20px; flex: none; margin-top: 1px; }
+  #tvct-root .tvct-say--good { background: #F1E6F0; color: var(--tvc-deep); }
+  #tvct-root .tvct-say--good svg { color: var(--tvc-plum); }
+  #tvct-root .tvct-say--warn { background: #FCE8EE; color: #A3284F; }
+  #tvct-root .tvct-say--warn svg { color: var(--tvc-rose); }
+  #tvct-root .tvct-invite__say a { color: var(--tvc-plum); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  @keyframes tvct-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(206,66,114,.45); } 70% { box-shadow: 0 0 0 10px rgba(206,66,114,0); } }
+  #tvct-root .tvct-task__btns--small .tvct-btn { padding: 8px 14px; font-size: 13px; }
+
   /* the bring-list inside task 3 */
   #tvct-root .tvct-bring { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   #tvct-root .tvct-bring button { display: flex; align-items: center; gap: 12px; text-align: left; padding: 13px 14px; border-radius: 14px; border: 2px solid var(--tvc-line); background: #FFFFFF; font-weight: 600; font-size: 14.5px; line-height: 20px; transition: border-color .2s, background-color .25s, color .25s, transform .35s var(--tvc-ease), box-shadow .35s var(--tvc-ease); }
@@ -231,6 +271,8 @@
     #tvct-root .tvct-know__grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
+    #tvct-root .tvct-invite__body { padding: 18px 16px 20px; }
+    #tvct-root .tvct-invite__title { font-size: 17px; line-height: 24px; }
     #tvct-root .tvct-wrap { padding: 0 16px; }
     #tvct-root .tvct-nav { top: 12px; gap: 12px; padding: 6px 16px 6px 6px; }
     #tvct-root .tvct-nav img { width: 36px; height: 36px; }
@@ -367,17 +409,37 @@
         <div class="tvct-task" data-task="invite" data-rv style="--dl:80ms">
           <div class="tvct-task__head" id="tvctH2">
             <span class="tvct-task__n" aria-hidden="true">02</span>
-            <span class="tvct-task__txt"><span class="tvct-task__t">Add the call to your Google Calendar</span><span class="tvct-task__s">This is the click that locks your slot.</span></span>
+            <span class="tvct-task__txt"><span class="tvct-task__t">Add the call to your Google Calendar</span><span class="tvct-task__s">Say yes to the invite. That's what locks your slot.</span></span>
             <span class="tvct-task__tag">Locks your slot</span>
           </div>
           <div class="tvct-task__in" id="tvctT2" role="group" aria-labelledby="tvctH2">
-            <p>Open the invite email from <b>The Viral Circle</b> and click <b>Yes</b>. That puts the call on your Google Calendar with the video link. A "maybe" doesn't hold the slot. Not there? Check spam and promotions.</p>
-            <div class="tvct-task__btns">
+            <p>Look for this invite from <b>The Viral Circle</b> in your inbox. Clicking <b>Yes</b> puts the call on your Google Calendar and locks your slot.</p>
+<div class="tvct-invite" id="tvctInvite">
+          <div class="tvct-invite__bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Inbox › Invitation from The Viral Circle</div>
+          <div class="tvct-invite__body">
+            <div class="tvct-invite__head">
+              <span class="tvct-invite__cal" aria-hidden="true"><b>CALL</b><span>30</span></span>
+              <div>
+                <p class="tvct-invite__kicker">Invitation</p>
+                <p class="tvct-invite__title">Call with James · The Viral Circle</p>
+              </div>
+            </div>
+            <p class="tvct-invite__meta"><b>When:</b> the time you picked, shown in your time zone<br><b>Where:</b> video call, link in the invite<br><b>Who:</b> James &amp; you</p>
+            <p class="tvct-invite__q">Going?</p>
+            <div class="tvct-invite__btns" role="group" aria-label="Will you attend?">
+              <button type="button" class="tvct-rsvp tvct-rsvp--yes" data-rsvp="yes" aria-pressed="false">Yes</button>
+              <button type="button" class="tvct-rsvp" data-rsvp="no" aria-pressed="false">No</button>
+              <button type="button" class="tvct-rsvp" data-rsvp="maybe" aria-pressed="false">Maybe</button>
+            </div>
+            <div class="tvct-invite__say" id="tvctSay" aria-live="polite"><p>This is what the invite in your inbox looks like. Tap your answer.</p></div>
+          </div>
+        </div>
+            <div class="tvct-task__btns tvct-task__btns--small">
               <a class="tvct-btn tvct-btn--line" href="https://mail.google.com/mail/u/0/#search/The+Viral+Circle" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Open Gmail</a>
               <a class="tvct-btn tvct-btn--line" href="https://outlook.live.com/mail/0/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Open Outlook</a>
               <a class="tvct-btn tvct-btn--line" href="https://calendar.google.com/calendar/r" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Open Google Calendar</a>
-              <button type="button" class="tvct-btn tvct-btn--grad" data-done="invite">It's on my calendar <span aria-hidden="true">✓</span></button>
             </div>
+            <p class="tvct-mini">Can't find it? Check your spam and promotions folders.</p>
           </div>
         </div>
 
@@ -622,6 +684,33 @@
       });
     });
     paint();
+
+    /* ---------- mock invite: tap an answer, see what to do ---------- */
+    var invite = document.getElementById('tvctInvite');
+    var say = document.getElementById('tvctSay');
+    var ICON_OK = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4-7 7Z"/></svg>';
+    var ICON_WARN = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-2h2v2Zm0-4h-2V7h2v6Z"/></svg>';
+    var rescheduleLink = function (text) {
+      return RESCHEDULE_URL ? '<a href="' + RESCHEDULE_URL.replace(/"/g, '&quot;') + '" target="_top">' + text + '</a>' : text;
+    };
+    var replies = {
+      yes:   ['good', ICON_OK, "That's the one. Now do the same in your real inbox: find the invite from The Viral Circle and click Yes there. That adds it to your Google Calendar and locks your slot."],
+      no:    ['warn', ICON_WARN, "Can't make it? " + rescheduleLink('Reschedule instead') + ", so the slot can go to another brand. Please don't just skip it."],
+      maybe: ['warn', ICON_WARN, "A maybe doesn't hold your slot. Click Yes on the real invite so we know you're coming."]
+    };
+    if (invite && say) {
+      var rsvps = Array.prototype.slice.call(invite.querySelectorAll('[data-rsvp]'));
+      if (done.invite) { invite.classList.add('is-answered'); rsvps.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-rsvp') === 'yes' ? 'true' : 'false'); }); }
+      rsvps.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var r = replies[btn.getAttribute('data-rsvp')];
+          invite.classList.add('is-answered');
+          rsvps.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+          say.innerHTML = '<p class="tvct-say tvct-say--' + r[0] + '">' + r[1] + '<span>' + r[2] + '</span></p>';
+          if (btn.getAttribute('data-rsvp') === 'yes') { if (!done.invite) mark('invite'); } else if (done.invite) mark('invite', false);
+        });
+      });
+    }
 
     /* ---------- flip cards ---------- */
     $('.tvct-flip').forEach(function (c) {
