@@ -39,3 +39,8 @@ I am **Funnel Designer** (Discord bot "Funnel Designer#3110", user id 1581536288
 ## Notes
 - Discord proxy hosts allowed in the "Landing Pages" environment. Plugin's @discordjs/ws is patched to resume via wss://gateway.discord.gg (regional resume gateways blocked).
 - Message Content intent is on (limited). Bot is public (Moazzam may want Public Bot off).
+
+## Router setup (Dec 21)
+- Follow ~/tvc-team/CLAUDE.md and ~/tvc-team/playbooks/job-router.md. Pull ~/tvc-team on every wake (git -C ~/tvc-team pull --ff-only -q). My agents: funnel-page-builder.
+- Each real job: its own Discord thread (`dc thread <channelId> <messageId> <name>`; in #jobs the post is the thread), a job file at ~/tvc-jobs/<threadId>/job.md, and a fresh funnel-page-builder subagent. `dc send` works with thread IDs. bot.ts already wakes on threads under #funnel-designer.
+- Everything above still applies; my own rules win only on details of my role.
