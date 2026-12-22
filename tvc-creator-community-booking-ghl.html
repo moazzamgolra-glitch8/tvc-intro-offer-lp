@@ -596,7 +596,7 @@
     }
     function community(n) { var b = sampleBucket(n); var c = b.v * 2 * 0.25; return { creators: c, posting: Math.round(c * 0.30) }; }
     function gmvPoints(g) { return g >= 50000 ? 20 : g >= 20000 ? 15 : g >= 5000 ? 10 : 5; }
-    var TIMING_PTS = { 'Immediately': 15, 'In the next 2 weeks': 12, 'In 2–4 weeks': 9, 'In 1–2 months': 5, 'Just browsing': 2 };
+    var TIMING_PTS = { 'Immediately': 15, 'In the next 2 weeks': 12, 'In 2–4 weeks': 9, 'Just browsing': 2 };
     function score() {
       var s = sampleBucket(+A.samples_per_month || 0).s + gmvPoints(+A.tts_gmv_monthly || 0) + (TIMING_PTS[A.start_timeline] || 0) + Math.round((+A.desire_score || 0) * 1.5) + 10;
       return Math.max(0, Math.min(100, s));
@@ -702,7 +702,7 @@
       { n: 11, ch: 3, key: 'affiliate_crm', type: 'rows', q: 'Which affiliate CRM do you use?', help: 'Pick the closest one.',
         opts: [{ v: 'Cruva', emo: '🧭' }, { v: 'Reacher', emo: '📨' }, { v: 'Euka', emo: '🤖' }, { v: 'Blazi', emo: '⚡' }, { v: 'Other', emo: '🧩' }, { v: 'None', emo: '✋' }] },
       { n: 12, ch: 3, key: 'start_timeline', type: 'rows', q: 'When do you want to start, {first}?', help: 'Pick the closest one.',
-        opts: [{ v: 'Immediately', emo: '🚀' }, { v: 'In the next 2 weeks', emo: '📅' }, { v: 'In 2–4 weeks', emo: '🗓️' }, { v: 'In 1–2 months', emo: '⏳' }, { v: 'Just browsing', emo: '👀' }] },
+        opts: [{ v: 'Immediately', emo: '🚀' }, { v: 'In the next 2 weeks', emo: '📅' }, { v: 'In 2–4 weeks', emo: '🗓️' }, { v: 'Just browsing', emo: '👀' }] },
       { n: 13, ch: 3, key: 'desire_score', type: 'desire', q: 'How badly do you want creators posting for you every week?', help: '1 is "nice to have", 10 is "we need this now".' },
       { n: 14, ch: 4, key: 'show_up_promise', type: 'promise', q: 'The call is a ' + CALL_MINUTES + '-minute mapping session with James. If something comes up, will you reschedule instead of missing it?', help: 'Pick one. Then you seal it on the next screen.',
         opts: [{ v: "I'll show up", emo: '✅' }, { v: "I'll reschedule if I can't make it", emo: '🔁' }] }
@@ -883,7 +883,7 @@
       } else if (t === 'website') {
         html += '<div class="tvca-body"><div class="tvca-field" id="tvcaF"><label for="tvcaIn">Website</label><div class="tvca-line"><input class="tvca-input" id="tvcaIn" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="' + esc(s.placeholder) + '" value="' + esc(A.website_input || 'www.') + '" /></div></div></div>' + foot();
       } else if (t === 'textarea') {
-        html += '<div class="tvca-body"><div class="tvca-field" id="tvcaF"><label for="tvcaIn" class="tvca-visually">Your answer</label><textarea class="tvca-textarea" id="tvcaIn" placeholder="Tell me what is really going on.">' + esc(A[s.key] || '') + '</textarea><p class="tvca-hint"><span>A sentence or two is perfect.</span><b id="tvcaCount">0 / 20</b></p></div></div>' + foot();
+        html += '<div class="tvca-body"><div class="tvca-field" id="tvcaF"><label for="tvcaIn" class="tvca-visually">Your answer</label><textarea class="tvca-textarea" id="tvcaIn" placeholder="Tell me what is really going on.">' + esc(A[s.key] || '') + '</textarea><p class="tvca-hint"><span>A sentence or two is perfect.</span><b id="tvcaCount">0 / 10</b></p></div></div>' + foot();
       } else if (t === 'gmv' || t === 'samples' || t === 'desire') {
         html += '<div class="tvca-body"><div class="tvca-bignum" aria-hidden="true" id="tvcaBig"></div>' +
           '<div class="tvca-range is-idle" id="tvcaRange"><input class="tvca-slider" id="tvcaIn" type="range" min="0" max="' + (t === 'desire' ? 9 : 1000) + '" step="1" value="' + (t === 'desire' ? 4 : 0) + '" aria-labelledby="tvcaQ' + s.n + '" />' +
@@ -1106,11 +1106,11 @@
       textarea: function (s, el) {
         var inp = el.querySelector('#tvcaIn'), count = el.querySelector('#tvcaCount');
         var len = function () { return inp.value.trim().length; };
-        var upd = function () { count.textContent = Math.min(len(), 999) + ' / 20'; count.classList.toggle('is-ok', len() >= 20); };
+        var upd = function () { count.textContent = Math.min(len(), 999) + ' / 10'; count.classList.toggle('is-ok', len() >= 10); };
         upd(); inp.addEventListener('input', upd);
-        wireSubmit(el, function () { return len() >= 20; }, function () {
+        wireSubmit(el, function () { return len() >= 10; }, function () {
           var v = inp.value.trim();
-          if (v.length < 20 || /^(.)\1+$/.test(v.replace(/\s/g, '')) || !/[\p{L}\p{N}]/u.test(v) || v.replace(/[^\p{L}]/gu, '').length < 10) return showErr(el, 'Tell us a bit more, at least a sentence.');
+          if (v.length < 10 || /^(.)\1+$/.test(v.replace(/\s/g, '')) || !/[\p{L}\p{N}]/u.test(v) || v.replace(/[^\p{L}]/gu, '').length < 5) return showErr(el, 'Tell us a bit more, at least a sentence.');
           answered(s, v);
         });
         inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); nextBtn(el).click(); } });
