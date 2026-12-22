@@ -881,7 +881,7 @@
       } else if (t === 'text') {
         html += '<div class="tvca-body"><div class="tvca-field" id="tvcaF"><label for="tvcaIn">Brand name</label><div class="tvca-line"><input class="tvca-input" id="tvcaIn" type="text" autocomplete="organization" placeholder="' + esc(s.placeholder) + '" value="' + esc(A[s.key] || '') + '" /></div></div></div>' + foot();
       } else if (t === 'website') {
-        html += '<div class="tvca-body"><div class="tvca-field" id="tvcaF"><label for="tvcaIn">Website</label><div class="tvca-line"><input class="tvca-input" id="tvcaIn" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="' + esc(s.placeholder) + '" value="' + esc(A.website_input || '') + '" /></div></div></div>' + foot();
+        html += '<div class="tvca-body"><div class="tvca-field" id="tvcaF"><label for="tvcaIn">Website</label><div class="tvca-line"><input class="tvca-input" id="tvcaIn" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="' + esc(s.placeholder) + '" value="' + esc(A.website_input || 'www.') + '" /></div></div></div>' + foot();
       } else if (t === 'textarea') {
         html += '<div class="tvca-body"><div class="tvca-field" id="tvcaF"><label for="tvcaIn" class="tvca-visually">Your answer</label><textarea class="tvca-textarea" id="tvcaIn" placeholder="Tell me what is really going on.">' + esc(A[s.key] || '') + '</textarea><p class="tvca-hint"><span>A sentence or two is perfect.</span><b id="tvcaCount">0 / 20</b></p></div></div>' + foot();
       } else if (t === 'gmv' || t === 'samples' || t === 'desire') {
@@ -1075,6 +1075,16 @@
       website: function (s, el) {
         var inp = el.querySelector('#tvcaIn');
         var bad = "Please add your brand's own website, not a social or TikTok Shop link.";
+        /* starts as "www." so they only type the rest; a pasted full link is tidied to www.<rest>,
+           and anyone whose site has no www can still delete the prefix */
+        function tidySite() {
+          var v = inp.value;
+          if (/:\/\//.test(v) || /^(www\.){2,}/i.test(v)) {
+            inp.value = 'www.' + v.replace(/^.*:\/\//, '').replace(/^(www\.)+/i, '');
+          }
+        }
+        inp.addEventListener('input', tidySite);
+        inp.addEventListener('focus', function () { setTimeout(function () { try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {} }, 0); });
         wireSubmit(el, function () { return /\.\S{2,}/.test(inp.value); }, function () {
           var n = normaliseSite(inp.value);
           if (!n || isBlockedSite(n.host)) return showErr(el, bad);
