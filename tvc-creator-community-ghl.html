@@ -579,6 +579,17 @@
     #tvc-root .tvc-voices.is-open .tvc-voices__more { display: none; }
   }
 
+  /* testimonials: one vertical stack on every screen size (3 shown, See more for the rest) */
+  #tvc-root .tvc-voices__row { display: grid; grid-template-columns: 1fr; gap: 28px; overflow: visible; padding: 0; margin: 32px auto 0; max-width: 440px; scroll-snap-type: none; }
+  #tvc-root .tvc-voice { flex: none; }
+  #tvc-root .tvc-voice__vid { aspect-ratio: 4 / 5; }
+  #tvc-root .tvc-voice__vid video { object-position: 50% 60%; }
+  #tvc-root .tvc-voices__hint { display: none; }
+  #tvc-root .tvc-voice--more { display: none; }
+  #tvc-root .tvc-voices.is-open .tvc-voice--more { display: block; }
+  #tvc-root .tvc-voices__more { display: flex; width: 100%; max-width: 440px; justify-content: center; margin: 28px auto 0; }
+  #tvc-root .tvc-voices.is-open .tvc-voices__more { display: none; }
+
   @media (max-width: 1100px) {
     #tvc-root .tvc-h1 { font-size: 56px; }
     #tvc-root .tvc-final__sticker { font-size: 42px; }
