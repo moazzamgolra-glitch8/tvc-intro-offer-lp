@@ -276,76 +276,6 @@
     #tvl-root .tvl-modal__h { font-size: 25px; }
   }
   @media (prefers-reduced-motion: reduce) { #tvl-root *, #tvl-root *::before, #tvl-root *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } #tvl-root.tvl-js [data-rv] { opacity: 1; transform: none; } }
-
-  /* ---------- sneak peek: real pages from the playbook ---------- */
-  #tvl-root .tvl-peek { background-color: var(--tvc-cream); background-image: radial-gradient(#DCCBD6 1.2px, transparent 1.2px); background-size: 22px 22px; }
-  #tvl-root .tvl-peek__lead { max-width: 620px; margin: 14px auto 0; text-align: center; font-size: 18px; line-height: 28px; color: var(--tvc-ink-soft); }
-  #tvl-root .tvl-peek__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 44px; align-items: start; }
-  #tvl-root .tvl-sheet {
-    position: relative; background: #FFFFFF; border: 1px solid var(--tvc-line); border-radius: 14px; padding: 22px 22px 16px; text-align: left;
-    box-shadow: 0 24px 50px -24px rgba(42,27,71,.45); display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 20px; color: var(--tvc-ink-soft);
-    transition: transform .45s var(--tvc-ease), box-shadow .45s var(--tvc-ease);
-  }
-  #tvl-root .tvl-sheet:hover { transform: translateY(-6px) rotate(-.4deg); box-shadow: 0 34px 60px -24px rgba(42,27,71,.55); }
-  #tvl-root .tvl-sheet__top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--tvc-display); font-weight: 800; font-size: 9px; letter-spacing: .14em; color: var(--tvc-muted); padding-bottom: 8px; border-bottom: 1px solid var(--tvc-line); }
-  #tvl-root .tvl-sheet__eye { font-family: var(--tvc-display); font-weight: 800; font-size: 10px; letter-spacing: .16em; color: var(--tvc-rose); text-transform: uppercase; margin-top: 4px; }
-  #tvl-root .tvl-sheet__h { font-family: var(--tvc-display); font-weight: 900; font-size: 21px; line-height: 1.1; color: var(--tvc-ink); text-transform: uppercase; letter-spacing: -.01em; }
-  #tvl-root .tvl-sheet__big { font-family: var(--tvc-display); font-weight: 900; font-size: 40px; line-height: 1; color: var(--tvc-plum); letter-spacing: -.02em; }
-  #tvl-root .tvl-sheet__box { background: #F6F2F5; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 19px; color: var(--tvc-ink); }
-  #tvl-root .tvl-sheet__box b { color: var(--tvc-plum); }
-  #tvl-root .tvl-sheet__msg { background: #F6F2F5; border-left: 3px solid var(--tvc-plum); border-radius: 4px 10px 10px 4px; padding: 10px 12px; font-size: 12.5px; line-height: 19px; color: var(--tvc-ink); white-space: pre-line; }
-  #tvl-root .tvl-sheet__msg small { display: block; font-family: var(--tvc-display); font-weight: 800; font-size: 9px; letter-spacing: .14em; color: var(--tvc-plum); margin-bottom: 4px; white-space: normal; }
-  #tvl-root .tvl-ph { color: var(--tvc-rose); font-weight: 600; }
-  #tvl-root .tvl-sheet__fill { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--tvc-ink); }
-  #tvl-root .tvl-sheet__fill i { flex: 0 0 70px; height: 26px; border-bottom: 2px dashed var(--tvc-plum); }
-  #tvl-root .tvl-sheet__foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--tvc-line); font-size: 9px; color: var(--tvc-muted); display: flex; justify-content: space-between; gap: 6px; }
-  #tvl-root .tvl-sheet__free { position: absolute; top: -12px; right: 16px; background: var(--tvc-gradient); color: #FFFFFF; border-radius: 30px; padding: 5px 12px; font-family: var(--tvc-display); font-weight: 800; font-size: 10px; letter-spacing: .12em; box-shadow: 0 8px 18px -6px rgba(206,66,114,.6); }
-  #tvl-root .tvl-sheet ol, #tvl-root .tvl-sheet ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
-  #tvl-root .tvl-sheet ol li { display: flex; gap: 8px; align-items: flex-start; }
-  #tvl-root .tvl-sheet ol li b { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--tvc-gradient); color: #FFFFFF; font-family: var(--tvc-display); font-weight: 900; font-size: 10px; display: flex; align-items: center; justify-content: center; margin-top: 0; }
-  /* small tables inside a sheet */
-  #tvl-root .tvl-tbl { display: grid; border: 1px solid var(--tvc-line); border-radius: 10px; overflow: hidden; font-size: 11.5px; line-height: 16px; }
-  #tvl-root .tvl-tbl > div { display: grid; border-top: 1px solid var(--tvc-line); }
-  #tvl-root .tvl-tbl > div:first-child { border-top: 0; background: #F6F2F5; font-family: var(--tvc-display); font-weight: 800; font-size: 9px; letter-spacing: .1em; color: var(--tvc-muted); text-transform: uppercase; }
-  #tvl-root .tvl-tbl span { padding: 7px 8px; }
-  #tvl-root .tvl-tbl span + span { border-left: 1px solid var(--tvc-line); }
-  #tvl-root .tvl-tbl--3 > div { grid-template-columns: 1.1fr 1fr .9fr; }
-  #tvl-root .tvl-tbl--2 > div { grid-template-columns: .9fr 1.4fr; }
-  #tvl-root .tvl-tbl em { font-style: italic; color: var(--tvc-ink); }
-  #tvl-root .tvl-tbl code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; color: var(--tvc-plum); font-weight: 700; }
-  /* what stays locked until they sign up */
-  #tvl-root .tvl-blur { filter: blur(4.5px); user-select: none; -webkit-user-select: none; }
-  #tvl-root .tvl-sheet.is-teaser { max-height: 560px; overflow: hidden; }
-  #tvl-root .tvl-sheet.is-teaser::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 52%; background: linear-gradient(rgba(255,255,255,0), #FFFFFF 70%); pointer-events: none; border-radius: 0 0 14px 14px; }
-  #tvl-root button.tvl-unlock {
-    position: absolute; left: 50%; bottom: 22px; z-index: 2; transform: translateX(-50%); white-space: nowrap;
-    display: inline-flex; align-items: center; gap: 8px; background: #000000; color: #FFFFFF; border-radius: 30px; padding: 10px 16px;
-    font-family: var(--tvc-display); font-weight: 800; font-size: 12px; box-shadow: 0 10px 24px -8px rgba(0,0,0,.5); transition: transform .25s var(--tvc-ease), background-color .2s;
-  }
-  #tvl-root button.tvl-unlock:hover { transform: translateX(-50%) translateY(-2px); background: var(--tvc-plum); }
-  #tvl-root button.tvl-unlock svg { width: 13px; height: 13px; }
-  #tvl-root .tvl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  /* the rest of the contents, locked */
-  #tvl-root .tvl-locked { margin-top: 52px; background: #FFFFFF; border: 1px solid var(--tvc-line); border-radius: 20px; padding: 26px 26px 22px; box-shadow: 0 4px 20px rgba(76,52,129,.1); }
-  #tvl-root .tvl-locked__h { display: flex; align-items: center; gap: 10px; font-family: var(--tvc-display); font-weight: 800; font-size: 12px; letter-spacing: .16em; color: var(--tvc-plum); margin-bottom: 14px; }
-  #tvl-root .tvl-locked__h svg { width: 14px; height: 14px; }
-  #tvl-root .tvl-locked__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; }
-  #tvl-root .tvl-locked__col-h { grid-column: 1 / -1; font-family: var(--tvc-display); font-weight: 800; font-size: 11px; letter-spacing: .14em; color: var(--tvc-muted); margin-top: 10px; }
-  #tvl-root .tvl-lock-row { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid #F1E8EE; }
-  #tvl-root .tvl-lock-row b { flex: none; min-width: 30px; font-family: var(--tvc-display); font-weight: 900; font-size: 14px; color: var(--tvc-rose); }
-  #tvl-root .tvl-lock-row strong { display: block; font-family: var(--tvc-display); font-weight: 800; font-size: 15px; line-height: 1.3; color: var(--tvc-ink); }
-  #tvl-root .tvl-lock-row span { font-size: 14px; line-height: 21px; color: var(--tvc-muted); }
-  #tvl-root .tvl-lock-row svg { flex: none; width: 14px; height: 14px; color: #BFAFBA; margin: 3px 0 0 auto; }
-  #tvl-root .tvl-peek .tvl-cta-wrap { margin-top: 40px; }
-  @media (max-width: 960px) {
-    #tvl-root .tvl-peek__grid { grid-template-columns: minmax(0, 1fr); max-width: 460px; margin-left: auto; margin-right: auto; }
-    #tvl-root .tvl-sheet.is-teaser { max-height: 470px; }
-    #tvl-root .tvl-locked__cols { grid-template-columns: minmax(0, 1fr); }
-  }
-  @media (max-width: 720px) {
-    #tvl-root .tvl-peek__lead { font-size: 16px; line-height: 25px; }
-    #tvl-root .tvl-locked { padding: 20px 16px 14px; }
-  }
 </style>
 
 <div id="tvl-root">
@@ -386,30 +316,6 @@
     </div>
   </section>
 
-
-  <!-- SNEAK PEEK: real pages from the playbook, partly locked -->
-  <section class="tvl-sec tvl-peek" aria-labelledby="tvlPeekH">
-    <div class="tvl-wrap">
-      <p class="tvl-eye" data-rv>A SNEAK PEEK INSIDE</p>
-      <h2 class="tvl-h2" id="tvlPeekH" data-rv>Three pages from the kit</h2>
-      <p class="tvl-peek__lead" data-rv>Start on the first one right now. The other two show the blueprint and the call script you'll be working from. The full kit goes to your inbox.</p>
-      <div class="tvl-peek__grid"><article class="tvl-sheet" data-rv><span class="tvl-sheet__free">YOURS NOW</span><div class="tvl-sheet__top" aria-hidden="true"><span>THE VIRAL CIRCLE · FREE STARTER KIT</span><span>01 / 07</span></div><p class="tvl-sheet__eye">The guide</p><h3 class="tvl-sheet__h">Start here</h3><p>This guide tells you what to do, in order. The 12 templates do the heavy lifting.</p><div class="tvl-sheet__box"><b>Do this in the next 10 minutes:</b> write down the ten creators who have posted about <span class="tvl-ph">[Product]</span> at least once. Those ten are your launch group.</div><p><b>The order</b></p><ol><li><b>1</b><span>Set up the space</span></li><li><b>2</b><span>Launch with ten creators</span></li><li><b>3</b><span>Call your creators</span></li><li><b>4</b><span>Run the weekly routine and the monthly contest</span></li><li><b>5</b><span>Check whether it's working</span></li></ol><p>One honest note: the setup takes a weekend. Keeping it alive takes about 15 minutes a day with ten creators.</p><div class="tvl-sheet__foot" aria-hidden="true"><span>The Viral Circle | Certified TikTok Shop Partner</span><span>The Creator Community Starter Kit</span></div></article><article class="tvl-sheet is-teaser" data-rv><div class="tvl-sheet__top" aria-hidden="true"><span>THE VIRAL CIRCLE · FREE STARTER KIT</span><span>02 / 07</span></div><p class="tvl-sheet__eye">Step 1 · The blueprint</p><h3 class="tvl-sheet__h">Discord, set up in an hour</h3><p>The eight channels, and what each one is for.</p><div class="tvl-tbl tvl-tbl--2" role="table" aria-label="The eight channels"><div role="row"><span role="columnheader">Channel</span><span role="columnheader">What it's for</span></div><div role="row"><span role="cell"><code>#welcome</code></span><span role="cell">New creators say hi and share their TikTok handle</span></div><div role="row"><span role="cell"><code>#rules</code></span><span role="cell">One pinned post. Read once</span></div><div role="row"><span role="cell"><code>#briefs</code></span><span role="cell">The one-page brief for each product</span></div><div role="row"><span role="cell"><code>#wins</code></span><span role="cell">Creators post their video links. You celebrate every one</span></div><div role="row"><span role="cell"><code>#top-videos</code></span><span role="cell"><span class="tvl-blur" aria-hidden="true">The best-selling videos, with why each worked</span><span class="tvl-sr">Inside the full version</span></span></div><div role="row"><span role="cell"><code>#winning-angles</code></span><span role="cell"><span class="tvl-blur" aria-hidden="true">The hooks and angles selling this week</span><span class="tvl-sr">Inside the full version</span></span></div><div role="row"><span role="cell"><code>#contests</code></span><span role="cell"><span class="tvl-blur" aria-hidden="true">Rules, the leaderboard and winners</span><span class="tvl-sr">Inside the full version</span></span></div><div role="row"><span role="cell"><code>#help</code></span><span role="cell"><span class="tvl-blur" aria-hidden="true">Questions, answered within a day</span><span class="tvl-sr">Inside the full version</span></span></div></div><p>Plus why Discord beats a WhatsApp group, and the three roles: new, active, top creator.</p><div class="tvl-sheet__foot" aria-hidden="true"><span>The Viral Circle | Certified TikTok Shop Partner</span><span>The Creator Community Starter Kit</span></div><button type="button" class="tvl-unlock" data-open data-where="peek"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 12 6h-.5V4.5A3.5 3.5 0 0 0 8 1Zm2 5H6V4.5a2 2 0 1 1 4 0V6Z"/></svg> Unlock the full blueprint <span aria-hidden="true">→</span></button></article><article class="tvl-sheet is-teaser" data-rv><div class="tvl-sheet__top" aria-hidden="true"><span>THE VIRAL CIRCLE · FREE STARTER KIT</span><span>TEMPLATE 06 / 12</span></div><p class="tvl-sheet__eye">Template 6</p><h3 class="tvl-sheet__h">The creator call script</h3><div class="tvl-sheet__msg"><small>CREATOR CALL: 15 TO 25 MINUTES</small>Before the call: watch their last three videos. Write down one thing you liked.
-
-<b>1. THEIR GOALS (3–5 min)</b>
-- What are you hoping to build with TikTok Shop this year?
-- What does a good month look like for you?
-
-<b>2. WHAT THEY'VE POSTED (3–5 min)</b>
-<span class="tvl-blur" aria-hidden="true">- Which of your videos are you proudest of? Why do you think it worked?
-- If they posted once: what got in the way of a second video?</span><span class="tvl-sr">Inside the full version</span>
-
-<b>3. THE ANGLES THAT SELL (5 min)</b>
-<span class="tvl-blur" aria-hidden="true">- Share the three angles from the brief.
-- Which of these feels most like you?</span><span class="tvl-sr">Inside the full version</span></div><div class="tvl-sheet__foot" aria-hidden="true"><span>The Viral Circle | Certified TikTok Shop Partner</span><span>The Creator Community Starter Kit</span></div><button type="button" class="tvl-unlock" data-open data-where="peek"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 12 6h-.5V4.5A3.5 3.5 0 0 0 8 1Zm2 5H6V4.5a2 2 0 1 1 4 0V6Z"/></svg> Get the full script <span aria-hidden="true">→</span></button></article></div>
-      <div class="tvl-locked" data-rv><p class="tvl-locked__h"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 12 6h-.5V4.5A3.5 3.5 0 0 0 8 1Zm2 5H6V4.5a2 2 0 1 1 4 0V6Z"/></svg> ALSO INSIDE, WAITING IN YOUR INBOX</p><div class="tvl-locked__cols"><p class="tvl-locked__col-h">THE GUIDE</p><div class="tvl-lock-row"><b>03</b><div><strong>Start with ten</strong><span>Launch week, day by day: the weekend before, the invite, the first calls and the next ten.</span></div><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 12 6h-.5V4.5A3.5 3.5 0 0 0 8 1Zm2 5H6V4.5a2 2 0 1 1 4 0V6Z"/></svg></div><div class="tvl-lock-row"><b>04</b><div><strong>The creator call</strong><span>The five parts of the call, with timings, and the one rule that makes it work.</span></div><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 12 6h-.5V4.5A3.5 3.5 0 0 0 8 1Zm2 5H6V4.5a2 2 0 1 1 4 0V6Z"/></svg></div><div class="tvl-lock-row"><b>05</b><div><strong>The weekly routine and the contest</strong><span>The daily, weekly and monthly rhythm, and how to fund a prize pool instead of retainers.</span></div><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 12 6h-.5V4.5A3.5 3.5 0 0 0 8 1Zm2 5H6V4.5a2 2 0 1 1 4 0V6Z"/></svg></div><div class="tvl-lock-row"><b>06</b><div><strong>Is it working?</strong><span>The four numbers to watch, what working looks like at 30 days, and a 7-day restart if it goes quiet.</span></div><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 12 6h-.5V4.5A3.5 3.5 0 0 0 8 1Zm2 5H6V4.5a2 2 0 1 1 4 0V6Z"/></svg></div><p class="tvl-locked__col-h">THE 12 COPY-PASTE TEMPLATES</p><div class="tvl-lock-row"><b>T1</b><div><strong>Server setup sheet and pinned rules</strong><span>Channels, roles and the rules post.</span></div><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 12 6h-.5V4.5A3.5 3.5 0 0 0 8 1Zm2 5H6V4.5a2 2 0 1 1 4 0V6Z"/></svg></div><div class="tvl-lock-row"><b>T2–T5</b><div><strong>The four onboarding messages</strong><span>After the sample lands, the invite, the welcome post, the first-video nudge.</span></div><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 12 6h-.5V4.5A3.5 3.5 0 0 0 8 1Zm2 5H6V4.5a2 2 0 1 1 4 0V6Z"/></svg></div><div class="tvl-lock-row"><b>T6</b><div><strong>The creator call script</strong><span>The key questions for each part of the call.</span></div><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 12 6h-.5V4.5A3.5 3.5 0 0 0 8 1Zm2 5H6V4.5a2 2 0 1 1 4 0V6Z"/></svg></div><div class="tvl-lock-row"><b>T7–T8</b><div><strong>Weekly calendar and live coaching agenda</strong><span>What to post each day, and a 30-minute session plan.</span></div><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 12 6h-.5V4.5A3.5 3.5 0 0 0 8 1Zm2 5H6V4.5a2 2 0 1 1 4 0V6Z"/></svg></div><div class="tvl-lock-row"><b>T9–T11</b><div><strong>Contest rules, leaderboard, winner announcement</strong><span>Ready to fill in and post.</span></div><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 12 6h-.5V4.5A3.5 3.5 0 0 0 8 1Zm2 5H6V4.5a2 2 0 1 1 4 0V6Z"/></svg></div><div class="tvl-lock-row"><b>T12</b><div><strong>The 30-day scorecard</strong><span>Joined %, posting %, repeat posters and GMV per creator, week by week.</span></div><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 12 6h-.5V4.5A3.5 3.5 0 0 0 8 1Zm2 5H6V4.5a2 2 0 1 1 4 0V6Z"/></svg></div></div></div>
-      <div class="tvl-cta-wrap" data-rv><button type="button" class="tvl-cta" data-open data-where="peek" aria-haspopup="dialog"><span class="tvl-cta__main">Send me the starter kit <span aria-hidden="true">→</span></span><span class="tvl-cta__small">(Free. A 7-page guide + 12 templates.)</span></button><span class="tvl-privacy"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 12 6h-.5V4.5A3.5 3.5 0 0 0 8 1Zm2 5H6V4.5a2 2 0 1 1 4 0V6Z"/></svg> 100% private. No spam, ever.</span></div>
-    </div>
-  </section>
 
   <!-- WHAT'S INSIDE -->
   <section class="tvl-inside">
